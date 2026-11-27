@@ -1,0 +1,690 @@
+{
+  "name": "001-基础",
+  "duration": 0.35,
+  "tracks": [
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Clavicle.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.57043,
+        -0.08562,
+        -0.81466,
+        -0.05996,
+        -0.57043,
+        -0.08562,
+        -0.81466,
+        -0.05996
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger0.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.60797,
+        0.29514,
+        -0.09637,
+        0.73074,
+        0.60797,
+        0.29514,
+        -0.09637,
+        0.73074
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger01.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.00144,
+        0.01539,
+        0.05391,
+        0.99843,
+        0.00144,
+        0.01539,
+        0.05391,
+        0.99843
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger02.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.00186,
+        0.00817,
+        0.18155,
+        0.98335,
+        0.00186,
+        0.00817,
+        0.18155,
+        0.98335
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger1.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.00211,
+        0.00888,
+        0.0601,
+        0.99815,
+        0.00211,
+        0.00888,
+        0.0601,
+        0.99815
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger11.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.13381,
+        0.99101,
+        0,
+        0,
+        0.13381,
+        0.99101
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger12.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.03298,
+        0.99946,
+        0,
+        0,
+        0.03298,
+        0.99946
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger2.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.00084,
+        0.01936,
+        0.12343,
+        0.99216,
+        -0.00084,
+        0.01936,
+        0.12343,
+        0.99216
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger21.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.19646,
+        0.98051,
+        0,
+        0,
+        0.19646,
+        0.98051
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger22.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.11208,
+        0.9937,
+        0,
+        0,
+        0.11208,
+        0.9937
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger3.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.01626,
+        0.03782,
+        0.12354,
+        0.99149,
+        -0.01626,
+        0.03782,
+        0.12354,
+        0.99149
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger31.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.20022,
+        0.97975,
+        0,
+        0,
+        0.20022,
+        0.97975
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger32.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.17296,
+        0.98493,
+        0,
+        0,
+        0.17296,
+        0.98493
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger4.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.02025,
+        0.02137,
+        0.17273,
+        0.98453,
+        -0.02025,
+        0.02137,
+        0.17273,
+        0.98453
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger41.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.22019,
+        0.97546,
+        0,
+        0,
+        0.22019,
+        0.97546
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Finger42.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.13744,
+        0.99051,
+        0,
+        0,
+        0.13744,
+        0.99051
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Forearm.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.05775,
+        0.38644,
+        -0.13606,
+        0.91039,
+        -0.05775,
+        0.38644,
+        -0.13606,
+        0.91039
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_Hand.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.45926,
+        -0.13432,
+        -0.02699,
+        0.87767,
+        -0.45926,
+        -0.13432,
+        -0.02699,
+        0.87767
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_L_UpperArm.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.21725,
+        0.38914,
+        0.18412,
+        0.87605,
+        -0.21725,
+        0.38914,
+        0.18412,
+        0.87605
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Clavicle.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.5834,
+        -0.09859,
+        -0.80299,
+        0.07163,
+        0.5834,
+        -0.09859,
+        -0.80299,
+        0.07163
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger0.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.60794,
+        -0.2952,
+        -0.09631,
+        0.73075,
+        -0.60794,
+        -0.2952,
+        -0.09631,
+        0.73075
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger01.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.00144,
+        -0.01539,
+        0.05391,
+        0.99843,
+        -0.00144,
+        -0.01539,
+        0.05391,
+        0.99843
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger02.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.00202,
+        -0.00814,
+        0.20048,
+        0.97966,
+        -0.00202,
+        -0.00814,
+        0.20048,
+        0.97966
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger1.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.00054,
+        -0.01011,
+        0.04475,
+        0.99895,
+        -0.00054,
+        -0.01011,
+        0.04475,
+        0.99895
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger11.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.13381,
+        0.99101,
+        0,
+        0,
+        0.13381,
+        0.99101
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger12.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.03298,
+        0.99946,
+        0,
+        0,
+        0.03298,
+        0.99946
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger2.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.00084,
+        -0.01936,
+        0.12343,
+        0.99216,
+        0.00084,
+        -0.01936,
+        0.12343,
+        0.99216
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger21.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.19646,
+        0.98051,
+        0,
+        0,
+        0.19646,
+        0.98051
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger22.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.11208,
+        0.9937,
+        0,
+        0,
+        0.11208,
+        0.9937
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger3.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.01626,
+        -0.03782,
+        0.12354,
+        0.99149,
+        0.01626,
+        -0.03782,
+        0.12354,
+        0.99149
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger31.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.20022,
+        0.97975,
+        0,
+        0,
+        0.20022,
+        0.97975
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger32.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.17296,
+        0.98493,
+        0,
+        0,
+        0.17296,
+        0.98493
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger4.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.02025,
+        -0.02137,
+        0.17273,
+        0.98453,
+        0.02025,
+        -0.02137,
+        0.17273,
+        0.98453
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger41.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.22019,
+        0.97546,
+        0,
+        0,
+        0.22019,
+        0.97546
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Finger42.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0,
+        0,
+        0.13744,
+        0.99051,
+        0,
+        0,
+        0.13744,
+        0.99051
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Forearm.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.01238,
+        -0.17227,
+        -0.35294,
+        0.91957,
+        0.01238,
+        -0.17227,
+        -0.35294,
+        0.91957
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_Hand.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        0.59346,
+        0.09878,
+        -0.03482,
+        0.79802,
+        0.59346,
+        0.09878,
+        -0.03482,
+        0.79802
+      ]
+    },
+    {
+      "type": "quaternion",
+      "name": "Bip001_R_UpperArm.quaternion",
+      "times": [
+        0,
+        0.35
+      ],
+      "values": [
+        -0.20703,
+        -0.3924,
+        -0.04898,
+        0.89485,
+        -0.20703,
+        -0.3924,
+        -0.04898,
+        0.89485
+      ]
+    }
+  ]
+}

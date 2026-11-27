@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动作编辑器（动作 + 词）</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#2a2f3a; --text:#eef1f6; --dim:#9aa4b2; --accent:#4da3ff; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:var(--bg); color:var(--text);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; }
+  body { padding:10px 14px 30px; }
+  h1 { font-size:17px; margin:0 0 8px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:10px; }
+  .box h2 { cursor:grab; user-select:none; font-size:14px; margin:0 0 8px; color:var(--accent); font-weight:600; }
+  .box p { font-size:12px; color:var(--dim); line-height:1.7; margin:2px 0 6px; }
+  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  label { font-size:12px; color:var(--dim); }
+  select, input { background:#10141b; color:var(--text); border:1px solid var(--line);
+    border-radius:8px; padding:6px 8px; font-family:inherit; font-size:13px; }
+  input[type=number] { width:78px; }
+  input[type=range] { flex:1; min-width:80px; accent-color:var(--accent); }
+  button { font-family:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--line);
+    background:#1b202a; color:var(--text); padding:7px 12px; font-size:13px; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#06121f; border:0; font-weight:600; }
+  /* 左右两个画布 */
+  .panes { position:sticky; top:0; z-index:20; background:var(--bg); padding-top:4px; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .pane { position:relative; height:44vh; min-height:280px; border:1px solid var(--line);
+    border-radius:12px; overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 15%, #1c2230 0%, #0f1115 70%); }
+  .pane canvas { display:block; width:100%; height:100%; background:transparent; }
+  .pane .tag { position:absolute; left:10px; top:8px; font-size:12px; color:#6b7686; }
+  #hint1, #hint2 { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#5b6472; }
+  #tl { position:relative; min-height:100px; background:#0d1016; border-radius:8px; padding:6px; }
+  .bar { position:absolute; top:6px; height:22px; background:linear-gradient(180deg,#2b6cb0,#1f4f83);
+    border:1px solid #4da3ff; border-radius:5px; color:#eaf2ff; font-size:11px; padding:2px 6px;
+    white-space:nowrap; overflow:hidden; cursor:grab; user-select:none; }
+  #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#123;
+    border:1px solid var(--accent); color:var(--text); padding:8px 16px; border-radius:999px;
+    font-size:13px; opacity:0; transition:opacity .3s; }
+  #toast.show { opacity:1; }
+  .frameItem { font-size:12px; color:var(--dim); display:flex; gap:8px; align-items:center; margin:2px 0; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./第三方/three/three.module.js",
+    "three/addons/": "./第三方/three/addons/",
+    "@pixiv/three-vrm": "./第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<h1>动作编辑器（两级：动作 + 词）</h1>
+
+<!-- 左右两个画布：左数字人、右手部特写 -->
+<div class="panes">
+  <div class="pane" id="pane-avatar">
+    <canvas></canvas>
+    <div class="tag">数字人（上半身）· 右键拖动转视角</div>
+    <div id="hint1">模型加载中…</div>
+  </div>
+  <div class="pane" id="pane-hand">
+    <canvas></canvas>
+    <div class="tag">手部特写（左手）</div>
+    <div id="hint2">加载中…</div>
+  </div>
+</div>
+
+<!-- ① 摆姿势 + 基础姿势 -->
+<div class="box">
+  <h2>① 摆姿势（两边画布会同时变）</h2>
+  <p>选骨骼 → 拖滑块或直接输入角度。摆好之后去 ② 记一帧，或设为基础姿势。</p>
+  <div class="row"><select id="骨骼" style="flex:1"></select><label style="white-space:nowrap"><input type="checkbox" id="显示英文" style="vertical-align:middle"> 显示原版关节名</label></div>
+  <div class="row"><label>X</label><input type="range" id="rx" min="-180" max="180" step="1" value="0"><input type="number" id="nx" min="-180" max="180" step="1" value="0"><span id="vx">0°</span></div>
+  <div class="row"><label>Y</label><input type="range" id="ry" min="-180" max="180" step="1" value="0"><input type="number" id="ny" min="-180" max="180" step="1" value="0"><span id="vy">0°</span></div>
+  <div class="row"><label>Z</label><input type="range" id="rz" min="-180" max="180" step="1" value="0"><input type="number" id="nz" min="-180" max="180" step="1" value="0"><span id="vz">0°</span></div>
+  <div class="row">
+    <button id="恢复初始">恢复基础姿势</button>
+    <button id="只恢复这根">这根恢复初始</button>
+    <button id="完成捆绑" class="primary">完成捆绑</button>    <button id="清除捆绑">解除这根捆绑</button>
+  </div>
+  <p class="help" id="捆绑提示" style="color:#9aa4b2">（没有捆绑）选中骨骼后按 Shift+S，再选另一根即可捆绑</p>
+</div>
+
+
+<!-- ② 造动作 -->
+<div class="box">
+  <h2>② 造「动作」——用多个关键帧合成</h2>
+  <p>摆姿势 → 填时间 → 点「记一帧」；重复几次（至少 2 帧）→ 预览 → 保存。</p>
+  <div class="row">
+    <label>动作名</label><input type="text" id="动作名" placeholder="握拳" style="flex:1">
+    <label>时间</label><input type="number" id="时间" value="0" step="0.05" min="0"> 秒
+    <button id="记一帧" class="primary">＋ 记一帧</button>
+  </div>
+  <div class="row">
+    <button id="清空帧">清空关键帧</button>
+    <button id="预览动作">▶ 预览</button>
+    <button id="保存动作" class="primary">保存这个动作</button>
+  </div>
+  <div id="帧列表" style="max-height:100px;overflow:auto;font-size:12px;color:var(--dim)">还没有关键帧</div>
+</div>
+
+<!-- ③ 取帧 -->
+<div class="box">
+  <h2>③ 从别的动作取一帧当起点（省工，第 2 帧及以后才行）</h2>
+  <p>例：做「展开拳」→ 取「握拳」最后一帧 → 场景直接变成握紧 → 只需再摆松开的帧。</p>
+  <div class="row">
+    <label>动作</label><select id="取帧动作" style="min-width:170px"><option value="">（先保存动作）</option></select>
+    <label>第几帧</label><input type="number" id="取帧序号" value="2" min="2" step="1">
+    <button id="取帧按钮">取这一帧</button>
+    <button id="刷新动作库">刷新动作库</button>
+  </div>
+</div>
+
+<!-- ④ 造词 -->
+<div class="box">
+  <h2>④ 造「词」——把动作排到时间轴上（重叠=同时做）</h2>
+  <p>选动作 → 填从第几秒开始 → 加到时间轴；多个动作可以重叠。最后保存成词。</p>
+  <div class="row">
+    <label>动作</label><select id="词动作库" style="min-width:170px"><option value="">（先保存动作）</option></select>
+    <label>从第几秒</label><input type="number" id="动作起点" value="0" step="0.05" min="0"> 秒
+    <button id="加到时间轴">＋ 加到时间轴</button>
+    <label>词总时长</label><input type="number" id="词时长" value="2" step="0.1" min="0.3"> 秒
+  </div>
+  <div class="row">
+    <button id="播放词" class="primary">▶ 播放词</button>
+    <button id="停止词">■ 停止</button>
+    <button id="清空轴">清空时间轴</button>
+      <button id="缩放减">－ 缩放</button>
+      <button id="缩放加">＋ 缩放</button>
+      <span class="help">空格播放/暂停 · 拖右边缘拉长 · 右键删片段 · Ctrl+滚轮缩放</span>
+  </div>
+  <div id="tl"></div>
+  <div class="row" style="margin-top:8px">
+    <label>词名</label><input type="text" id="词名" placeholder="你好" style="width:150px">
+    <button id="保存词" class="primary">保存这个词</button>
+    <span id="提示" style="font-size:12px;color:var(--dim)"></span>
+  </div>
+</div>
+
+
+
+<!-- 基础姿势管理 -->
+<div class="box">
+  <h2>基础姿势（所有动作都以它为基础）</h2>
+  <p>摆好姿势后点「设为基础姿势」→ 以后所有动作、播放完、恢复初始，都回到这个姿势。</p>
+  <div class="row">
+    <button id="设为基础" class="primary">把当前姿势设为基础姿势</button>
+    <button id="导出基础">永久保存到文件</button>
+    <button id="从文件读">从文件读取基础姿势</button>
+    <button id="撤销基础">撤销上次基础姿势</button>
+  </div>
+  <p class="help" id="基础提示" style="font-size:12px;color:var(--dim)"></p>
+</div>
+
+<div id="toast"></div>
+<script type="module" src="js/动作编辑器.js"></script>
+</body>
+</html>

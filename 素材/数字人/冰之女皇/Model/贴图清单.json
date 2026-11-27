@@ -1,0 +1,17 @@
+{
+  "模型": "Anastasya_Model.fbx",
+  "前缀": "Avatar_Lady_Bow_Anastasya_Tex_",
+  "贴图": {
+    "Body01": "Avatar_Lady_Bow_Anastasya_Tex_Body01_Diffuse.png",
+    "Body": "Avatar_Lady_Bow_Anastasya_Tex_Body_Diffuse.png",
+    "Dress": "Avatar_Lady_Bow_Anastasya_Tex_Dress_Diffuse.png",
+    "EyeHighlight": "Avatar_Lady_Bow_Anastasya_Tex_EyeHighlight_Diffuse.png",
+    "Face": "Avatar_Lady_Bow_Anastasya_Tex_Face_Diffuse.png",
+    "Hair": "Avatar_Lady_Bow_Anastasya_Tex_Hair_Diffuse.png",
+    "Pupil01": "Avatar_Lady_Bow_Anastasya_Tex_Pupil01_Diffuse.png",
+    "Pupil02": "Avatar_Lady_Bow_Anastasya_Tex_Pupil02_Diffuse.png",
+    "Pupil03": "Avatar_Lady_Bow_Anastasya_Tex_Pupil03_Diffuse.png",
+    "Pupil04": "Avatar_Lady_Bow_Anastasya_Tex_Pupil04_Diffuse.png",
+    "Shell": "Avatar_Lady_Bow_Anastasya_Tex_Shell_Diffuse.png"
+  }
+}

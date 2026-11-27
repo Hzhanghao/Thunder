@@ -1,0 +1,299 @@
+/* 最简样式：深底、大字、能看清就行，前端以后再美化 */
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --line: #2a2f3a;
+  --text: #eef1f6;
+  --dim: #9aa4b2;
+  --accent: #4da3ff;
+  --warn: #ffb020;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 14px 14px;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex: none;
+}
+header h1 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+}
+#status {
+  font-size: 13px;
+  color: var(--dim);
+}
+
+/* 换人模下拉框 */
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--dim);
+  flex: none;
+}
+.picker select {
+  background: #10141b;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-family: inherit;
+  max-width: 360px;
+}
+.picker select:hover { border-color: var(--accent); }
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 舞台 */
+#stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+}
+
+.pane {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 15%, #1c2230 0%, #0f1115 70%);
+}
+.pane canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.pane-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #5b6472;
+  font-size: 14px;
+  line-height: 1.8;
+  pointer-events: none;
+}
+.pane-hint small { color: #3f4653; }
+.pane-label {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  font-size: 12px;
+  color: #6b7686;
+  pointer-events: none;
+}
+
+#no-sign {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(255, 176, 32, .14);
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  font-size: 15px;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* 字幕 */
+#subtitle-bar {
+  flex: none;
+  background: #05070a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#subtitle {
+  font-size: 30px;
+  line-height: 1.35;
+  text-align: center;
+  letter-spacing: 1px;
+}
+#subtitle .miss {
+  color: var(--warn);
+}
+
+/* 解释卡 */
+#explain {
+  flex: none;
+  max-height: 120px;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+#explain h2 {
+  font-size: 13px;
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+#explain-body { font-size: 15px; line-height: 1.7; color: #d6dce6; }
+#explain-body .k { color: var(--dim); }
+
+/* 话题卡 */
+#card-row {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.card {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.card:hover { border-color: var(--accent); }
+.card.active { border-color: var(--accent); background: #1b2c44; }
+
+/* 句条 */
+.chips {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 78px;
+  overflow: auto;
+}
+.chip {
+  background: #1b202a;
+  border: 1px solid var(--line);
+  color: #cfd6e2;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip:hover { border-color: var(--accent); color: #fff; }
+
+/* 控制区 */
+#controls {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#talk {
+  flex: none;
+  min-width: 170px;
+  padding: 12px 22px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #06121f;
+  background: var(--accent);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  user-select: none;
+}
+#talk.listening {
+  background: var(--warn);
+  color: #241a00;
+}
+#typed {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 14px;
+  font-size: 16px;
+  color: var(--text);
+  background: #10141b;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+}
+#manual {
+  min-width: 200px;
+  padding: 12px 10px;
+  font-size: 15px;
+  color: var(--text);
+  background: #10141b;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+}
+#report {
+  flex: none;
+  padding: 12px 16px;
+  font-size: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--dim);
+}
+.ghost:hover { border-color: var(--warn); color: var(--warn); }
+
+#echo {
+  flex: none;
+  min-height: 20px;
+  font-size: 14px;
+  color: var(--dim);
+}
+#echo b { color: var(--text); }
+
+.hidden { display: none !important; }
+
+/* 2D 兜底素材：只在没有 3D 动作时出现，铺满手部区，不做播放框 */
+.fallback-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.fallback-video.show { opacity: 1; }

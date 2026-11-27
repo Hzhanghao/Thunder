@@ -1,0 +1,906 @@
+{
+  "version": 1,
+  "avatar": "assets/avatar/avatar.vrm",
+  "cards": [
+    {
+      "id": 1,
+      "hint": "跟屏幕里的人打个招呼吧"
+    },
+    {
+      "id": 2,
+      "hint": "介绍一下你自己"
+    },
+    {
+      "id": 3,
+      "hint": "问问路，或者问问今天有没有课"
+    },
+    {
+      "id": 4,
+      "hint": "说说你要吃什么"
+    },
+    {
+      "id": 5,
+      "hint": "聊聊今天的天气和时间"
+    },
+    {
+      "id": 6,
+      "hint": "说一句你需要帮忙的话"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "001",
+      "slug": "001-ni-hao",
+      "text": "你好",
+      "keywords": [
+        "你",
+        "好"
+      ],
+      "aliases": [
+        "你好呀",
+        "哈喽",
+        "hi"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "表情带笑，结尾点头",
+      "video": "clips/001-ni-hao.mp4",
+      "poster": "clips/001-ni-hao.jpg",
+      "motion": "clips/001-ni-hao.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "002",
+      "slug": "002-zao-shang-hao",
+      "text": "早上好",
+      "keywords": [
+        "早上",
+        "好"
+      ],
+      "aliases": [
+        "上午好"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "手掌向上抬，节奏轻",
+      "video": "clips/002-zao-shang-hao.mp4",
+      "poster": "clips/002-zao-shang-hao.jpg",
+      "motion": "clips/002-zao-shang-hao.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "003",
+      "slug": "003-hen-gaoxing-renshi-ni",
+      "text": "很高兴认识你",
+      "keywords": [
+        "很",
+        "高兴",
+        "认识",
+        "你"
+      ],
+      "aliases": [
+        "认识你很高兴"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "三个动作连贯，别切成三段",
+      "video": "clips/003-hen-gaoxing-renshi-ni.mp4",
+      "poster": "clips/003-hen-gaoxing-renshi-ni.jpg",
+      "motion": "clips/003-hen-gaoxing-renshi-ni.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "004",
+      "slug": "004-xie-xie",
+      "text": "谢谢",
+      "keywords": [
+        "谢谢"
+      ],
+      "aliases": [
+        "多谢",
+        "感谢"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "手从下巴向外，幅度大一点",
+      "video": "clips/004-xie-xie.mp4",
+      "poster": "clips/004-xie-xie.jpg",
+      "motion": "clips/004-xie-xie.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "005",
+      "slug": "005-bu-keqi",
+      "text": "不客气",
+      "keywords": [
+        "不",
+        "客气"
+      ],
+      "aliases": [
+        "不用谢"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "否定要清楚，别太快",
+      "video": "clips/005-bu-keqi.mp4",
+      "poster": "clips/005-bu-keqi.jpg",
+      "motion": "clips/005-bu-keqi.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "006",
+      "slug": "006-dui-buqi",
+      "text": "对不起",
+      "keywords": [
+        "对不起"
+      ],
+      "aliases": [
+        "抱歉"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "手心向下轻拍，表情诚恳",
+      "video": "clips/006-dui-buqi.mp4",
+      "poster": "clips/006-dui-buqi.jpg",
+      "motion": "clips/006-dui-buqi.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "007",
+      "slug": "007-mei-guanxi",
+      "text": "没关系",
+      "keywords": [
+        "没",
+        "关系"
+      ],
+      "aliases": [
+        "没事"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "手势放松，结尾微笑",
+      "video": "clips/007-mei-guanxi.mp4",
+      "poster": "clips/007-mei-guanxi.jpg",
+      "motion": "clips/007-mei-guanxi.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "008",
+      "slug": "008-zai-jian",
+      "text": "再见",
+      "keywords": [
+        "再见"
+      ],
+      "aliases": [
+        "拜拜",
+        "回头见"
+      ],
+      "group": "A",
+      "card": 1,
+      "note": "挥手两下，收手干净",
+      "video": "clips/008-zai-jian.mp4",
+      "poster": "clips/008-zai-jian.jpg",
+      "motion": "clips/008-zai-jian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "009",
+      "slug": "009-wo-jiao",
+      "text": "我叫_____",
+      "keywords": [
+        "我",
+        "叫",
+        "名字"
+      ],
+      "aliases": [
+        "我的名字是"
+      ],
+      "group": "B",
+      "card": 2,
+      "note": "姓名处停顿，方便后期替换成解释卡",
+      "video": "clips/009-wo-jiao.mp4",
+      "poster": "clips/009-wo-jiao.jpg",
+      "motion": "clips/009-wo-jiao.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "010",
+      "slug": "010-wo-shi-daxuesheng",
+      "text": "我是大学生",
+      "keywords": [
+        "我",
+        "大学生"
+      ],
+      "aliases": [],
+      "group": "B",
+      "card": 2,
+      "note": "「大学生」整词打，不要拆字",
+      "video": "clips/010-wo-shi-daxuesheng.mp4",
+      "poster": "clips/010-wo-shi-daxuesheng.jpg",
+      "motion": "clips/010-wo-shi-daxuesheng.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "011",
+      "slug": "011-wo-xuede-shi",
+      "text": "我学的是_____",
+      "keywords": [
+        "我",
+        "学",
+        "专业"
+      ],
+      "aliases": [
+        "我学XX专业"
+      ],
+      "group": "B",
+      "card": 2,
+      "note": "结尾停 0.5 秒留白",
+      "video": "clips/011-wo-xuede-shi.mp4",
+      "poster": "clips/011-wo-xuede-shi.jpg",
+      "motion": "clips/011-wo-xuede-shi.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "012",
+      "slug": "012-wo-jinnian-ershi-sui",
+      "text": "我今年二十岁",
+      "keywords": [
+        "我",
+        "今年",
+        "二十",
+        "岁"
+      ],
+      "aliases": [
+        "我二十岁"
+      ],
+      "group": "B",
+      "card": 2,
+      "note": "数字要做解释卡",
+      "video": "clips/012-wo-jinnian-ershi-sui.mp4",
+      "poster": "clips/012-wo-jinnian-ershi-sui.jpg",
+      "motion": "clips/012-wo-jinnian-ershi-sui.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "013",
+      "slug": "013-wo-xihuan-lanqiu",
+      "text": "我喜欢打篮球",
+      "keywords": [
+        "我",
+        "喜欢",
+        "篮球"
+      ],
+      "aliases": [
+        "我喜欢打球"
+      ],
+      "group": "B",
+      "card": 2,
+      "note": "「喜欢」表情要明显",
+      "video": "clips/013-wo-xihuan-lanqiu.mp4",
+      "poster": "clips/013-wo-xihuan-lanqiu.jpg",
+      "motion": "clips/013-wo-xihuan-lanqiu.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "014",
+      "slug": "014-wo-hui-yidian-shouyu",
+      "text": "我会一点手语",
+      "keywords": [
+        "我",
+        "会",
+        "一点",
+        "手语"
+      ],
+      "aliases": [
+        "我会一点"
+      ],
+      "group": "B",
+      "card": 2,
+      "note": "语速放慢",
+      "video": "clips/014-wo-hui-yidian-shouyu.mp4",
+      "poster": "clips/014-wo-hui-yidian-shouyu.jpg",
+      "motion": "clips/014-wo-hui-yidian-shouyu.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "015",
+      "slug": "015-xuexiao-hen-da",
+      "text": "学校很大",
+      "keywords": [
+        "学校",
+        "很",
+        "大"
+      ],
+      "aliases": [
+        "校园很大"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "空间感手势要打开",
+      "video": "clips/015-xuexiao-hen-da.mp4",
+      "poster": "clips/015-xuexiao-hen-da.jpg",
+      "motion": "clips/015-xuexiao-hen-da.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "016",
+      "slug": "016-tushuguan-zai-nali",
+      "text": "图书馆在哪里",
+      "keywords": [
+        "图书馆",
+        "在哪"
+      ],
+      "aliases": [
+        "图书馆怎么走",
+        "图书馆在哪",
+        "图书室在哪"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "疑问表情＋眉头，必须有疑问脸",
+      "video": "clips/016-tushuguan-zai-nali.mp4",
+      "poster": "clips/016-tushuguan-zai-nali.jpg",
+      "motion": "clips/016-tushuguan-zai-nali.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "017",
+      "slug": "017-jiaoshi-zai-sanlou",
+      "text": "教室在三楼",
+      "keywords": [
+        "教室",
+        "三楼"
+      ],
+      "aliases": [
+        "三楼有教室"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "数字「三」要清楚",
+      "video": "clips/017-jiaoshi-zai-sanlou.mp4",
+      "poster": "clips/017-jiaoshi-zai-sanlou.jpg",
+      "motion": "clips/017-jiaoshi-zai-sanlou.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "018",
+      "slug": "018-jintian-youke-ma",
+      "text": "今天有课吗",
+      "keywords": [
+        "今天",
+        "有课",
+        "吗"
+      ],
+      "aliases": [
+        "今天上课吗"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "疑问表情",
+      "video": "clips/018-jintian-youke-ma.mp4",
+      "poster": "clips/018-jintian-youke-ma.jpg",
+      "motion": "clips/018-jintian-youke-ma.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "019",
+      "slug": "019-laoshi-hao",
+      "text": "老师好",
+      "keywords": [
+        "老师",
+        "好"
+      ],
+      "aliases": [
+        "老师您好"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "老师的手势要规范",
+      "video": "clips/019-laoshi-hao.mp4",
+      "poster": "clips/019-laoshi-hao.jpg",
+      "motion": "clips/019-laoshi-hao.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "020",
+      "slug": "020-xiake-le",
+      "text": "下课了",
+      "keywords": [
+        "下课",
+        "完"
+      ],
+      "aliases": [
+        "放学了"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "收势干脆",
+      "video": "clips/020-xiake-le.mp4",
+      "poster": "clips/020-xiake-le.jpg",
+      "motion": "clips/020-xiake-le.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "021",
+      "slug": "021-wo-yao-qu-shitang",
+      "text": "我要去食堂",
+      "keywords": [
+        "我",
+        "去",
+        "食堂"
+      ],
+      "aliases": [
+        "我要去吃饭"
+      ],
+      "group": "C",
+      "card": 3,
+      "note": "「食堂」整词打",
+      "video": "clips/021-wo-yao-qu-shitang.mp4",
+      "poster": "clips/021-wo-yao-qu-shitang.jpg",
+      "motion": "clips/021-wo-yao-qu-shitang.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "022",
+      "slug": "022-wo-e-le",
+      "text": "我饿了",
+      "keywords": [
+        "我",
+        "饿"
+      ],
+      "aliases": [
+        "肚子饿了",
+        "我肚子饿"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "表情配合，手放胃部",
+      "video": "clips/022-wo-e-le.mp4",
+      "poster": "clips/022-wo-e-le.jpg",
+      "motion": "clips/022-wo-e-le.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "023",
+      "slug": "023-zhongwu-chi-shenme",
+      "text": "中午吃什么",
+      "keywords": [
+        "中午",
+        "吃",
+        "什么"
+      ],
+      "aliases": [
+        "中午吃啥"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "疑问脸",
+      "video": "clips/023-zhongwu-chi-shenme.mp4",
+      "poster": "clips/023-zhongwu-chi-shenme.jpg",
+      "motion": "clips/023-zhongwu-chi-shenme.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "024",
+      "slug": "024-wo-yao-yi-wan-mian",
+      "text": "我要一碗面",
+      "keywords": [
+        "我要",
+        "一碗",
+        "面"
+      ],
+      "aliases": [
+        "来一碗面"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "数字「一」清晰",
+      "video": "clips/024-wo-yao-yi-wan-mian.mp4",
+      "poster": "clips/024-wo-yao-yi-wan-mian.jpg",
+      "motion": "clips/024-wo-yao-yi-wan-mian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "025",
+      "slug": "025-zhege-duoshao-qian",
+      "text": "这个多少钱",
+      "keywords": [
+        "这个",
+        "多少",
+        "钱"
+      ],
+      "aliases": [
+        "多少钱"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "询价表情",
+      "video": "clips/025-zhege-duoshao-qian.mp4",
+      "poster": "clips/025-zhege-duoshao-qian.jpg",
+      "motion": "clips/025-zhege-duoshao-qian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "026",
+      "slug": "026-tai-gui-le",
+      "text": "太贵了",
+      "keywords": [
+        "太",
+        "贵"
+      ],
+      "aliases": [
+        "有点贵"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "夸张一点更好懂",
+      "video": "clips/026-tai-gui-le.mp4",
+      "poster": "clips/026-tai-gui-le.jpg",
+      "motion": "clips/026-tai-gui-le.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "027",
+      "slug": "027-hen-haochi",
+      "text": "很好吃",
+      "keywords": [
+        "很",
+        "好吃"
+      ],
+      "aliases": [
+        "好吃"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "竖大拇指要慢、要停住",
+      "video": "clips/027-hen-haochi.mp4",
+      "poster": "clips/027-hen-haochi.jpg",
+      "motion": "clips/027-hen-haochi.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "028",
+      "slug": "028-wo-bu-chi-la",
+      "text": "我不吃辣",
+      "keywords": [
+        "我",
+        "不",
+        "吃辣"
+      ],
+      "aliases": [
+        "不要辣"
+      ],
+      "group": "D",
+      "card": 4,
+      "note": "否定位明显",
+      "video": "clips/028-wo-bu-chi-la.mp4",
+      "poster": "clips/028-wo-bu-chi-la.jpg",
+      "motion": "clips/028-wo-bu-chi-la.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "029",
+      "slug": "029-jintian-tianqi-hen-hao",
+      "text": "今天天气很好",
+      "keywords": [
+        "今天",
+        "天气",
+        "好"
+      ],
+      "aliases": [
+        "天气不错",
+        "今天天气好"
+      ],
+      "group": "E",
+      "card": 5,
+      "note": "三个动作轻快连贯",
+      "video": "clips/029-jintian-tianqi-hen-hao.mp4",
+      "poster": "clips/029-jintian-tianqi-hen-hao.jpg",
+      "motion": "clips/029-jintian-tianqi-hen-hao.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "030",
+      "slug": "030-xia-yu-le",
+      "text": "下雨了",
+      "keywords": [
+        "下雨",
+        "了"
+      ],
+      "aliases": [
+        "下雨啦"
+      ],
+      "group": "E",
+      "card": 5,
+      "note": "双手下落，节奏稍快",
+      "video": "clips/030-xia-yu-le.mp4",
+      "poster": "clips/030-xia-yu-le.jpg",
+      "motion": "clips/030-xia-yu-le.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "031",
+      "slug": "031-mingtian-ji-hao",
+      "text": "明天几号",
+      "keywords": [
+        "明天",
+        "几号"
+      ],
+      "aliases": [
+        "明天什么日子"
+      ],
+      "group": "E",
+      "card": 5,
+      "note": "疑问脸",
+      "video": "clips/031-mingtian-ji-hao.mp4",
+      "poster": "clips/031-mingtian-ji-hao.jpg",
+      "motion": "clips/031-mingtian-ji-hao.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "032",
+      "slug": "032-xianzai-ji-dian",
+      "text": "现在几点",
+      "keywords": [
+        "现在",
+        "几点"
+      ],
+      "aliases": [
+        "几点了"
+      ],
+      "group": "E",
+      "card": 5,
+      "note": "指向手腕的动作要清楚",
+      "video": "clips/032-xianzai-ji-dian.mp4",
+      "poster": "clips/032-xianzai-ji-dian.jpg",
+      "motion": "clips/032-xianzai-ji-dian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "033",
+      "slug": "033-xingqi-yi",
+      "text": "星期一",
+      "keywords": [
+        "星期一"
+      ],
+      "aliases": [
+        "周一"
+      ],
+      "group": "E",
+      "card": 5,
+      "note": "数字「一」＋星期手势",
+      "video": "clips/033-xingqi-yi.mp4",
+      "poster": "clips/033-xingqi-yi.jpg",
+      "motion": "clips/033-xingqi-yi.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "034",
+      "slug": "034-zhoumo-yiqi-wan",
+      "text": "周末一起玩",
+      "keywords": [
+        "周末",
+        "一起",
+        "玩"
+      ],
+      "aliases": [
+        "周末一起去玩",
+        "周末出去玩"
+      ],
+      "group": "E",
+      "card": 5,
+      "note": "结尾带邀请表情",
+      "video": "clips/034-zhoumo-yiqi-wan.mp4",
+      "poster": "clips/034-zhoumo-yiqi-wan.jpg",
+      "motion": "clips/034-zhoumo-yiqi-wan.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "035",
+      "slug": "035-qing-zai-shuo-yibian",
+      "text": "请再说一遍",
+      "keywords": [
+        "请",
+        "再",
+        "说一遍"
+      ],
+      "aliases": [
+        "再说一遍",
+        "再讲一遍",
+        "再读一遍",
+        "重复一遍"
+      ],
+      "group": "F",
+      "card": 6,
+      "note": "乞求表情，动作要慢",
+      "video": "clips/035-qing-zai-shuo-yibian.mp4",
+      "poster": "clips/035-qing-zai-shuo-yibian.jpg",
+      "motion": "clips/035-qing-zai-shuo-yibian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "036",
+      "slug": "036-wo-ting-bu-jian",
+      "text": "我听不见",
+      "keywords": [
+        "我",
+        "听不见"
+      ],
+      "aliases": [
+        "我听不到",
+        "我听不清",
+        "听不见"
+      ],
+      "group": "F",
+      "card": 6,
+      "note": "指耳＋摆手，清楚",
+      "video": "clips/036-wo-ting-bu-jian.mp4",
+      "poster": "clips/036-wo-ting-bu-jian.jpg",
+      "motion": "clips/036-wo-ting-bu-jian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "037",
+      "slug": "037-qing-man-yidian",
+      "text": "请慢一点",
+      "keywords": [
+        "请",
+        "慢",
+        "一点"
+      ],
+      "aliases": [
+        "慢一点",
+        "说慢一点",
+        "慢点说"
+      ],
+      "group": "F",
+      "card": 6,
+      "note": "语速真的放慢",
+      "video": "clips/037-qing-man-yidian.mp4",
+      "poster": "clips/037-qing-man-yidian.jpg",
+      "motion": "clips/037-qing-man-yidian.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "038",
+      "slug": "038-wo-xuyao-bangzhu",
+      "text": "我需要帮助",
+      "keywords": [
+        "我",
+        "需要",
+        "帮助"
+      ],
+      "aliases": [
+        "帮帮我",
+        "需要帮忙",
+        "帮一下我"
+      ],
+      "group": "F",
+      "card": 6,
+      "note": "双手伸出要稳",
+      "video": "clips/038-wo-xuyao-bangzhu.mp4",
+      "poster": "clips/038-wo-xuyao-bangzhu.jpg",
+      "motion": "clips/038-wo-xuyao-bangzhu.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "039",
+      "slug": "039-wo-mingbai-le",
+      "text": "我明白了",
+      "keywords": [
+        "我",
+        "明白"
+      ],
+      "aliases": [
+        "懂了"
+      ],
+      "group": "F",
+      "card": 6,
+      "note": "点头同步",
+      "video": "clips/039-wo-mingbai-le.mp4",
+      "poster": "clips/039-wo-mingbai-le.jpg",
+      "motion": "clips/039-wo-mingbai-le.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    },
+    {
+      "id": "040",
+      "slug": "040-wo-hen-kaixin",
+      "text": "我很开心",
+      "keywords": [
+        "我",
+        "很",
+        "开心"
+      ],
+      "aliases": [
+        "很开心"
+      ],
+      "group": "F",
+      "card": 6,
+      "note": "表情强烈，结尾停住",
+      "video": "clips/040-wo-hen-kaixin.mp4",
+      "poster": "clips/040-wo-hen-kaixin.jpg",
+      "motion": "clips/040-wo-hen-kaixin.json",
+      "duration": null,
+      "has_2d": false,
+      "has_3d": false
+    }
+  ]
+}

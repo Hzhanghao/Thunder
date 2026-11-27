@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手语辅助演示</title>
+<link rel="stylesheet" href="css/样式.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./第三方/three/three.module.js",
+    "three/addons/": "./第三方/three/addons/",
+    "@pixiv/three-vrm": "./第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>手语辅助演示</h1>
+  <label class="picker">换人模
+    <select id="avatar-select"></select>
+  </label>
+  <button id="重置显示" type="button" class="ghost" title="模型显示异常时点这个">重置显示</button>
+  <div id="status">正在加载…</div>
+</header>
+
+<main>
+
+  <!-- 舞台：左＝手部特写，右＝数字人。两个都是透明背景 -->
+  <section id="stage">
+    <div class="pane" id="hand-stage">
+      <canvas></canvas>
+      <span class="pane-hint">手部特写区<br><small>放 assets/hand/hand.glb</small></span>
+      <div class="pane-label">手部特写</div>
+    </div>
+    <div class="pane" id="avatar-stage">
+      <canvas></canvas>
+      <span class="pane-hint">数字人区<br><small>放 assets/avatar/avatar.vrm</small></span>
+      <div class="pane-label">数字人</div>
+    </div>
+    <div id="no-sign" hidden>暂无手语</div>
+  </section>
+
+  <!-- 字幕：永远在，永远不被遮 -->
+  <section id="subtitle-bar">
+    <div id="subtitle">点一张话题卡，或者按住“按住说话”</div>
+  </section>
+
+  <!-- 解释卡 -->
+  <section id="explain" hidden>
+    <h2>解释卡</h2>
+    <div id="explain-body"></div>
+  </section>
+
+  <!-- 话题卡 -->
+  <section id="card-row" aria-label="话题卡"></section>
+
+  <!-- 输入区 -->
+  <section id="controls">
+    <button id="talk" type="button">按住说话</button>
+    <input id="typed" type="text" placeholder="或者在这里打字，按回车确认" autocomplete="off">
+    <select id="manual" aria-label="手动选句"></select>
+    <button id="report" type="button" class="ghost">上报缺词</button>
+    <button id="devplay" type="button" class="ghost" hidden>试播内置动画</button>
+  </section>
+
+  <div id="echo"></div>
+
+</main>
+
+<script type="module" src="js/主程序.js"></script>
+</body>
+</html>
