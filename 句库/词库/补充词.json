@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "说明": "用户补录的手语词。用 工具/新增手语词.py 生成；页面会自动与主词库合并。",
+ "words": [
+  {
+   "id": "supp_user_qidong_8e54",
+   "word": "启动",
+   "raw": "启动",
+   "variant": 0,
+   "pinyin": "qidong",
+   "pinyinRaw": "qidong",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_qidong_8e54.mp4",
+   "clip": "素材/手语词库/user_qidong_8e54.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_yuanben_338b",
+   "word": "原本",
+   "raw": "原本",
+   "variant": 0,
+   "pinyin": "yuanben",
+   "pinyinRaw": "yuanben",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_yuanben_338b.mp4",
+   "clip": "素材/手语词库/user_yuanben_338b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_shenming_248d",
+   "word": "神明",
+   "raw": "神明",
+   "variant": 0,
+   "pinyin": "shenming",
+   "pinyinRaw": "shenming",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_shenming_248d.mp4",
+   "clip": "素材/手语词库/user_shenming_248d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_jia_85be",
+   "word": "加",
+   "raw": "加",
+   "variant": 0,
+   "pinyin": "jia",
+   "pinyinRaw": "jia",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jia_85be.mp4",
+   "clip": "素材/手语词库/user_jia_85be.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_shenme_736c",
+   "word": "什么",
+   "raw": "什么",
+   "variant": 0,
+   "pinyin": "shenme",
+   "pinyinRaw": "shenme",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_shenme_736c.mp4",
+   "clip": "素材/手语词库/user_shenme_736c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_jianmian_6132",
+   "word": "见面",
+   "raw": "见面",
+   "variant": 0,
+   "pinyin": "jianmian",
+   "pinyinRaw": "jianmian",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jianmian_6132.mp4",
+   "clip": "素材/手语词库/user_jianmian_6132.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_jiayou_0622",
+   "word": "加油",
+   "raw": "加油",
+   "variant": 0,
+   "pinyin": "jiayou",
+   "pinyinRaw": "jiayou",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jiayou_0622.mp4",
+   "clip": "素材/手语词库/user_jiayou_0622.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_kuaile_f8be",
+   "word": "快乐",
+   "raw": "快乐",
+   "variant": 0,
+   "pinyin": "kuaile",
+   "pinyinRaw": "kuaile",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_kuaile_f8be.mp4",
+   "clip": "素材/手语词库/user_kuaile_f8be.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_shiwu_d595",
+   "word": "食物",
+   "raw": "食物",
+   "variant": 0,
+   "pinyin": "shiwu",
+   "pinyinRaw": "shiwu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_shiwu_d595.mp4",
+   "clip": "素材/手语词库/user_shiwu_d595.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_haoma_3eb7",
+   "word": "号码",
+   "raw": "号码",
+   "variant": 0,
+   "pinyin": "haoma",
+   "pinyinRaw": "haoma",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_haoma_3eb7.mp4",
+   "clip": "素材/手语词库/user_haoma_3eb7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_cesuo_d871",
+   "word": "厕所",
+   "raw": "厕所",
+   "variant": 0,
+   "pinyin": "cesuo",
+   "pinyinRaw": "cesuo",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_cesuo_d871.mp4",
+   "clip": "素材/手语词库/user_cesuo_d871.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_dian_9748",
+   "word": "电",
+   "raw": "电",
+   "variant": 0,
+   "pinyin": "dian",
+   "pinyinRaw": "dian",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_dian_9748.mp4",
+   "clip": "素材/手语词库/user_dian_9748.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_bangzhu_92e3",
+   "word": "帮助",
+   "raw": "帮助",
+   "variant": 0,
+   "pinyin": "bangzhu",
+   "pinyinRaw": "bangzhu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_bangzhu_92e3.mp4",
+   "clip": "素材/手语词库/user_bangzhu_92e3.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-11-29"
+  }
+ ]
+}

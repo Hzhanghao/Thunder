@@ -2,8 +2,9 @@
 
 import { CONFIG } from './配置.js';
 import { Matcher } from './匹配句子.js';
-import { Stage, 初始姿势 } from './三维舞台.js';
+import { Stage, 初始姿势 } from './三维舞台.js?v=6';
 import * as Speech from './语音识别.js';
+import { buildWordLib, segmentText, relatedWords, mergeSupplement } from './词库分词.js?v=4';
 
 const $ = (s) => document.querySelector(s);
 
@@ -17,6 +18,9 @@ const state = {
   cards: [],
   videoEl: null,
   modelList: [],
+  wordLibReady: null,
+  wordSeqToken: 0,
+  lastSeg: null,
 };
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
@@ -26,6 +30,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
 
 async function boot() {
   bindInput();
+  renderWordExamples();
+  window.__mainState = state;
+  state.wordLibReady = 加载3D词库();
   const 人模 = await loadModelList(); // 先拿模型列表（含用户上次选的）
   init3D(人模); // 不阻塞界面
   try {
@@ -134,7 +141,7 @@ async function init3D(useUrl = null) {
     let loaded = false;
     if (state.avatarOk) {
       try {
-        await hand.loadCloned(state.avatar, { autoPose: false, frameHand: true });
+        await hand.loadCloned(state.avatar, { autoPose: false, frameHand: true, handSide: 'R' });
         loaded = true;
       } catch (err) {
         console.warn('[hand] 克隆数字人失败：', err?.message || err);
@@ -171,6 +178,10 @@ async function init3D(useUrl = null) {
     }
   } catch (e) {
     console.warn('应用基础姿势失败', e);
+  }
+
+  if (state.handOk && state.hand) {
+    try { state.hand.followHand?.('R', { distance: 1.0, fov: 26 }); } catch { /* 老版本没有这个接口 */ }
   }
 
   updateStatus();
@@ -286,8 +297,9 @@ function updateStatus() {
   const total = state.doc?.sentences?.length ?? 0;
   const withVideo = state.doc?.sentences?.filter((s) => s.has_2d).length ?? 0;
   const mark = (ok) => (ok ? '✓' : '—');
+  const 三D数 = state.wordLib?.stats?.clips3d ?? 0;
   $('#status').textContent =
-    `数字人 ${mark(state.avatarOk)}　手部 ${mark(state.handOk)}　素材 ${withVideo}/${total}　语音识别 ${Speech.supported ? '可用' : '不可用（改用打字）'}`;
+    `数字人 ${mark(state.avatarOk)}　手部 ${mark(state.handOk)}　素材 ${withVideo}/${total}　3D词库 ${三D数 || '加载中'}　语音识别 ${Speech.supported ? '可用' : '不可用（改用打字）'}`;
 }
 
 /** 没有整句动作文件时：读 句子动作表 → 依次载入词 → 合成一个 clip */
@@ -456,10 +468,117 @@ async function 试播词串(text) {
   return await 由词名数组合成(词名, 词们);
 }
 
+/* ---------------- 手语词库（从「手语翻译官」APK 提取） ---------------- */
+
+const 三D词库路径 = '../句库/词库/手语词库.json';
+const 补充词库路径 = '../句库/词库/补充词.json';
+const 三D片段路径 = (video) => '../句库/手语动作/clips/' + String(video).replace(/\.mp4$/i, '') + '.json';
+async function 加载3D词库() {
+  try {
+    const [d, supp] = await Promise.all([
+      fetch(三D词库路径, { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }),
+      fetch(补充词库路径, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    ]);
+    const merged = mergeSupplement(d, supp);
+    const lib = buildWordLib(merged);
+    lib.stats = merged.stats;
+    console.log('[3D词库] 加载', d.stats.entries, '词条', lib.byWord.size, '词');
+    state.wordLib = lib;
+    updateStatus();
+    return lib;
+  } catch (e) {
+    console.warn('[3D词库] 加载失败', e);
+    return null;
+  }
+}
+
+function 相关词HTML(seg, lib) {
+  if (!seg) return '';
+  const misses = [...new Set(seg.tokens.filter((t) => t.kind === 'miss').map((t) => t.text))];
+  if (!misses.length) return '';
+  const parts = misses.map((ch) => {
+    const rel = relatedWords(ch, lib, 4);
+    const buttons = rel.length
+      ? rel.map((x) => `<button type="button" class="suggest" data-suggest="${esc(x.word)}">${esc(x.word)}</button>`).join('')
+      : '<span class="sug-none">暂无</span>';
+    return `<span class="sug-char">${esc(ch)}</span>${buttons}`;
+  });
+  return `<div class="suggest-row"><span class="k">可替代：</span>${parts.join(' ')}</div>`;
+}
+
+function 绑定建议(box) {
+  box.querySelectorAll('button[data-suggest]').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.wordSeqToken += 1;
+      handleText(b.dataset.suggest);
+    });
+  });
+}
+
+async function 播放3D词库(text) {
+  const lib = await state.wordLibReady;
+  if (!lib || !state.avatarOk) return false;
+  const seg = segmentText(text, lib);
+  state.lastSeg = seg;
+  const matched = seg.tokens.filter((t) => t.kind === 'word');
+  if (!matched.length) return false;
+  if (seg.coverage < 0.34) return false;
+
+  const 分词 = seg.tokens
+    .map((t) => (t.kind === 'word' ? (t.alias ? `${t.text}→${t.word}` : t.word) : t.kind === 'func' ? `(${t.text})` : `[${t.text}]`))
+    .join(' / ');
+  const 缺 = seg.tokens.filter((t) => t.kind === 'miss').map((t) => t.text).join('');
+  const 副 = $('#subtitle');
+  if (副) 副.innerHTML = esc(text) + (缺 ? `<span class="miss">（缺 ${缺.length} 字）</span>` : '');
+  const 卡 = $('#explain');
+  if (卡) {
+    卡.hidden = false;
+    $('#explain-body').innerHTML =
+      `<div><span class="k">分词：</span>${esc(分词)}</div>` +
+      `<div><span class="k">3D 覆盖：</span>${Math.round(seg.coverage * 100)}%（${matched.length} 个词）` +
+      (缺 ? `　<span style="color:#ffb020">缺字：${esc(缺)}</span>` : '') + `</div>` +
+      `<div><span class="k">说明：</span>用词库 3D 动作顺序拼接；虚词不单独打手语，缺字会明确标出。</div>` +
+      相关词HTML(seg, lib);
+    绑定建议($('#explain-body'));
+  }
+
+  const 有3D = matched.filter((t) => t.entry.has3d !== false);
+  if (!有3D.length) return false;
+  const clips = await Promise.all(有3D.map((t) =>
+    fetch(encodeURI(三D片段路径(t.entry.video)), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)));
+  const seq = 有3D.map((t, i) => ({ t, clip: clips[i] })).filter((x) => x.clip);
+  if (!seq.length) return false;
+
+  const token = ++state.wordSeqToken;
+  let i = 0;
+  const step = () => {
+    if (token !== state.wordSeqToken) return;
+    if (i >= seq.length) {
+      say(`3D 词库：播放完毕（${seq.length} 个动作）`);
+      return;
+    }
+    const x = seq[i++];
+    const r1 = state.avatar?.playClip(x.clip);
+    const r2 = state.hand?.playClip(x.clip);
+    if (!(r1?.ok || r2?.ok)) { step(); return; }
+    say(`3D 词库：${x.t.text}（${x.t.entry.pinyinRaw || x.t.entry.pinyin}）　${i}/${seq.length}`);
+    setTimeout(step, Math.max(250, (x.clip.duration || 1) * 1000 + 60));
+  };
+  step();
+  return true;
+}
+
 /* ---------------- 播放 ---------------- */
 
 async function play(item) {
   hideBadge();
+  state.lastSeg = null;
+  state.wordSeqToken += 1;
   $('#subtitle').textContent = item.text;
   renderExplain(item);
 
@@ -491,26 +610,20 @@ async function play(item) {
     // 没有动作数据是正常状态，不用报错
   }
 
-  // 2) 退到 2D 兜底
-  if (!played) played = playVideo(item);
-
-  // 2.5) 整句没有映射时，尝试把这句话切成已存的词，逐词播放
+  // 2) 词库 3D：把句子切成词，用冰之女皇逐词打手语
   if (!played) {
-    try {
-      const c = await 试播词串(item.text);
-      if (c) {
-        const r1 = state.avatar?.playClip(c);
-        const r2 = state.hand?.playClip(c);
-        played = !!(r1?.ok || r2?.ok);
-      }
-    } catch { /* 忽略 */ }
+    try { played = await 播放3D词库(item.text); } catch (err) { console.warn('[3D词库] 播放失败', err); }
   }
 
-  // 3) 都没有 -> 明确标「暂无手语」，不臆造
+  // 3) 2D 兜底（只有确实有 2D 素材时才走）
+  if (!played && item.has_2d) played = playVideo(item);
+
+  // 4) 都没有 -> 明确标「暂无手语」，不臆造
   if (!played) showBadge(item);
 }
 
 function playVideo(item) {
+  if (!item.has_2d) return false;
   const pane = $('#hand-stage');
   if (!state.videoEl) {
     const v = document.createElement('video');
@@ -555,6 +668,19 @@ function hideBadge() {
 }
 
 /* ---------------- 输入 ---------------- */
+
+function renderWordExamples() {
+  const box = $('#word-examples');
+  if (!box) return;
+  const 例句 = ['东南大学', '今天天气很好', '我想喝水', '你叫什么名字', '很高兴认识你'];
+  for (const text of 例句) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.addEventListener('click', () => handleText(text));
+    box.appendChild(b);
+  }
+}
 
 function bindInput() {
   const talk = $('#talk');
@@ -611,10 +737,11 @@ function bindInput() {
 
   $('#report').addEventListener('click', () => {
     const text = $('#subtitle').textContent || '';
+    const missing = (state.lastSeg?.tokens || []).filter((t) => t.kind === 'miss').map((t) => t.text);
     const list = JSON.parse(localStorage.getItem('missingReports') || '[]');
-    list.push({ text, at: new Date().toISOString() });
+    list.push({ text, missing, at: new Date().toISOString() });
     localStorage.setItem('missingReports', JSON.stringify(list));
-    say(`已记录缺词反馈（累计 ${list.length} 条），会写进测试材料。`);
+    say(`已记录缺词反馈（累计 ${list.length} 条）${missing.length ? '，缺字：' + missing.join('') : ''}，会写进测试材料。`);
   });
 
   window.addEventListener('keydown', (e) => {
@@ -631,13 +758,23 @@ function bindInput() {
 async function handleText(text) {
   text = String(text).trim();
   if (!text) return;
+  state.lastSeg = null;
   $('#echo').innerHTML = `我听到的是：<b>${esc(text)}</b>`;
   const { best, score } = state.matcher.match(text);
-  if (best) {
+  // 带空格的模板句（如「我叫_____」）不直接播，否则会把名字/地名丢掉；交给原句分词
+  if (best && !/_/.test(best.text)) {
     play(best);
     return;
   }
-  // 句库没有这句 → 试着切成已存的词，逐词播放
+  hideBadge();
+
+  // 句库没有这句 → 优先用 3D 词库：任意文本都可以切词后逐词打手语
+  try {
+    const ok = await 播放3D词库(text);
+    if (ok) return;
+  } catch (err) { console.warn('[3D词库] 播放失败', err); }
+
+  // 3D 词库覆盖不足 → 试着用本地手工动作块
   try {
     const c = await 试播词串(text);
     if (c) {
@@ -649,15 +786,25 @@ async function handleText(text) {
       return;
     }
   } catch { /* 忽略 */ }
+
   {
     hideBadge();
     renderExplain({ text, keywords: [], note: '' });
+    const seg = state.wordLib ? segmentText(text, state.wordLib) : null;
+    state.lastSeg = seg;
+    const 分词 = seg
+      ? seg.tokens.map((t) => (t.kind === 'word' ? (t.alias ? `${t.text}→${t.word}` : t.word) : t.kind === 'func' ? `(${t.text})` : `[${t.text}]`)).join(' / ')
+      : '';
+    const 缺 = seg ? seg.tokens.filter((t) => t.kind === 'miss').map((t) => t.text).join('') : '';
     const sub = $('#subtitle');
     sub.innerHTML = `${esc(text)}<span class="miss">（这句我还不会）</span>`;
     $('#no-sign').hidden = false;
     $('#explain-body').innerHTML =
-      `<div><span class="k">说明：</span>句库里没有匹配的句子（相似度 ${(score * 100).toFixed(0)} 分，低于 ${(CONFIG.matchThreshold * 100).toFixed(0)} 分不硬凑）。</div>` +
-      `<div><span class="k">建议：</span>抽一张话题卡，或者从手动选句里挑一句。</div>`;
+      `<div><span class="k">说明：</span>句库没有匹配句（${(score * 100).toFixed(0)} 分，低于 ${(CONFIG.matchThreshold * 100).toFixed(0)} 分不硬凑），3D 词库覆盖也低于 34%。</div>` +
+      (seg ? `<div><span class="k">分词：</span>${esc(分词)}　<span style="color:#ffb020">缺字：${esc(缺 || '无')}</span></div>` : '') +
+      (seg ? 相关词HTML(seg, state.wordLib) : '') +
+      `<div><span class="k">建议：</span>换一种说法，或去「手语词库」页查单个词的打法。</div>`;
+    绑定建议($('#explain-body'));
     state.avatar?.clear();
     state.hand?.clear();
   }

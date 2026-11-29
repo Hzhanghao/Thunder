@@ -1,0 +1,569 @@
+/* 词库手语页：独立布局，沿用 样式.css 的配色变量 */
+
+body.vocab-page {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  padding: 0;
+  overflow: hidden;
+}
+
+.vocab-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #12151b;
+  flex: none;
+}
+.vocab-header h1 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.vocab-header h1 small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dim);
+  margin-left: 6px;
+}
+.back-link {
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.back-link:hover { color: var(--text); border-color: var(--accent); }
+.stat {
+  font-size: 12px;
+  color: var(--dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+#stat { margin-left: auto; }
+a.stat:hover { color: var(--accent); }
+.vocab-header .stat + .stat { margin-left: 12px; }
+
+.vocab-main {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr) 320px;
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 58px);
+  min-height: 0;
+}
+
+.vocab-side,
+.vocab-center,
+.vocab-detail {
+  min-height: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.vocab-side {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.side-top {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+#q {
+  width: 100%;
+  background: #10141b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+#q:focus { outline: none; border-color: var(--accent); }
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  max-height: 112px;
+  overflow: auto;
+}
+.cat {
+  border: 1px solid var(--line);
+  background: #10141b;
+  color: var(--dim);
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cat:hover { color: var(--text); border-color: #3c4657; }
+.cat.active {
+  background: rgba(77, 163, 255, .16);
+  border-color: var(--accent);
+  color: #cfe6ff;
+}
+.cat b { font-weight: 600; opacity: .8; margin-left: 3px; }
+.side-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.link-btn {
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.link-btn:hover { color: var(--accent); }
+
+.word-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px;
+}
+.word-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  padding: 7px 9px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.word-item:hover { background: #1c222c; }
+.word-item.active { background: rgba(77, 163, 255, .14); }
+.word-item .w {
+  font-size: 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.word-item .p {
+  font-size: 11px;
+  color: var(--dim);
+  margin-left: auto;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.word-item .sub {
+  font-size: 10px;
+  color: #6b7686;
+  margin-top: 2px;
+  display: flex;
+  gap: 6px;
+}
+.word-item .v {
+  color: var(--warn);
+}
+.word-item .cats-mini { color: #5f6b7d; }
+
+.vocab-center {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  overflow: auto;
+}
+
+.player-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 50% 0%, #f4f6f9 0%, #dfe4ec 60%, #cfd6e1 100%);
+  border: 1px solid #303746;
+}
+#player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+#player[src=""] { visibility: hidden; }
+.player-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  color: #4b5565;
+  font-size: 14px;
+  pointer-events: none;
+}
+.player-hint strong { font-size: 18px; color: #2b3442; }
+.player-hint span { font-size: 12px; color: #6a7484; }
+.player-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 17, 21, .78);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+.player-sub {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 14px;
+  background: linear-gradient(transparent, rgba(15, 17, 21, .82));
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+  letter-spacing: 1px;
+  min-height: 44px;
+}
+.player-sub small {
+  font-size: 12px;
+  color: #b9c4d4;
+  margin-left: 8px;
+  letter-spacing: 0;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+  font-size: 12px;
+  color: var(--dim);
+}
+.transport button {
+  background: #10141b;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+  min-width: 38px;
+}
+.transport button:hover { border-color: var(--accent); }
+.transport button.primary {
+  background: rgba(77, 163, 255, .18);
+  border-color: var(--accent);
+  color: #d8ebff;
+  min-width: 66px;
+}
+.transport select {
+  background: #10141b;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12px;
+}
+.transport label { display: flex; align-items: center; gap: 5px; }
+.transport .check { cursor: pointer; }
+.progress { margin-left: auto; font-family: ui-monospace, Consolas, monospace; }
+
+.trans-form {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+#text {
+  flex: 1;
+  min-width: 0;
+  background: #10141b;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+}
+#text:focus { outline: none; border-color: var(--accent); }
+.trans-form button {
+  background: rgba(77, 163, 255, .2);
+  border: 1px solid var(--accent);
+  color: #d8ebff;
+  border-radius: 9px;
+  padding: 0 18px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.trans-form button:hover { background: rgba(77, 163, 255, .32); }
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+}
+.example {
+  border: 1px dashed #39414f;
+  background: #141820;
+  color: #b8c2d0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.example:hover { border-color: var(--accent); color: #d8ebff; }
+
+.token-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+  flex: none;
+}
+.coverage { font-family: ui-monospace, Consolas, monospace; }
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-content: flex-start;
+  flex: none;
+  min-height: 74px;
+}
+.tokens .empty { color: #6b7686; font-size: 13px; padding: 8px 2px; }
+.token {
+  position: relative;
+  background: #10141b;
+  border: 1px solid #333c4b;
+  border-radius: 9px;
+  color: var(--text);
+  font: inherit;
+  padding: 6px 10px 5px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
+}
+.token:hover { border-color: var(--accent); }
+.token .tw { font-size: 17px; display: block; }
+.token .tp { font-size: 10px; color: var(--dim); display: block; font-family: ui-monospace, Consolas, monospace; }
+.token.v1 { border-color: var(--warn); }
+.token.miss {
+  border-style: dashed;
+  border-color: #8a4b4b;
+  color: #ffb0b0;
+  cursor: default;
+  opacity: .85;
+}
+.token.miss .tp { color: #a86b6b; }
+.token.func {
+  border-style: dashed;
+  border-color: #39414f;
+  color: #6b7686;
+  cursor: default;
+  opacity: .7;
+}
+.token.cur {
+  background: rgba(77, 163, 255, .2);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.token.miss.cur, .token.func.cur { box-shadow: none; background: #10141b; }
+.token .badge {
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  background: var(--warn);
+  color: #201400;
+  border-radius: 999px;
+  font-size: 9px;
+  padding: 0 4px;
+  line-height: 14px;
+}
+
+.vocab-detail {
+  padding: 12px;
+  overflow: auto;
+}
+.vocab-detail h2 {
+  font-size: 12px;
+  color: var(--accent);
+  margin: 0 0 8px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+.vocab-detail h2:not(:first-child) { margin-top: 18px; }
+.detail .big {
+  font-size: 30px;
+  margin: 2px 0 2px;
+  letter-spacing: 2px;
+}
+.detail .py {
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--dim);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.kv {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 4px 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.kv dt { color: var(--dim); }
+.kv dd { margin: 0; color: #d6dce6; word-break: break-all; }
+.kv a { color: var(--accent); }
+.variants { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.variants button {
+  border: 1px solid #39414f;
+  background: #10141b;
+  color: var(--text);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.variants button.active { border-color: var(--warn); color: var(--warn); }
+.detail .dim, .about .dim { color: var(--dim); font-size: 12px; line-height: 1.65; }
+.detail p { margin: 0 0 8px; font-size: 13px; }
+.about p { font-size: 12px; line-height: 1.7; color: #b8c2d0; margin: 0 0 8px; }
+.about code {
+  background: #10141b;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+@media (max-width: 1180px) {
+  body.vocab-page { overflow: auto; }
+  .vocab-main {
+    grid-template-columns: 260px minmax(0, 1fr);
+    height: auto;
+  }
+  .vocab-side { max-height: 72vh; }
+  .vocab-detail { grid-column: 1 / -1; }
+  .player-wrap { min-height: 260px; aspect-ratio: 4 / 3; flex: none; }
+}
+
+@media (max-width: 760px) {
+  .vocab-main { grid-template-columns: 1fr; padding: 8px; }
+  .vocab-side { max-height: 42vh; }
+  .vocab-header { flex-wrap: wrap; }
+  .vocab-header h1 { font-size: 16px; }
+  .stat { margin-left: 0; }
+  .player-wrap { min-height: 240px; }
+}
+
+.word-item.unavailable { opacity: .55; }
+.word-item.unavailable .cats-mini { color: #a86b6b; }
+
+.player-hint[hidden], .player-tag[hidden], .vocab-page [hidden] { display: none !important; }
+
+/* 3D 冰之女皇模式 */
+.stage3d {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 50% 0%, #1c2230 0%, #0f1115 70%);
+}
+.stage3d canvas { display: block; width: 100%; height: 100%; }
+.stage3d .pane-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8a9b;
+  font-size: 13px;
+  pointer-events: none;
+}
+.player-wrap.mode-3d #player { display: none; }
+.player-wrap.mode-3d .player-hint { color: #b9c4d4; }
+.player-wrap.mode-3d .player-hint strong { color: #eef1f6; }
+.player-wrap.mode-3d .player-hint span { color: #8b97a8; }
+.mode-switch {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mode-switch .mode {
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  padding: 6px 9px;
+  background: #10141b;
+  color: var(--dim);
+  font-size: 12px;
+}
+.mode-switch .mode + .mode { border-left: 1px solid var(--line); }
+.mode-switch .mode.active {
+  background: rgba(77, 163, 255, .18);
+  color: #d8ebff;
+}
+#mode-3d.active { background: rgba(255, 176, 32, .16); color: #ffd27a; }
+
+/* 3D 模式里的右手特写 */
+.hand3d {
+  position: absolute;
+  right: 10px;
+  bottom: 52px;
+  width: 36%;
+  height: 58%;
+  border: 1px solid #3a4658;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(120% 100% at 50% 0%, #232b3a 0%, #0f1115 75%);
+}
+.hand3d canvas { display: block; width: 100%; height: 100%; }
+.hand3d-label {
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  font-size: 11px;
+  color: #93a0b3;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .hand3d { width: 42%; height: 46%; bottom: 46px; }
+}
+
+.word-item .b3 {
+  font-size: 9px;
+  line-height: 13px;
+  padding: 0 3px;
+  border: 1px solid #6b5a2e;
+  border-radius: 3px;
+  color: #ffcf6a;
+  background: rgba(255, 176, 32, .1);
+}
+
+/* 单字绑定（如 原→原本） */
+.token.alias { border-color: #6fbf8f; }
+.token.alias .tp { color: #8fd3a8; }

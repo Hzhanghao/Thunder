@@ -644,10 +644,47 @@ export class Stage {
     this.model?.updateMatrixWorld(true);
   }
 
-  /** 手部特写镜头：对准左手，用长焦拉远拍，避免相机塞进身体 */
-  _frameHand() {
+  /** 手部特写：跟随某只手移动，始终把手放在画面中心 */
+  followHand(side = 'R', { distance = 0.55, fov = 22 } = {}) {
     const THREE = this.THREE;
-    const hand = this._findByNames(['LeftHand', 'L_Hand']);
+    if (!THREE) return false;
+    cancelAnimationFrame(this._handFollowRaf);
+    const p = new THREE.Vector3();
+    const q = new THREE.Vector3();
+    const handNames = side === 'R' ? ['RightHand', 'R_Hand'] : ['LeftHand', 'L_Hand'];
+    const midNames = side === 'R' ? ['RightFinger21', 'R_Finger21'] : ['LeftFinger21', 'L_Finger21'];
+    const dx = side === 'R' ? 0.12 : -0.12;
+    const tick = () => {
+      this._handFollowRaf = requestAnimationFrame(tick);
+      const h = this._findByNames(handNames);
+      if (!h) return;
+      h.updateWorldMatrix(true, false);
+      h.getWorldPosition(p);
+      const f = this._findByNames(midNames);
+      if (f) {
+        f.updateWorldMatrix(true, false);
+        f.getWorldPosition(q);
+        p.add(q).multiplyScalar(0.5);
+      }
+      this.camera.fov = fov;
+      this.camera.updateProjectionMatrix();
+      this.camera.position.set(p.x + dx, p.y + 0.07, p.z + distance);
+      this.camera.lookAt(p);
+      if (this.controls) this.controls.target.copy(p);
+    };
+    tick();
+    return true;
+  }
+
+  stopFollowHand() {
+    cancelAnimationFrame(this._handFollowRaf);
+    this._handFollowRaf = null;
+  }
+
+  /** 手部特写镜头：对准左手，用长焦拉远拍，避免相机塞进身体 */
+  _frameHand(side = 'L') {
+    const THREE = this.THREE;
+    const hand = this._findByNames(side === 'R' ? ['RightHand', 'R_Hand'] : ['LeftHand', 'L_Hand']);
     if (!hand) {
       this._frame(this.model);
       return;
@@ -700,7 +737,7 @@ export class Stage {
   }
 
   /** 复用另一个舞台已经加载好的模型（省一次下载和解析），用第二台相机拍手部特写 */
-  async loadCloned(source, { autoPose = true, frameHand = false } = {}) {
+  async loadCloned(source, { autoPose = true, frameHand = false, handSide = 'L', hideClothes = false } = {}) {
     if (!source?.model) throw new Error('源模型不存在');
     const THREE = this.THREE;
     const { clone } = await import('three/addons/utils/SkeletonUtils.js');
@@ -715,11 +752,16 @@ export class Stage {
     this.animations = source.animations || [];
     if (source.isFBX) this._dimLights();
     if (autoPose) this._aPose();
+    if (hideClothes) {
+      model.traverse((o) => {
+        if ((o.isMesh || o.isSkinnedMesh) && o.name !== 'Body') o.visible = false;
+      });
+    }
 
     if (frameHand) {
-      this._frameHand();
+      this._frameHand(handSide);
       const label = this.pane.querySelector('.pane-label, .tag');
-      if (label) label.textContent = '手部特写（同一模型的左手）';
+      if (label) label.textContent = `手部特写（同一模型的${handSide === 'R' ? '右' : '左'}手）`;
     } else {
       this._frame(model);
     }

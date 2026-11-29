@@ -1,0 +1,73 @@
+{
+ "generated": "2026-11-29",
+ "clips": 1002,
+ "tracksPerClip": {
+  "36": 1002
+ },
+ "durationMedian": 2.8,
+ "durationMax": 5.36,
+ "bad": [],
+ "missing": [
+  {
+   "word": "自然",
+   "video": "sign_language_word_00000854.mp4",
+   "categories": [
+    "common"
+   ]
+  }
+ ],
+ "categories": {
+  "common": {
+   "total": 1342,
+   "has3d": 1341
+  },
+  "comminicate": {
+   "total": 13,
+   "has3d": 13
+  },
+  "digital_metering": {
+   "total": 11,
+   "has3d": 11
+  },
+  "direction": {
+   "total": 17,
+   "has3d": 17
+  },
+  "food": {
+   "total": 22,
+   "has3d": 22
+  },
+  "natural_landscape": {
+   "total": 15,
+   "has3d": 15
+  },
+  "place_names": {
+   "total": 68,
+   "has3d": 68
+  },
+  "place": {
+   "total": 24,
+   "has3d": 24
+  },
+  "profession": {
+   "total": 17,
+   "has3d": 17
+  },
+  "relationship": {
+   "total": 36,
+   "has3d": 36
+  },
+  "season": {
+   "total": 8,
+   "has3d": 8
+  },
+  "time": {
+   "total": 40,
+   "has3d": 40
+  },
+  "traffic": {
+   "total": 19,
+   "has3d": 19
+  }
+ }
+}

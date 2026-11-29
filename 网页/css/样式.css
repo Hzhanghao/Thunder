@@ -297,3 +297,60 @@ main {
   pointer-events: none;
 }
 .fallback-video.show { opacity: 1; }
+
+/* 顶部「手语词库」入口 */
+.nav-link {
+  font-size: 13px;
+  color: #cfe6ff;
+  text-decoration: none;
+  border: 1px solid #35506f;
+  background: rgba(77, 163, 255, .12);
+  border-radius: 8px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.nav-link small { color: #7f93ab; font-size: 11px; margin-left: 4px; }
+.nav-link:hover { border-color: var(--accent); background: rgba(77, 163, 255, .2); }
+
+/* 主页面：3D 词库试句 */
+.word-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.word-examples .label { font-size: 12px; color: var(--dim); }
+.word-examples button {
+  background: #141820;
+  border: 1px dashed #4a3f28;
+  color: #ffd27a;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.word-examples button:hover { border-color: var(--warn); background: rgba(255, 176, 32, .12); }
+
+/* 缺字替代建议 */
+.suggest-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+}
+.sug-char { color: var(--warn); font-size: 12px; }
+.sug-none { color: #6b7686; font-size: 11px; }
+.suggest {
+  border: 1px solid #3c4657;
+  background: #10141b;
+  color: #cfe6ff;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.suggest:hover { border-color: var(--accent); background: rgba(77, 163, 255, .14); }

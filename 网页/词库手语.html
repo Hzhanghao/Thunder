@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手语词库 · 文字转手语</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./第三方/three/three.module.js",
+    "three/addons/": "./第三方/three/addons/",
+    "@pixiv/three-vrm": "./第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="css/样式.css">
+<link rel="stylesheet" href="css/词库.css">
+</head>
+<body class="vocab-page">
+
+<header class="vocab-header">
+  <a class="back-link" href="index.html">← 返回手语演示</a>
+  <h1>手语词库 <small>文字 → 手语视频</small></h1>
+  <span id="stat" class="stat">正在加载词库…</span>
+  <a class="stat" href="../句库/词库/手语词库.json" download>下载词库 JSON</a>
+</header>
+
+<main class="vocab-main">
+
+  <aside class="vocab-side">
+    <div class="side-top">
+      <input id="q" type="search" placeholder="搜词 / 拼音，如：好 / hao" autocomplete="off">
+      <div id="cats" class="cats" aria-label="词库分类"></div>
+      <div class="side-meta"><span id="list-count">—</span><button id="clear-filter" type="button" class="link-btn">清除筛选</button></div>
+    </div>
+    <div id="words" class="word-list" role="list"></div>
+  </aside>
+
+  <section class="vocab-center">
+    <div class="player-wrap" id="player-wrap">
+      <video id="player" playsinline muted preload="auto"></video>
+      <div id="stage3d" class="stage3d" hidden>
+        <canvas></canvas>
+        <div class="pane-hint">3D 冰之女皇加载中…</div>
+        <div id="hand3d" class="hand3d" hidden>
+          <canvas></canvas>
+          <span class="hand3d-label">右手特写</span>
+        </div>
+      </div>
+      <div id="player-hint" class="player-hint">
+        <strong>输入一句话</strong>
+        <span>或点左侧词条，查看它在《手语翻译官》里的标准打法</span>
+      </div>
+      <div id="player-tag" class="player-tag" hidden></div>
+      <div id="player-sub" class="player-sub"></div>
+    </div>
+
+    <div class="transport">
+      <div class="mode-switch" role="group" aria-label="播放模式">
+        <button id="mode-video" type="button" class="mode active">标准视频</button>
+        <button id="mode-3d" type="button" class="mode">3D 冰之女皇</button>
+      </div>
+      <button id="prev" type="button" title="上一个">◀</button>
+      <button id="play" type="button" class="primary">播放</button>
+      <button id="next" type="button" title="下一个">▶</button>
+      <label>速度
+        <select id="speed">
+          <option value="0.5">0.5×</option>
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+      </label>
+      <label class="check"><input id="loop" type="checkbox"> 循环</label>
+      <label class="check"><input id="sound" type="checkbox"> 声音</label>
+      <span id="progress" class="progress">—</span>
+    </div>
+
+    <form id="trans-form" class="trans-form">
+      <input id="text" type="text" placeholder="输入一句话，例如：你好，很高兴认识你" autocomplete="off">
+      <button type="submit" class="primary">翻译并播放</button>
+    </form>
+
+    <div id="examples" class="examples" aria-label="常用语"></div>
+
+    <div class="token-head">
+      <span>分词与匹配</span>
+      <span id="coverage" class="coverage"></span>
+    </div>
+    <div id="tokens" class="tokens" aria-live="polite">
+      <span class="empty">翻译后，这里会显示每个词命中的手语视频。</span>
+    </div>
+  </section>
+
+  <aside class="vocab-detail">
+    <h2>词条 / 映射</h2>
+    <div id="detail" class="detail">
+      <p class="dim">点一个词条，查看 id、拼音、分类和视频地址。</p>
+    </div>
+
+    <h2>提取说明</h2>
+    <div class="about">
+      <p>数据来自 <b>手语翻译官</b> APK 的 <code>assets/vocalbulary</code> 词表，共 <b id="about-n"></b>。</p>
+      <p>每个词对应一条 vivo 手语视频；视频已用 MediaPipe 做动作捕捉，并重定向到冰之女皇的手指骨骼，生成可离线播放的 3D 动作。</p>
+      <p>整句连续手语在原 App 中由云端 WebSocket 合成，APK 里没有本地骨骼动作数据；本页的整句是用词级 3D 动作顺序拼接。</p>
+      <p class="dim">仅供教学与研究使用，词表与视频版权归 vivo 所有。</p>
+    </div>
+  </aside>
+
+</main>
+
+<script type="module" src="js/词库手语.js?v=29"></script>
+</body>
+</html>
