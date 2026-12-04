@@ -2,7 +2,7 @@
  "version": 1,
  "generated": "2026-11-29",
  "source": {
-  "app": "手语翻译官",
+  "app": "手语应用",
   "package": "vivo AI 数字人手语（从 base.apk 提取）",
   "assets": "assets/vocalbulary/*_sign_language_word.json",
   "note": "词表为本地词→手语视频映射；整句连续手语由 vivo 云端 WebSocket 合成，APK 内不含可离线复用的骨骼动作数据。",

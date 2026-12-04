@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-从「手语翻译官」APK 的已解包 assets 构建 Thunder 可用的手语词库。
+从「手语应用」APK 的已解包 assets 构建 Thunder 可用的手语词库。
 
 用法（在 Thunder 根目录运行）：
   python -I 工具/从APK构建手语词库.py \
@@ -209,7 +209,7 @@ def build_dataset(apk_dir: str, out_dir: str):
         "version": 1,
         "generated": "2026-11-29",
         "source": {
-            "app": "手语翻译官",
+            "app": "手语应用",
             "package": "vivo AI 数字人手语（从 base.apk 提取）",
             "assets": "assets/vocalbulary/*_sign_language_word.json",
             "note": "词表为本地词→手语视频映射；整句连续手语由 vivo 云端 WebSocket 合成，"
