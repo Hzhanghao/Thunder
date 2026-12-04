@@ -3,7 +3,7 @@
 // 剪辑点：句库/词库/视频剪辑点.json（去掉每条视频首尾静息帧）
 
 import { Stage, 初始姿势 } from './三维舞台.js?v=6';
-import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=4';
+import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=9';
 
 const $ = (s) => document.querySelector(s);
 const DATA_URL = '../句库/词库/手语词库.json';
@@ -227,11 +227,11 @@ function renderTokens(tokens) {
   tokens.forEach((t) => {
     const el = document.createElement(t.kind === 'word' ? 'button' : 'span');
     if (t.kind === 'word') el.type = 'button';
-    el.className = 'token ' + t.kind + (t.kind === 'word' && t.entry.variant ? ' v1' : '') + (t.alias ? ' alias' : '');
+    el.className = 'token ' + t.kind + (t.kind === 'word' && t.entry.variant ? ' v1' : '') + (t.alias ? (' alias ' + (t.aliasKind === 'auto' ? 'auto' : 'bind')) : '');
     if (t.kind === 'word') {
-      const badge = t.alias ? '<span class="badge">绑</span>' : (t.entries.length > 1 ? '<span class="badge">多版</span>' : '');
+      const badge = t.alias ? `<span class="badge">${t.aliasKind === 'auto' ? '替' : '绑'}</span>` : (t.entries.length > 1 ? '<span class="badge">多版</span>' : '');
       el.innerHTML = `<span class="tw">${esc(t.text)}</span><span class="tp">${esc(t.entry.pinyin)}</span>${badge}`;
-      el.title = t.alias ? `${t.text} → ${t.word}（单字绑定）` : `${t.word} · ${t.entry.pinyinRaw || ''} · 点这个位置开始播`;
+      el.title = t.alias ? `${t.text} → ${t.word}（${t.aliasKind === 'auto' ? '自动替代' : '手动绑定'}）` : `${t.word} · ${t.entry.pinyinRaw || ''} · 点这个位置开始播`;
       el.addEventListener('click', () => {
         const idx = state.playlist.findIndex((x) => x.token === t);
         if (idx >= 0) playIndex(idx);

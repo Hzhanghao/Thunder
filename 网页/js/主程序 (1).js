@@ -653,7 +653,7 @@ async function handleText(text) {
     hideBadge();
     renderExplain({ text, keywords: [], note: '' });
     const sub = $('#subtitle');
-    sub.innerHTML = `${esc(text)}<span class="miss">（这句我还不会）</span>`;
+    sub.innerHTML = `${esc(text)}<span class="miss">（暂无可播放动作）</span>`;
     $('#no-sign').hidden = false;
     $('#explain-body').innerHTML =
       `<div><span class="k">说明：</span>句库里没有匹配的句子（相似度 ${(score * 100).toFixed(0)} 分，低于 ${(CONFIG.matchThreshold * 100).toFixed(0)} 分不硬凑）。</div>` +

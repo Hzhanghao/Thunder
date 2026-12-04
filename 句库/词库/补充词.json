@@ -274,6 +274,111 @@
    "has3d": true,
    "source": "补充词",
    "added": "2026-11-29"
+  },
+  {
+   "id": "supp_user_jiyi_4a3d",
+   "word": "技艺",
+   "raw": "技艺",
+   "variant": 0,
+   "pinyin": "jiyi",
+   "pinyinRaw": "jiyi",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jiyi_4a3d.mp4",
+   "clip": "素材/手语词库/user_jiyi_4a3d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "supp_user_chaoshui_df6b",
+   "word": "潮水",
+   "raw": "潮水",
+   "variant": 0,
+   "pinyin": "chaoshui",
+   "pinyinRaw": "chaoshui",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_chaoshui_df6b.mp4",
+   "clip": "素材/手语词库/user_chaoshui_df6b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "supp_user_wangzherongyao_ccb6",
+   "word": "王者荣耀",
+   "raw": "王者荣耀",
+   "variant": 0,
+   "pinyin": "wangzherongyao",
+   "pinyinRaw": "wangzherongyao",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_wangzherongyao_ccb6.mp4",
+   "clip": "素材/手语词库/user_wangzherongyao_ccb6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "supp_user_duizhe_ad0f",
+   "word": "对着",
+   "raw": "对着",
+   "variant": 0,
+   "pinyin": "duizhe",
+   "pinyinRaw": "duizhe",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_duizhe_ad0f.mp4",
+   "clip": "素材/手语词库/user_duizhe_ad0f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-04"
+  },
+  {
+   "id": "supp_user_wushu_cba7",
+   "word": "武术",
+   "raw": "武术",
+   "variant": 0,
+   "pinyin": "wushu",
+   "pinyinRaw": "wushu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_wushu_cba7.mp4",
+   "clip": "素材/手语词库/user_wushu_cba7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-04"
   }
  ]
 }

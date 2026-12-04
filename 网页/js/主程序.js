@@ -4,7 +4,7 @@ import { CONFIG } from './配置.js';
 import { Matcher } from './匹配句子.js';
 import { Stage, 初始姿势 } from './三维舞台.js?v=6';
 import * as Speech from './语音识别.js';
-import { buildWordLib, segmentText, relatedWords, mergeSupplement } from './词库分词.js?v=4';
+import { buildWordLib, segmentText, relatedWords, mergeSupplement } from './词库分词.js?v=9';
 
 const $ = (s) => document.querySelector(s);
 
@@ -525,14 +525,17 @@ async function 播放3D词库(text) {
   state.lastSeg = seg;
   const matched = seg.tokens.filter((t) => t.kind === 'word');
   if (!matched.length) return false;
-  if (seg.coverage < 0.34) return false;
 
   const 分词 = seg.tokens
     .map((t) => (t.kind === 'word' ? (t.alias ? `${t.text}→${t.word}` : t.word) : t.kind === 'func' ? `(${t.text})` : `[${t.text}]`))
     .join(' / ');
   const 缺 = seg.tokens.filter((t) => t.kind === 'miss').map((t) => t.text).join('');
+  const 替代 = seg.tokens.filter((t) => t.alias).map((t) => `${t.text}→${t.word}`);
   const 副 = $('#subtitle');
-  if (副) 副.innerHTML = esc(text) + (缺 ? `<span class="miss">（缺 ${缺.length} 字）</span>` : '');
+  if (副) {
+    副.innerHTML = esc(text) +
+      (缺 ? `<span class="miss">（缺 ${缺.length} 字）</span>` : 替代.length ? `<span class="miss">（含替代词）</span>` : '');
+  }
   const 卡 = $('#explain');
   if (卡) {
     卡.hidden = false;
@@ -540,7 +543,8 @@ async function 播放3D词库(text) {
       `<div><span class="k">分词：</span>${esc(分词)}</div>` +
       `<div><span class="k">3D 覆盖：</span>${Math.round(seg.coverage * 100)}%（${matched.length} 个词）` +
       (缺 ? `　<span style="color:#ffb020">缺字：${esc(缺)}</span>` : '') + `</div>` +
-      `<div><span class="k">说明：</span>用词库 3D 动作顺序拼接；虚词不单独打手语，缺字会明确标出。</div>` +
+      `<div><span class="k">说明：</span>用词库 3D 动作顺序拼接；缺词会优先自动使用替代词，虚词不单独打手语。</div>` +
+      (替代.length ? `<div><span class="k">替代词：</span>${esc(替代.join('、'))}</div>` : '') +
       相关词HTML(seg, lib);
     绑定建议($('#explain-body'));
   }
@@ -797,10 +801,10 @@ async function handleText(text) {
       : '';
     const 缺 = seg ? seg.tokens.filter((t) => t.kind === 'miss').map((t) => t.text).join('') : '';
     const sub = $('#subtitle');
-    sub.innerHTML = `${esc(text)}<span class="miss">（这句我还不会）</span>`;
+    sub.innerHTML = `${esc(text)}<span class="miss">（暂无可播放动作）</span>`;
     $('#no-sign').hidden = false;
     $('#explain-body').innerHTML =
-      `<div><span class="k">说明：</span>句库没有匹配句（${(score * 100).toFixed(0)} 分，低于 ${(CONFIG.matchThreshold * 100).toFixed(0)} 分不硬凑），3D 词库覆盖也低于 34%。</div>` +
+      `<div><span class="k">说明：</span>没有匹配到可播放的词或替代词（句库相似度 ${(score * 100).toFixed(0)} 分）。</div>` +
       (seg ? `<div><span class="k">分词：</span>${esc(分词)}　<span style="color:#ffb020">缺字：${esc(缺 || '无')}</span></div>` : '') +
       (seg ? 相关词HTML(seg, state.wordLib) : '') +
       `<div><span class="k">建议：</span>换一种说法，或去「手语词库」页查单个词的打法。</div>`;

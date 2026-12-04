@@ -567,3 +567,7 @@ a.stat:hover { color: var(--accent); }
 /* 单字绑定（如 原→原本） */
 .token.alias { border-color: #6fbf8f; }
 .token.alias .tp { color: #8fd3a8; }
+
+/* 自动替代词 */
+.token.alias.auto { border-color: #d39a4a; }
+.token.alias.auto .tp { color: #e2b574; }

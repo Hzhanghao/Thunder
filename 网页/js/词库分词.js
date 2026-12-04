@@ -1,4 +1,5 @@
 // 词库分词：正向/反向最大匹配，供「手语演示」和「词库手语」共用
+import { SINGLE_CHAR_BINDINGS } from './单字绑定.js?v=2';
 // 数据来自 句库/词库/手语词库.json（手语应用 APK 提取）
 
 export const FUNC_WORDS = new Set('的了着过吗呢吧啊呀嘛哦嗯咯啦呗');
@@ -10,6 +11,37 @@ export const CHAR_ALIASES = {
   '神': '神明',
   '启': '启动',
   '几': '什么',
+};
+
+// 用户确认的整词绑定
+export const WORD_ALIASES = {
+  '母亲': '妈妈',
+  '术': '技艺',
+  '武': '武术',
+  '对': '对着',
+};
+
+// 缺词时自动借用的近义/相关整词（第一个存在的目标生效）
+export const AUTO_ALIASES = {
+  '老婆': ['爱人'], '老板': ['领导', '经理'], '前': ['前面'], '停': ['停止'],
+  '台风': ['刮风'], '帮忙': ['帮助'], '报警': ['警察'], '急救': ['医院', '医生'],
+  '火警': ['警察'], '头疼': ['感冒', '难受'], '头痛': ['感冒', '难受'],
+  '痛': ['难受'], '疼': ['难受'], '病': ['感冒', '医院'],
+  '受伤': ['医院', '医生'], '流血': ['医院', '医生'], '体检': ['医院', '医生'],
+  '消毒': ['干净'], '退货': ['换'], '尺码': ['号码'], '市场': ['超市', '商店'],
+  '项目': ['工作'], '文件': ['纸'], '邮件': ['电子邮件'], '视频': ['电影', '照片'],
+  '面试': ['工作', '考试'], '简历': ['经历', '介绍'], '耳机': ['手机', '声音'],
+  '登录': ['密码'], 'Wi-Fi': ['网络'], 'wifi': ['网络'], '拍照': ['照片'], '语音': ['声音'],
+  '微信': ['手机', '短信'], '难过': ['伤心', '难受'], '生气': ['脾气'],
+  '困': ['累', '睡觉'], '怎么': ['怎么样'], '回': ['回家'], '睡': ['睡觉'],
+  '帮': ['帮助'], '学': ['学习'], '教': ['教室'], '写': ['写字'], '读': ['阅读'],
+  '开': ['开始', '开车'], '关': ['关系', '关心'], '住': ['居住'],
+  '接': ['接受', '接待'], '恭喜': ['高兴'], '保重': ['照顾'],
+  '馒头': ['包子'], '可乐': ['饮料'], '导航': ['地图'], '迷路': ['地图'],
+  '救命': ['帮助', '医生', '警察'], '扫码': ['手机'], '付款': ['钱'],
+  '现金': ['钱'], '微信支付': ['手机'], '支付宝': ['手机'], '名字': ['姓名'],
+  '路': ['道路'], '新年': ['春节'], '银行卡': ['钱', '号码'],
+  '手机号': ['电话', '号码'], '岁': ['年龄'], '视频通话': ['电话'],
 };
 
 export function normalizeChars(text) {
@@ -33,6 +65,26 @@ export function uniqueByVideo(arr) {
   return out;
 }
 
+function buildAliasMap(byWord) {
+  const map = new Map();
+  const put = (key, target, kind) => {
+    if (!key || !target || byWord.has(key)) return;
+    if (!byWord.get(target)?.length) return;
+    if (!map.has(key)) map.set(key, { target, kind });
+  };
+  for (const [key, target] of Object.entries(CHAR_ALIASES)) put(key, target, 'explicit');
+  for (const [key, target] of Object.entries(WORD_ALIASES)) put(key, target, 'explicit');
+  for (const [key, targets] of Object.entries(AUTO_ALIASES)) {
+    const target = (targets || []).find((t) => byWord.get(t)?.length);
+    if (target) put(key, target, 'auto');
+  }
+  for (const [key, target] of Object.entries(SINGLE_CHAR_BINDINGS)) {
+    put(key, target, 'auto');
+  }
+  const aliasMaxLen = Math.max(0, ...Array.from(map.keys(), (k) => k.length));
+  return { map, aliasMaxLen };
+}
+
 export function buildWordLib(data, { skipUnavailable = true } = {}) {
   const byWord = new Map();
   for (const w of data.words || []) {
@@ -47,16 +99,19 @@ export function buildWordLib(data, { skipUnavailable = true } = {}) {
     arr.push(...uniq);
   }
   const maxLen = Math.max(1, ...Array.from(byWord.keys(), (w) => w.length));
-  return { byWord, maxLen, stats: data.stats || {} };
+  const aliases = buildAliasMap(byWord);
+  return { byWord, maxLen, aliasMap: aliases.map, aliasMaxLen: aliases.aliasMaxLen, stats: data.stats || {} };
 }
 
 function wordToken(chars, start, hit) {
+  const isAlias = hit.kind && hit.kind !== 'word';
   return {
     kind: 'word',
     text: chars.slice(start, start + hit.L).map((c) => c.o).join(''),
-    word: hit.key,
+    word: hit.target || hit.key,
     entries: hit.arr,
     entry: hit.arr[0],
+    ...(isAlias ? { alias: true, aliasKind: hit.kind, matchLen: hit.L } : {}),
   };
 }
 
@@ -76,10 +131,14 @@ function greedy(chars, lib, reverse) {
     let i = 0;
     while (i < chars.length) {
       let hit = null;
-      for (let L = Math.min(lib.maxLen, chars.length - i); L >= 1; L--) {
+      const maxL = Math.min(Math.max(lib.maxLen, lib.aliasMaxLen || 0), chars.length - i);
+      for (let L = maxL; L >= 1; L--) {
         const key = chars.slice(i, i + L).map((c) => c.n).join('');
         const arr = lib.byWord.get(key);
-        if (arr) { hit = { key, arr, L }; break; }
+        if (arr) { hit = { key, arr, L, kind: 'word' }; break; }
+        const al = lib.aliasMap?.get(key);
+        const alArr = al && lib.byWord.get(al.target);
+        if (alArr) { hit = { key, arr: alArr, L, kind: al.kind, target: al.target }; break; }
       }
       if (hit) {
         tokens.push(wordToken(chars, i, hit));
@@ -95,10 +154,14 @@ function greedy(chars, lib, reverse) {
   const rev = [];
   while (i >= 0) {
     let hit = null;
-    for (let L = Math.min(lib.maxLen, i + 1); L >= 1; L--) {
+    const maxL = Math.min(Math.max(lib.maxLen, lib.aliasMaxLen || 0), i + 1);
+    for (let L = maxL; L >= 1; L--) {
       const key = chars.slice(i - L + 1, i + 1).map((c) => c.n).join('');
       const arr = lib.byWord.get(key);
-      if (arr) { hit = { key, arr, L }; break; }
+      if (arr) { hit = { key, arr, L, kind: 'word' }; break; }
+      const al = lib.aliasMap?.get(key);
+      const alArr = al && lib.byWord.get(al.target);
+      if (alArr) { hit = { key, arr: alArr, L, kind: al.kind, target: al.target }; break; }
     }
     if (hit) {
       rev.push(wordToken(chars, i - hit.L + 1, hit));
@@ -149,23 +212,7 @@ export function segmentText(text, lib) {
   if (!chars.length) return { tokens: [], text: String(text || ''), ...metrics([]) };
   const f = greedy(chars, lib, false);
   const b = greedy(chars, lib, true);
-  const raw = better(f, b);
-  const tokens = raw.map((t) => {
-    if (t.kind !== 'miss') return t;
-    const target = CHAR_ALIASES[t.text];
-    if (!target) return t;
-    const arr = lib.byWord.get(target);
-    if (!arr || !arr.length) return t;
-    return {
-      kind: 'word',
-      text: t.text,
-      word: target,
-      entries: arr,
-      entry: arr[0],
-      alias: true,
-      matchLen: t.text.length,
-    };
-  });
+  const tokens = better(f, b);
   return { tokens, text: String(text || ''), ...metrics(tokens) };
 }
 
