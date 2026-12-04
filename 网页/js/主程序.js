@@ -4,7 +4,7 @@ import { CONFIG } from './配置.js';
 import { Matcher } from './匹配句子.js';
 import { Stage, 初始姿势 } from './三维舞台.js?v=6';
 import * as Speech from './语音识别.js';
-import { buildWordLib, segmentText, relatedWords, mergeSupplement } from './词库分词.js?v=9';
+import { buildWordLib, segmentText, relatedWords, mergeSupplement } from './词库分词.js?v=12';
 
 const $ = (s) => document.querySelector(s);
 

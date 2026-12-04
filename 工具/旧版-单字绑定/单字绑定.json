@@ -1,0 +1,7625 @@
+{
+ "generated": "2026-12-04",
+ "libraryWords": 1372,
+ "singleEntries": 287,
+ "chars": 1148,
+ "missingSingles": 858,
+ "bound": 814,
+ "skipped": [
+  {
+   "char": "乌",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "亮",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "仓",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "件",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "任",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "份",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "仿",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "伤",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "佛",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "使",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "依",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "促",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "兰",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "台",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "吉",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "哈",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "圳",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "宁",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "山",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "庄",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "建",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "徽",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "昆",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "昌",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "架",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "汉",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "沈",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "津",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "浩",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "港",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "湖",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "湾",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "王",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "石",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "线",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "肃",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "苏",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "荣",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "萨",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "蒙",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "藏",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "袖",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "郑",
+   "reason": "语义偏离过大"
+  },
+  {
+   "char": "龙",
+   "reason": "语义偏离过大"
+  }
+ ],
+ "items": [
+  {
+   "char": "丈",
+   "target": "丈夫",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "专",
+   "target": "专家",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "世",
+   "target": "世界",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "业",
+   "target": "业务",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "严",
+   "target": "严格",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "中",
+   "target": "中间",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "丰",
+   "target": "丰富",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "临",
+   "target": "临时",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "为",
+   "target": "为什么",
+   "kind": "auto",
+   "targetCategories": [
+    "comminicate",
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "主",
+   "target": "主要",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "久",
+   "target": "不久",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "么",
+   "target": "什么",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "乐",
+   "target": "快乐",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "乒",
+   "target": "乒乓球",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "乓",
+   "target": "乒乓球",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "也",
+   "target": "也许",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "习",
+   "target": "习惯",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "争",
+   "target": "竞争",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "事",
+   "target": "事件",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "互",
+   "target": "互相",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "亚",
+   "target": "亚洲",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "交",
+   "target": "交流",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "享",
+   "target": "享受",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "京",
+   "target": "北京",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "亲",
+   "target": "亲戚",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "什",
+   "target": "什么",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "今",
+   "target": "今天",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "介",
+   "target": "介绍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "仍",
+   "target": "仍然",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "代",
+   "target": "代替",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "以",
+   "target": "以后",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "们",
+   "target": "你们",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "价",
+   "target": "价格",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "休",
+   "target": "休假",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "优",
+   "target": "优点",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "伙",
+   "target": "伙伴",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "传",
+   "target": "传送",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "估",
+   "target": "估计",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "伴",
+   "target": "伙伴",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "住",
+   "target": "居住",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "体",
+   "target": "身体",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "何",
+   "target": "如何",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "作",
+   "target": "工作",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "侄",
+   "target": "侄子",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "侈",
+   "target": "奢侈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "便",
+   "target": "方便",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "保",
+   "target": "保护",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "信",
+   "target": "信息",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "俩",
+   "target": "你俩",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "修",
+   "target": "修理",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "候",
+   "target": "气候",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "倦",
+   "target": "疲倦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "偏",
+   "target": "偏僻",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "停",
+   "target": "停止",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "偶",
+   "target": "偶尔",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "傅",
+   "target": "师傅",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "傲",
+   "target": "傲慢",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "僻",
+   "target": "偏僻",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "儿",
+   "target": "儿童",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "允",
+   "target": "允许",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "充",
+   "target": "充足",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "先",
+   "target": "先前",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "克",
+   "target": "千克",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "入",
+   "target": "深入",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "全",
+   "target": "全部",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "共",
+   "target": "共同",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "关",
+   "target": "关系",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "兴",
+   "target": "高兴",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "其",
+   "target": "其次",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "具",
+   "target": "家具",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "典",
+   "target": "词典",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "冒",
+   "target": "感冒",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "写",
+   "target": "写字",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "决",
+   "target": "决定",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "况",
+   "target": "情况",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "净",
+   "target": "干净",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "准",
+   "target": "准备",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "减",
+   "target": "减少",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "凭",
+   "target": "凭证",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "分",
+   "target": "分钟",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "划",
+   "target": "比划",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "则",
+   "target": "法则",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "刚",
+   "target": "刚才",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "判",
+   "target": "判断",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "利",
+   "target": "便利",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "别",
+   "target": "特别",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "刮",
+   "target": "刮风",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "season"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "刷",
+   "target": "刷牙",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "刻",
+   "target": "时刻",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "前",
+   "target": "前面",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "direction"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "剧",
+   "target": "京剧",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "力",
+   "target": "力量",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "办",
+   "target": "办法",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "功",
+   "target": "成功",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "务",
+   "target": "服务",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "动",
+   "target": "动车",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "助",
+   "target": "帮助",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "励",
+   "target": "鼓励",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "势",
+   "target": "手势",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "勇",
+   "target": "勇敢",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "匀",
+   "target": "匀称",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "化",
+   "target": "变化",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "匙",
+   "target": "钥匙",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "医",
+   "target": "医生",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "升",
+   "target": "提升",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "午",
+   "target": "中午",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "单",
+   "target": "单纯",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "博",
+   "target": "博士",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "卧",
+   "target": "卧室",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "卫",
+   "target": "卫生",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "印",
+   "target": "印象",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "危",
+   "target": "危机",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "厅",
+   "target": "餐厅",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "历",
+   "target": "历史",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "厉",
+   "target": "厉害",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "厌",
+   "target": "厌恶",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "厕",
+   "target": "厕所",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "原",
+   "target": "原来",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "厨",
+   "target": "厨房",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "参",
+   "target": "参观",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "及",
+   "target": "及时",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "友",
+   "target": "友谊",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "反",
+   "target": "反差",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "叔",
+   "target": "叔叔",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "受",
+   "target": "受不了",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "变",
+   "target": "变化",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "古",
+   "target": "旧",
+   "kind": "synonym",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "句",
+   "target": "句子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "只",
+   "target": "只要",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "可",
+   "target": "可以",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "史",
+   "target": "历史",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "号",
+   "target": "号码",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "司",
+   "target": "公司",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "合",
+   "target": "合格",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "同",
+   "target": "同时",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "名",
+   "target": "名声",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "向",
+   "target": "方向",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "否",
+   "target": "是否",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "启",
+   "target": "启动",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "吵",
+   "target": "吵架",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "吸",
+   "target": "吸烟",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "告",
+   "target": "告诉",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "员",
+   "target": "会员",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "周",
+   "target": "周到",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "呼",
+   "target": "叫",
+   "kind": "synonym",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "命",
+   "target": "生命",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "咖",
+   "target": "咖啡",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "咨",
+   "target": "咨询",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "咱",
+   "target": "咱俩",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "咳",
+   "target": "咳嗽",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "品",
+   "target": "品尝",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "响",
+   "target": "影响",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "哥",
+   "target": "哥哥",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "唱",
+   "target": "唱歌",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "啡",
+   "target": "咖啡",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "啤",
+   "target": "啤酒",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "喜",
+   "target": "喜欢",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "嗽",
+   "target": "咳嗽",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "器",
+   "target": "机器",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "回",
+   "target": "回家",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "因",
+   "target": "因此",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "困",
+   "target": "困难",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "围",
+   "target": "周围",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "direction"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "国",
+   "target": "国家",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "图",
+   "target": "图书馆",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "地",
+   "target": "地方",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "场",
+   "target": "场合",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "址",
+   "target": "地址",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "坚",
+   "target": "坚持",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "城",
+   "target": "城市",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "域",
+   "target": "领域",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "基",
+   "target": "基本",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "堂",
+   "target": "食堂",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "堵",
+   "target": "堵车",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "塑",
+   "target": "塑料",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "境",
+   "target": "环境",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "增",
+   "target": "增加",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "士",
+   "target": "博士",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "声",
+   "target": "声音",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "处",
+   "target": "处理",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "备",
+   "target": "筹备",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "复",
+   "target": "复习",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "夜",
+   "target": "夜晚",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "夫",
+   "target": "爱人",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "失",
+   "target": "失败",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "头",
+   "target": "头发",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "契",
+   "target": "契机",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "奖",
+   "target": "奖金",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "奢",
+   "target": "奢侈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "奶",
+   "target": "奶奶",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "如",
+   "target": "如果",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "妈",
+   "target": "妈妈",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "妙",
+   "target": "巧妙",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "妨",
+   "target": "妨碍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "妹",
+   "target": "妹妹",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "始",
+   "target": "开始",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "姐",
+   "target": "姐姐",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "姑",
+   "target": "姑娘",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "委",
+   "target": "委屈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "姿",
+   "target": "姿态",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "娘",
+   "target": "姑娘",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "婴",
+   "target": "婴儿",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "嫌",
+   "target": "嫌疑",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "子",
+   "target": "孩子",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "孝",
+   "target": "孝敬",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "季",
+   "target": "季节",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "season"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "学",
+   "target": "学习",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "孩",
+   "target": "孩子",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "完",
+   "target": "完成",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "定",
+   "target": "规定",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "宜",
+   "target": "便宜",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "宝",
+   "target": "宝宝",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "审",
+   "target": "审问",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "客",
+   "target": "客户",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "室",
+   "target": "教室",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "害",
+   "target": "害怕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "容",
+   "target": "容易",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "宾",
+   "target": "宾馆",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "宿",
+   "target": "宿舍",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "密",
+   "target": "密码",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "寒",
+   "target": "寒假",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "寝",
+   "target": "寝室",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "察",
+   "target": "观察",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "对",
+   "target": "对着",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "寻",
+   "target": "探寻",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "导",
+   "target": "导游",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "寿",
+   "target": "寿命",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "封",
+   "target": "信封",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "将",
+   "target": "将来",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "尊",
+   "target": "尊敬",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "尔",
+   "target": "偶尔",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "尝",
+   "target": "品尝",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "尾",
+   "target": "尾巴",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "局",
+   "target": "邮局",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "层",
+   "target": "云层",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "居",
+   "target": "居住",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "屈",
+   "target": "委屈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "展",
+   "target": "发展",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "属",
+   "target": "亲属",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "履",
+   "target": "履历",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "岁",
+   "target": "年龄",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "岳",
+   "target": "岳父",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "川",
+   "target": "川流不息",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "州",
+   "target": "城市",
+   "kind": "synonym",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "工",
+   "target": "工人",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "巧",
+   "target": "巧妙",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "差",
+   "target": "差不多",
+   "kind": "auto",
+   "targetCategories": [
+    "comminicate",
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "己",
+   "target": "自己",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "巴",
+   "target": "尾巴",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "巾",
+   "target": "毛巾",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "币",
+   "target": "货币",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "市",
+   "target": "超市",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "师",
+   "target": "师傅",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "席",
+   "target": "出席",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "帮",
+   "target": "帮助",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "常",
+   "target": "经常",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "帽",
+   "target": "帽子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "幸",
+   "target": "幸福",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "幼",
+   "target": "幼儿园",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "幽",
+   "target": "幽默",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "广",
+   "target": "广播",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "床",
+   "target": "起床",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "序",
+   "target": "顺序",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "应",
+   "target": "应该",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "店",
+   "target": "商店",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "度",
+   "target": "态度",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "廉",
+   "target": "廉洁",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "延",
+   "target": "延后",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "开",
+   "target": "开车",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "弃",
+   "target": "放弃",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "式",
+   "target": "方式",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "弟",
+   "target": "弟弟",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "录",
+   "target": "记录",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "形",
+   "target": "形式",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "彩",
+   "target": "彩色",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "影",
+   "target": "影响",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "彼",
+   "target": "彼此",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "征",
+   "target": "体征",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "待",
+   "target": "接待",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "律",
+   "target": "法律",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "徒",
+   "target": "徒弟",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "得",
+   "target": "得意",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "必",
+   "target": "必须",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "忆",
+   "target": "回忆",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "志",
+   "target": "志气",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "忘",
+   "target": "忘记",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "忽",
+   "target": "忽然",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "怀",
+   "target": "怀疑",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "态",
+   "target": "态度",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "怎",
+   "target": "怎么样",
+   "kind": "auto",
+   "targetCategories": [
+    "comminicate",
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "怕",
+   "target": "害怕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "怜",
+   "target": "可怜",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "思",
+   "target": "思考",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "急",
+   "target": "急躁",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "性",
+   "target": "性格",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "总",
+   "target": "总结",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "恭",
+   "target": "恭敬",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "息",
+   "target": "消息",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "恶",
+   "target": "厌恶",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "悉",
+   "target": "熟悉",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "悔",
+   "target": "后悔",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "悟",
+   "target": "觉悟",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "悠",
+   "target": "悠久",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "悦",
+   "target": "喜悦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "悲",
+   "target": "悲惨",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "情",
+   "target": "情况",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "惜",
+   "target": "可惜",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "惠",
+   "target": "实惠",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "惨",
+   "target": "悲惨",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "惯",
+   "target": "习惯",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "愉",
+   "target": "愉快",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "意",
+   "target": "意见",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "感",
+   "target": "感动",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "愿",
+   "target": "愿意",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "慕",
+   "target": "羡慕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "慧",
+   "target": "智慧",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "成",
+   "target": "成功",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "戒",
+   "target": "戒指",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "或",
+   "target": "或者",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "戚",
+   "target": "亲戚",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "户",
+   "target": "客户",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "房",
+   "target": "房子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "所",
+   "target": "所以",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "手",
+   "target": "手表",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "才",
+   "target": "才能",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "托",
+   "target": "摩托车",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "扩",
+   "target": "扩展",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "扮",
+   "target": "打扮",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "扰",
+   "target": "打扰",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "批",
+   "target": "批判",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "技",
+   "target": "技术",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "折",
+   "target": "打折",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "护",
+   "target": "护士",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "报",
+   "target": "报名",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "担",
+   "target": "担心",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "拒",
+   "target": "拒绝",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "招",
+   "target": "招待",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "拜",
+   "target": "拜年",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "拥",
+   "target": "拥挤",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "拾",
+   "target": "收拾",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "持",
+   "target": "坚持",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "指",
+   "target": "戒指",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "据",
+   "target": "单据",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "捷",
+   "target": "便捷",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "授",
+   "target": "教授",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "掌",
+   "target": "鼓掌",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "排",
+   "target": "排队",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "探",
+   "target": "探索",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "接",
+   "target": "接待",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "措",
+   "target": "措施",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "摄",
+   "target": "摄影",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "摩",
+   "target": "摩托车",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "播",
+   "target": "广播",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "攀",
+   "target": "攀比",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "支",
+   "target": "支持",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "收",
+   "target": "收获",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "改",
+   "target": "改变",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "故",
+   "target": "故事",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "效",
+   "target": "效果",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "教",
+   "target": "教练",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "敢",
+   "target": "勇敢",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "敬",
+   "target": "敬礼",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "数",
+   "target": "数学",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "整",
+   "target": "整理",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "文",
+   "target": "文化",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "斑",
+   "target": "斑马线",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "料",
+   "target": "材料",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "斤",
+   "target": "公斤",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "断",
+   "target": "判断",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "施",
+   "target": "措施",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "旁",
+   "target": "旁边",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "旅",
+   "target": "旅游",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "无",
+   "target": "无论",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "早",
+   "target": "早上",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "时",
+   "target": "时间",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "明",
+   "target": "明天",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "易",
+   "target": "交易",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "星",
+   "target": "星期六",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "昨",
+   "target": "昨天",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "晚",
+   "target": "晚上",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "普",
+   "target": "普遍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "智",
+   "target": "智慧",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "暂",
+   "target": "暂时",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "暑",
+   "target": "暑假",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "暖",
+   "target": "暖和",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "曾",
+   "target": "曾经",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "替",
+   "target": "代替",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "月",
+   "target": "月亮",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "朋",
+   "target": "朋友",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "服",
+   "target": "服务",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "期",
+   "target": "假期",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "木",
+   "target": "树",
+   "kind": "synonym",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "末",
+   "target": "周末",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "术",
+   "target": "技艺",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "机",
+   "target": "机场",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "杂",
+   "target": "杂志",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "材",
+   "target": "材料",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "杜",
+   "target": "杜绝",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "束",
+   "target": "结束",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "条",
+   "target": "面条",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "杭",
+   "target": "杭州",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "杯",
+   "target": "杯子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "板",
+   "target": "黑板",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "林",
+   "target": "森林",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "果",
+   "target": "成果",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "染",
+   "target": "污染",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "柿",
+   "target": "西红柿",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "标",
+   "target": "标题",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "校",
+   "target": "学校",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "样",
+   "target": "样子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "核",
+   "target": "核对",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "格",
+   "target": "表格",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "案",
+   "target": "答案",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "桌",
+   "target": "桌子",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "梯",
+   "target": "电梯",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "森",
+   "target": "森林",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "椅",
+   "target": "椅子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "植",
+   "target": "植物",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "楚",
+   "target": "清楚",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "橡",
+   "target": "橡皮",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "欢",
+   "target": "欢迎",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "欧",
+   "target": "欧洲",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "款",
+   "target": "贷款",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "歉",
+   "target": "抱歉",
+   "kind": "auto",
+   "targetCategories": [
+    "comminicate",
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "歌",
+   "target": "唱歌",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "止",
+   "target": "停止",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "此",
+   "target": "彼此",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "步",
+   "target": "步骤",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "武",
+   "target": "武术",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "母",
+   "target": "妈妈",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "比",
+   "target": "比划",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "毕",
+   "target": "毕业",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "氏",
+   "target": "摄氏度",
+   "kind": "auto",
+   "targetCategories": [
+    "season"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "民",
+   "target": "民族",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "气",
+   "target": "气场",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "氛",
+   "target": "气氛",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "求",
+   "target": "要求",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "江",
+   "target": "长江",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "污",
+   "target": "污染",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "汽",
+   "target": "汽车",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "沙",
+   "target": "沙发",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "没",
+   "target": "没有",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "油",
+   "target": "加油",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "治",
+   "target": "治理",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "泛",
+   "target": "广泛",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "注",
+   "target": "注册",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "泳",
+   "target": "蛙泳",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "泼",
+   "target": "活泼",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "洁",
+   "target": "纯洁",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "洋",
+   "target": "海洋",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "洒",
+   "target": "潇洒",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "洲",
+   "target": "亚洲",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "活",
+   "target": "活动",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "流",
+   "target": "流行",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "测",
+   "target": "测验",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "济",
+   "target": "经济",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "浙",
+   "target": "浙江",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "浪",
+   "target": "浪费",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "浮",
+   "target": "轻浮",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "海",
+   "target": "海浪",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "消",
+   "target": "消费",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "涕",
+   "target": "鼻涕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "涵",
+   "target": "包涵",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "清",
+   "target": "清楚",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "温",
+   "target": "温度",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "season"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "游",
+   "target": "游览",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "滨",
+   "target": "哈尔滨",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "漂",
+   "target": "漂亮",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "演",
+   "target": "演出",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "潇",
+   "target": "潇洒",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "潮",
+   "target": "潮水",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "澳",
+   "target": "澳门",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "激",
+   "target": "激动",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "濒",
+   "target": "濒临",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "火",
+   "target": "火车",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "烈",
+   "target": "热烈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "烟",
+   "target": "吸烟",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "烤",
+   "target": "烤鸭",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "烦",
+   "target": "麻烦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "烧",
+   "target": "发烧",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "然",
+   "target": "忽然",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "照",
+   "target": "照顾",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "熊",
+   "target": "熊猫",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "熟",
+   "target": "熟悉",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "父",
+   "target": "爸爸",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "爷",
+   "target": "爷爷",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "爸",
+   "target": "爸爸",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "片",
+   "target": "照片",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "牙",
+   "target": "牙膏",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "物",
+   "target": "物质",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "特",
+   "target": "特别",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "状",
+   "target": "状态",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "率",
+   "target": "轻率",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "环",
+   "target": "环境",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "现",
+   "target": "现在",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "珍",
+   "target": "珍贵",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "球",
+   "target": "地球",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "理",
+   "target": "理发",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "瓜",
+   "target": "西瓜",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "甘",
+   "target": "甜",
+   "kind": "synonym",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "生",
+   "target": "生命",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "甥",
+   "target": "外甥",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "由",
+   "target": "由于",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "申",
+   "target": "申请",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "画",
+   "target": "绘画",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "界",
+   "target": "世界",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "留",
+   "target": "留学",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "疆",
+   "target": "新疆",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "疑",
+   "target": "怀疑",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "疲",
+   "target": "疲倦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "症",
+   "target": "症状",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "痛",
+   "target": "痛苦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "登",
+   "target": "登记",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "皮",
+   "target": "皮肤",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "益",
+   "target": "收益",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "盒",
+   "target": "盒子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "盘",
+   "target": "盘子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "目",
+   "target": "目的",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "直",
+   "target": "直接",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "相",
+   "target": "相对",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "眼",
+   "target": "眼镜",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "睡",
+   "target": "睡觉",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "睦",
+   "target": "和睦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "矗",
+   "target": "矗立",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "知",
+   "target": "知道",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "码",
+   "target": "号码",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "研",
+   "target": "研究",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "础",
+   "target": "基础",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "硕",
+   "target": "硕士",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "确",
+   "target": "明确",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "碍",
+   "target": "妨碍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "礼",
+   "target": "礼貌",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "神",
+   "target": "神明",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "禁",
+   "target": "禁止",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "福",
+   "target": "幸福",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "离",
+   "target": "距离",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "秀",
+   "target": "优秀",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "秉",
+   "target": "秉性",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "科",
+   "target": "科学",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "秘",
+   "target": "秘密",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "称",
+   "target": "叫",
+   "kind": "synonym",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "程",
+   "target": "过程",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "究",
+   "target": "研究",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "突",
+   "target": "突然",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "窍",
+   "target": "窍门",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "立",
+   "target": "矗立",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "竞",
+   "target": "竞争",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "竟",
+   "target": "竟然",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "章",
+   "target": "文章",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "童",
+   "target": "儿童",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "端",
+   "target": "端正",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "符",
+   "target": "符合",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "第",
+   "target": "第二",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "答",
+   "target": "答案",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "筹",
+   "target": "筹备",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "签",
+   "target": "签证",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "简",
+   "target": "简单",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "算",
+   "target": "打算",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "管",
+   "target": "管理",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "籍",
+   "target": "国籍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "米",
+   "target": "米饭",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "粮",
+   "target": "粮食",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "精",
+   "target": "精彩",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "糕",
+   "target": "蛋糕",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "系",
+   "target": "关系",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "素",
+   "target": "因素",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "索",
+   "target": "探索",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "紧",
+   "target": "紧张",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "纠",
+   "target": "纠纷",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "约",
+   "target": "约会",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "纯",
+   "target": "纯洁",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "纳",
+   "target": "采纳",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "纷",
+   "target": "纠纷",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "练",
+   "target": "练习",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "绍",
+   "target": "介绍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "经",
+   "target": "经常",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "结",
+   "target": "结果",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "绘",
+   "target": "绘画",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "络",
+   "target": "网络",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "绝",
+   "target": "绝密",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "继",
+   "target": "继续",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "绩",
+   "target": "成绩",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "绪",
+   "target": "情绪",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "续",
+   "target": "继续",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "维",
+   "target": "维护",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "编",
+   "target": "编码",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "缘",
+   "target": "缘故",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "缺",
+   "target": "完整无缺",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "罩",
+   "target": "口罩",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "置",
+   "target": "处置",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "羞",
+   "target": "害羞",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "羡",
+   "target": "羡慕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "羽",
+   "target": "羽毛球",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "翻",
+   "target": "翻译",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "耀",
+   "target": "光",
+   "kind": "synonym",
+   "targetCategories": [
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "老",
+   "target": "老师",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "考",
+   "target": "考察",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "者",
+   "target": "或者",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "而",
+   "target": "从而",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "耐",
+   "target": "耐心",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "耸",
+   "target": "耸立",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "耽",
+   "target": "耽误",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "聊",
+   "target": "聊天儿",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "职",
+   "target": "职业",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "联",
+   "target": "互联网",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "聘",
+   "target": "聘用",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "聪",
+   "target": "聪明",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "肤",
+   "target": "皮肤",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "肥",
+   "target": "胖",
+   "kind": "synonym",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "肩",
+   "target": "摩肩接踵",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "育",
+   "target": "教育",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "胆",
+   "target": "胆量",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "背",
+   "target": "背面",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "胜",
+   "target": "胜利",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "胳",
+   "target": "胳膊",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "脾",
+   "target": "脾气",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "膊",
+   "target": "胳膊",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "膏",
+   "target": "牙膏",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "自",
+   "target": "自己",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "致",
+   "target": "致敬",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "舍",
+   "target": "舍弃",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "舒",
+   "target": "舒服",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "舞",
+   "target": "舞蹈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "航",
+   "target": "航空",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "般",
+   "target": "一般",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "艰",
+   "target": "艰难",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "色",
+   "target": "色彩",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "艺",
+   "target": "艺术",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "节",
+   "target": "节日",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "英",
+   "target": "英勇",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "苹",
+   "target": "苹果",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "范",
+   "target": "规范",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "获",
+   "target": "收获",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "萄",
+   "target": "葡萄",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "著",
+   "target": "著名",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "葡",
+   "target": "葡萄",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "蕉",
+   "target": "香蕉",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "虑",
+   "target": "考虑",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "蛋",
+   "target": "蛋糕",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "蛙",
+   "target": "蛙泳",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "融",
+   "target": "金融",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "行",
+   "target": "不行",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "街",
+   "target": "街道",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "衣",
+   "target": "衣服",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "表",
+   "target": "表格",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "袋",
+   "target": "塑料袋",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "袜",
+   "target": "袜子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "裕",
+   "target": "富裕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "裙",
+   "target": "裙子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "裤",
+   "target": "裤子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "见",
+   "target": "见面",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "观",
+   "target": "观察",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "规",
+   "target": "规定",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "视",
+   "target": "视察",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "览",
+   "target": "游览",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "觉",
+   "target": "觉悟",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "解",
+   "target": "解决",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "言",
+   "target": "语言",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "警",
+   "target": "警察",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "profession"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "计",
+   "target": "计划",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "认",
+   "target": "认识",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "讨",
+   "target": "讨论",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "训",
+   "target": "训练",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "议",
+   "target": "会议",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "记",
+   "target": "记录",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "讲",
+   "target": "讲话",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "许",
+   "target": "许可",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "论",
+   "target": "不论",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "访",
+   "target": "访问",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "证",
+   "target": "证明",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "评",
+   "target": "批评",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "识",
+   "target": "认识",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "诉",
+   "target": "告诉",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "译",
+   "target": "翻译",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "试",
+   "target": "考试",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "诚",
+   "target": "诚实",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "话",
+   "target": "电话",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "诞",
+   "target": "诞生",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "询",
+   "target": "咨询",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "该",
+   "target": "应该",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "语",
+   "target": "语言",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "误",
+   "target": "误会",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "诱",
+   "target": "引诱",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "读",
+   "target": "阅读",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "课",
+   "target": "课程",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "调",
+   "target": "空调",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "谅",
+   "target": "原谅",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "谊",
+   "target": "友谊",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "谐",
+   "target": "和谐",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "谢",
+   "target": "谢谢",
+   "kind": "auto",
+   "targetCategories": [
+    "comminicate",
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "谦",
+   "target": "谦让",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "象",
+   "target": "气象",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "貌",
+   "target": "礼貌",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "贝",
+   "target": "宝贝",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "relationship"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "负",
+   "target": "负责",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "责",
+   "target": "负责",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "败",
+   "target": "失败",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "账",
+   "target": "结账",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "货",
+   "target": "货币",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "质",
+   "target": "质量",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "贫",
+   "target": "贫困",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "购",
+   "target": "网购",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "贷",
+   "target": "贷款",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "贸",
+   "target": "贸易",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "资",
+   "target": "资金",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "赛",
+   "target": "比赛",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "起",
+   "target": "起床",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "超",
+   "target": "超过",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "足",
+   "target": "充足",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "跑",
+   "target": "跑步",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "距",
+   "target": "距离",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "路",
+   "target": "道路",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "跳",
+   "target": "跳舞",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "踵",
+   "target": "摩肩接踵",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "蹈",
+   "target": "舞蹈",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "躁",
+   "target": "急躁",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "身",
+   "target": "身体",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "车",
+   "target": "汽车",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "轮",
+   "target": "齿轮",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "较",
+   "target": "比较",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "辛",
+   "target": "辛苦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "边",
+   "target": "旁边",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "辽",
+   "target": "辽宁",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "迅",
+   "target": "迅速",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "迎",
+   "target": "欢迎",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "运",
+   "target": "运动",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "违",
+   "target": "违法",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "迟",
+   "target": "推迟",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "适",
+   "target": "适应",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "通",
+   "target": "通过",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "逛",
+   "target": "逛街",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "速",
+   "target": "迅速",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "遇",
+   "target": "相遇",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "遍",
+   "target": "遍地",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "道",
+   "target": "道理",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "遗",
+   "target": "遗忘",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "邀",
+   "target": "邀请",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "那",
+   "target": "那时",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "邮",
+   "target": "邮局",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "邻",
+   "target": "邻居",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "郊",
+   "target": "郊区",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "部",
+   "target": "部分",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "配",
+   "target": "配合",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "酒",
+   "target": "酒店",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "酝",
+   "target": "酝酿",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "酿",
+   "target": "酝酿",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "采",
+   "target": "采纳",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "释",
+   "target": "解释",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "里",
+   "target": "里程",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "重",
+   "target": "重视",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "量",
+   "target": "胆量",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "金",
+   "target": "金融",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "鉴",
+   "target": "鉴于",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "钟",
+   "target": "分钟",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "time"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "钥",
+   "target": "钥匙",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "铁",
+   "target": "地铁",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "锅",
+   "target": "火锅",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "错",
+   "target": "错误",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "镜",
+   "target": "镜子",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "闪",
+   "target": "闪电",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "间",
+   "target": "空间",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "闹",
+   "target": "热闹",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "闻",
+   "target": "新闻",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "阅",
+   "target": "阅读",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "阐",
+   "target": "阐明",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "队",
+   "target": "排队",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "防",
+   "target": "预防",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "阳",
+   "target": "太阳",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "natural_landscape"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "际",
+   "target": "国际",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "陕",
+   "target": "陕西",
+   "kind": "auto-proper",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "院",
+   "target": "医院",
+   "kind": "curated",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "险",
+   "target": "危险",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "随",
+   "target": "随便",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "障",
+   "target": "障碍",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "难",
+   "target": "难受",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "需",
+   "target": "需要",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "青",
+   "target": "青年",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "静",
+   "target": "冷静",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "面",
+   "target": "面包",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "音",
+   "target": "声音",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "顶",
+   "target": "顶替",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "顺",
+   "target": "顺利",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "须",
+   "target": "必须",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "顾",
+   "target": "顾客",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "顿",
+   "target": "顿时",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "颁",
+   "target": "颁奖",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "预",
+   "target": "预防",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "领",
+   "target": "领导",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "题",
+   "target": "问题",
+   "kind": "curated",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "颜",
+   "target": "颜色",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "风",
+   "target": "刮风",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "season"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "飞",
+   "target": "飞机",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "traffic"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "食",
+   "target": "食堂",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "餐",
+   "target": "餐厅",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "饭",
+   "target": "饭店",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "饮",
+   "target": "饮料",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "饺",
+   "target": "饺子",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "food"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "馆",
+   "target": "宾馆",
+   "kind": "auto",
+   "targetCategories": [
+    "common",
+    "place"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "首",
+   "target": "首都",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "驰",
+   "target": "驰名",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "驶",
+   "target": "驾驶",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "驾",
+   "target": "驾驶",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "骄",
+   "target": "骄傲",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "验",
+   "target": "测验",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "骤",
+   "target": "步骤",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "鲁",
+   "target": "山东",
+   "kind": "synonym",
+   "targetCategories": [
+    "place_names"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "麻",
+   "target": "麻烦",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "默",
+   "target": "幽默",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "鼎",
+   "target": "大名鼎鼎",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "鼓",
+   "target": "鼓励",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "鼻",
+   "target": "鼻涕",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "齐",
+   "target": "一起",
+   "kind": "synonym",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "齿",
+   "target": "齿轮",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  },
+  {
+   "char": "龄",
+   "target": "年龄",
+   "kind": "auto",
+   "targetCategories": [
+    "common"
+   ],
+   "targetHas3d": true
+  }
+ ]
+}

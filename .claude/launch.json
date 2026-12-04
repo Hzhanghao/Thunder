@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "thunder",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-I", "C:/Users/seabot/Desktop/Thunder/工具/本地服务器.py", "8766", "C:/Users/seabot/Desktop/Thunder"],
+      "port": 8766,
+      "url": "http://127.0.0.1:8766"
+    }
+  ]
+}

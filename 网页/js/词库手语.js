@@ -3,7 +3,7 @@
 // 剪辑点：句库/词库/视频剪辑点.json（去掉每条视频首尾静息帧）
 
 import { Stage, 初始姿势 } from './三维舞台.js?v=6';
-import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=9';
+import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=12';
 
 const $ = (s) => document.querySelector(s);
 const DATA_URL = '../句库/词库/手语词库.json';

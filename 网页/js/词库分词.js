@@ -79,7 +79,10 @@ function buildAliasMap(byWord) {
     if (target) put(key, target, 'auto');
   }
   for (const [key, target] of Object.entries(SINGLE_CHAR_BINDINGS)) {
-    put(key, target, 'auto');
+    if (byWord.has(key) || !byWord.get(target)?.length) continue;
+    const existing = map.get(key);
+    if (existing && existing.kind !== 'auto') continue;
+    map.set(key, { target, kind: 'auto' });
   }
   const aliasMaxLen = Math.max(0, ...Array.from(map.keys(), (k) => k.length));
   return { map, aliasMaxLen };

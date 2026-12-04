@@ -1,45 +1,134 @@
 ﻿字,拼音,视频文件,分类,备注
-乌,wu,乌.mp4,common,语义偏离过大
-亮,liang,亮.mp4,common,语义偏离过大
-仓,cang,仓.mp4,common,语义偏离过大
-件,jian,件.mp4,common,语义偏离过大
-任,ren,任.mp4,common,语义偏离过大
-份,fen,份.mp4,common,语义偏离过大
-仿,fang,仿.mp4,common,语义偏离过大
-伤,shang,伤.mp4,common,语义偏离过大
-佛,fo,佛.mp4,common,语义偏离过大
-使,shi,使.mp4,common,语义偏离过大
-依,yi,依.mp4,common,语义偏离过大
-促,cu,促.mp4,common,语义偏离过大
-兰,lan,兰.mp4,common,语义偏离过大
-台,tai,台.mp4,common,语义偏离过大
-吉,ji,吉.mp4,common,语义偏离过大
-哈,ha,哈.mp4,common,语义偏离过大
-圳,zhen,圳.mp4,common,语义偏离过大
-宁,ning,宁.mp4,common,语义偏离过大
-山,shan,山.mp4,common,语义偏离过大
-庄,zhuang,庄.mp4,common,语义偏离过大
-建,jian,建.mp4,common,语义偏离过大
-徽,hui,徽.mp4,common,语义偏离过大
-昆,kun,昆.mp4,common,语义偏离过大
-昌,chang,昌.mp4,common,语义偏离过大
-架,jia,架.mp4,common,语义偏离过大
-汉,han,汉.mp4,common,语义偏离过大
-沈,shen,沈.mp4,common,语义偏离过大
-津,jin,津.mp4,common,语义偏离过大
-浩,hao,浩.mp4,common,语义偏离过大
-港,gang,港.mp4,common,语义偏离过大
-湖,hu,湖.mp4,common,语义偏离过大
-湾,wan,湾.mp4,common,语义偏离过大
-王,wang,王.mp4,common,语义偏离过大
-石,shi,石.mp4,common,语义偏离过大
-线,xian,线.mp4,common,语义偏离过大
-肃,su,肃.mp4,common,语义偏离过大
-苏,su,苏.mp4,common,语义偏离过大
-荣,rong,荣.mp4,common,语义偏离过大
-萨,sa,萨.mp4,common,语义偏离过大
-蒙,meng,蒙.mp4,common,语义偏离过大
-藏,zang,藏.mp4,common,语义偏离过大
-袖,xiu,袖.mp4,common,语义偏离过大
-郑,zheng,郑.mp4,common,语义偏离过大
-龙,long,龙.mp4,common,语义偏离过大
+丈,,丈.mp4,common,没有语义接近的词，或代理填了 null/无效词
+为,,为.mp4,common,没有语义接近的词，或代理填了 null/无效词
+么,,么.mp4,common,没有语义接近的词，或代理填了 null/无效词
+也,,也.mp4,common,没有语义接近的词，或代理填了 null/无效词
+仓,,仓.mp4,common,没有语义接近的词，或代理填了 null/无效词
+以,,以.mp4,common,没有语义接近的词，或代理填了 null/无效词
+们,,们.mp4,common,没有语义接近的词，或代理填了 null/无效词
+件,jian,件.mp4,common,没有语义接近的词，或代理填了 null/无效词
+任,,任.mp4,common,没有语义接近的词，或代理填了 null/无效词
+仿,,仿.mp4,common,没有语义接近的词，或代理填了 null/无效词
+伤,,伤.mp4,common,没有语义接近的词，或代理填了 null/无效词
+佛,fo,佛.mp4,common,没有语义接近的词，或代理填了 null/无效词
+依,,依.mp4,common,没有语义接近的词，或代理填了 null/无效词
+偏,,偏.mp4,common,没有语义接近的词，或代理填了 null/无效词
+兰,,兰.mp4,common,没有语义接近的词，或代理填了 null/无效词
+其,,其.mp4,common,没有语义接近的词，或代理填了 null/无效词
+具,,具.mp4,common,没有语义接近的词，或代理填了 null/无效词
+典,,典.mp4,common,没有语义接近的词，或代理填了 null/无效词
+冒,,冒.mp4,common,没有语义接近的词，或代理填了 null/无效词
+凭,,凭.mp4,common,没有语义接近的词，或代理填了 null/无效词
+利,,利.mp4,common,没有语义接近的词，或代理填了 null/无效词
+别,,别.mp4,common,没有语义接近的词，或代理填了 null/无效词
+势,,势.mp4,common,没有语义接近的词，或代理填了 null/无效词
+匙,,匙.mp4,common,没有语义接近的词，或代理填了 null/无效词
+卫,,卫.mp4,common,没有语义接近的词，或代理填了 null/无效词
+及,,及.mp4,common,没有语义接近的词，或代理填了 null/无效词
+只,,只.mp4,common,没有语义接近的词，或代理填了 null/无效词
+吉,,吉.mp4,common,没有语义接近的词，或代理填了 null/无效词
+哈,,哈.mp4,common,没有语义接近的词，或代理填了 null/无效词
+圳,,圳.mp4,common,没有语义接近的词，或代理填了 null/无效词
+士,,士.mp4,common,没有语义接近的词，或代理填了 null/无效词
+头,,头.mp4,common,没有语义接近的词，或代理填了 null/无效词
+契,,契.mp4,common,没有语义接近的词，或代理填了 null/无效词
+姑,,姑.mp4,common,没有语义接近的词，或代理填了 null/无效词
+委,,委.mp4,common,没有语义接近的词，或代理填了 null/无效词
+宁,,宁.mp4,common,没有语义接近的词，或代理填了 null/无效词
+室,,室.mp4,common,没有语义接近的词，或代理填了 null/无效词
+害,,害.mp4,common,没有语义接近的词，或代理填了 null/无效词
+封,,封.mp4,common,没有语义接近的词，或代理填了 null/无效词
+属,,属.mp4,common,没有语义接近的词，或代理填了 null/无效词
+履,,履.mp4,common,没有语义接近的词，或代理填了 null/无效词
+山,shan,山.mp4,common,没有语义接近的词，或代理填了 null/无效词
+岳,,岳.mp4,common,没有语义接近的词，或代理填了 null/无效词
+巴,,巴.mp4,common,没有语义接近的词，或代理填了 null/无效词
+席,,席.mp4,common,没有语义接近的词，或代理填了 null/无效词
+幽,,幽.mp4,common,没有语义接近的词，或代理填了 null/无效词
+庄,,庄.mp4,common,没有语义接近的词，或代理填了 null/无效词
+床,,床.mp4,common,没有语义接近的词，或代理填了 null/无效词
+建,jian,建.mp4,common,没有语义接近的词，或代理填了 null/无效词
+徽,,徽.mp4,common,没有语义接近的词，或代理填了 null/无效词
+怀,,怀.mp4,common,没有语义接近的词，或代理填了 null/无效词
+戒,,戒.mp4,common,没有语义接近的词，或代理填了 null/无效词
+托,,托.mp4,common,没有语义接近的词，或代理填了 null/无效词
+拜,,拜.mp4,common,没有语义接近的词，或代理填了 null/无效词
+指,,指.mp4,common,没有语义接近的词，或代理填了 null/无效词
+摩,,摩.mp4,common,没有语义接近的词，或代理填了 null/无效词
+攀,,攀.mp4,common,没有语义接近的词，或代理填了 null/无效词
+斑,,斑.mp4,common,没有语义接近的词，或代理填了 null/无效词
+昆,,昆.mp4,common,没有语义接近的词，或代理填了 null/无效词
+昌,,昌.mp4,common,没有语义接近的词，或代理填了 null/无效词
+星,,星.mp4,common,没有语义接近的词，或代理填了 null/无效词
+杂,,杂.mp4,common,没有语义接近的词，或代理填了 null/无效词
+束,,束.mp4,common,没有语义接近的词，或代理填了 null/无效词
+条,,条.mp4,common,没有语义接近的词，或代理填了 null/无效词
+架,jia,架.mp4,common,没有语义接近的词，或代理填了 null/无效词
+柿,,柿.mp4,common,没有语义接近的词，或代理填了 null/无效词
+梯,,梯.mp4,common,没有语义接近的词，或代理填了 null/无效词
+款,,款.mp4,common,没有语义接近的词，或代理填了 null/无效词
+汽,,汽.mp4,common,没有语义接近的词，或代理填了 null/无效词
+沈,,沈.mp4,common,没有语义接近的词，或代理填了 null/无效词
+沙,,沙.mp4,common,没有语义接近的词，或代理填了 null/无效词
+油,,油.mp4,common,没有语义接近的词，或代理填了 null/无效词
+洒,,洒.mp4,common,没有语义接近的词，或代理填了 null/无效词
+洲,,洲.mp4,common,没有语义接近的词，或代理填了 null/无效词
+济,,济.mp4,common,没有语义接近的词，或代理填了 null/无效词
+浩,,浩.mp4,common,没有语义接近的词，或代理填了 null/无效词
+湖,hu,湖.mp4,common,没有语义接近的词，或代理填了 null/无效词
+湾,,湾.mp4,common,没有语义接近的词，或代理填了 null/无效词
+滨,,滨.mp4,common,没有语义接近的词，或代理填了 null/无效词
+火,,火.mp4,common,没有语义接近的词，或代理填了 null/无效词
+然,,然.mp4,common,没有语义接近的词，或代理填了 null/无效词
+片,,片.mp4,common,没有语义接近的词，或代理填了 null/无效词
+率,,率.mp4,common,没有语义接近的词，或代理填了 null/无效词
+王,wang,王.mp4,common,没有语义接近的词，或代理填了 null/无效词
+球,,球.mp4,common,没有语义接近的词，或代理填了 null/无效词
+石,shi,石.mp4,common,没有语义接近的词，或代理填了 null/无效词
+籍,,籍.mp4,common,没有语义接近的词，或代理填了 null/无效词
+精,,精.mp4,common,没有语义接近的词，或代理填了 null/无效词
+纠,,纠.mp4,common,没有语义接近的词，或代理填了 null/无效词
+纷,,纷.mp4,common,没有语义接近的词，或代理填了 null/无效词
+线,xian,线.mp4,common,没有语义接近的词，或代理填了 null/无效词
+编,,编.mp4,common,没有语义接近的词，或代理填了 null/无效词
+缺,,缺.mp4,common,没有语义接近的词，或代理填了 null/无效词
+羽,,羽.mp4,common,没有语义接近的词，或代理填了 null/无效词
+老,,老.mp4,common,没有语义接近的词，或代理填了 null/无效词
+者,,者.mp4,common,没有语义接近的词，或代理填了 null/无效词
+而,,而.mp4,common,没有语义接近的词，或代理填了 null/无效词
+联,,联.mp4,common,没有语义接近的词，或代理填了 null/无效词
+肃,,肃.mp4,common,没有语义接近的词，或代理填了 null/无效词
+肩,,肩.mp4,common,没有语义接近的词，或代理填了 null/无效词
+般,,般.mp4,common,没有语义接近的词，或代理填了 null/无效词
+荣,rong,荣.mp4,common,没有语义接近的词，或代理填了 null/无效词
+萨,,萨.mp4,common,没有语义接近的词，或代理填了 null/无效词
+蛙,,蛙.mp4,common,没有语义接近的词，或代理填了 null/无效词
+融,,融.mp4,common,没有语义接近的词，或代理填了 null/无效词
+袖,xiu,袖.mp4,common,没有语义接近的词，或代理填了 null/无效词
+调,,调.mp4,common,没有语义接近的词，或代理填了 null/无效词
+象,,象.mp4,common,没有语义接近的词，或代理填了 null/无效词
+貌,,貌.mp4,common,没有语义接近的词，或代理填了 null/无效词
+贝,,贝.mp4,common,没有语义接近的词，或代理填了 null/无效词
+货,,货.mp4,common,没有语义接近的词，或代理填了 null/无效词
+跳,,跳.mp4,common,没有语义接近的词，或代理填了 null/无效词
+踵,,踵.mp4,common,没有语义接近的词，或代理填了 null/无效词
+辽,,辽.mp4,common,没有语义接近的词，或代理填了 null/无效词
+郑,,郑.mp4,common,没有语义接近的词，或代理填了 null/无效词
+重,,重.mp4,common,没有语义接近的词，或代理填了 null/无效词
+金,,金.mp4,common,没有语义接近的词，或代理填了 null/无效词
+鉴,,鉴.mp4,common,没有语义接近的词，或代理填了 null/无效词
+钟,,钟.mp4,common,没有语义接近的词，或代理填了 null/无效词
+铁,,铁.mp4,common,没有语义接近的词，或代理填了 null/无效词
+锅,,锅.mp4,common,没有语义接近的词，或代理填了 null/无效词
+闻,,闻.mp4,common,没有语义接近的词，或代理填了 null/无效词
+际,,际.mp4,common,没有语义接近的词，或代理填了 null/无效词
+顶,,顶.mp4,common,没有语义接近的词，或代理填了 null/无效词
+餐,,餐.mp4,common,没有语义接近的词，或代理填了 null/无效词
+馆,,馆.mp4,common,没有语义接近的词，或代理填了 null/无效词
+驰,,驰.mp4,common,没有语义接近的词，或代理填了 null/无效词
+麻,,麻.mp4,common,没有语义接近的词，或代理填了 null/无效词
+默,,默.mp4,common,没有语义接近的词，或代理填了 null/无效词
+鼎,,鼎.mp4,common,没有语义接近的词，或代理填了 null/无效词
+鼻,,鼻.mp4,common,没有语义接近的词，或代理填了 null/无效词
+齿,,齿.mp4,common,没有语义接近的词，或代理填了 null/无效词
+龙,long,龙.mp4,common,没有语义接近的词，或代理填了 null/无效词
