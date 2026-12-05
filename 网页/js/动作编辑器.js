@@ -112,7 +112,7 @@ async function 加载模型() {
   // 基础姿势：本地缓存 → 文件
   let 基础 = null;
   try {
-    基础 = JSON.parse(localStorage.getItem('自定义初始姿势-v2') || 'null');
+    基础 = JSON.parse(localStorage.getItem('自定义初始姿势-v8') || 'null');
     if (!基础) {
       const r = await fetch('../句库/基础姿势.json', { cache: 'no-store' });
       if (r.ok) 基础 = await r.json();
@@ -215,7 +215,7 @@ async function 应用基础姿势(对象, 存本地 = true) {
     if (b) S.初始四元数.set(name, b.quaternion.clone());
   }
   if (存本地) {
-    localStorage.setItem('自定义初始姿势-v2', JSON.stringify(对象));
+    localStorage.setItem('自定义初始姿势-v8', JSON.stringify(对象));
     await fetch('../api/保存基础姿势', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -913,7 +913,7 @@ function 初始化模块拖动() {
 async function 同步基础提示() {
   let 本地 = '没有';
   let 文件 = '没有';
-  try { 本地 = localStorage.getItem('自定义初始姿势-v2') ? '有' : '没有'; } catch { /* */ }
+  try { 本地 = localStorage.getItem('自定义初始姿势-v8') ? '有' : '没有'; } catch { /* */ }
   try { const r = await fetch('../句库/基础姿势.json', { method: 'HEAD', cache: 'no-store' }); 文件 = r.ok ? '有' : '没有'; } catch { /* */ }
   const el = $('#基础提示');
   if (el) el.textContent = '当前：浏览器里 ' + 本地 + ' · 文件里 ' + 文件 + '（设基础姿势会同时写这两处，并自动备份旧版为 基础姿势-v1.json）';
@@ -991,7 +991,7 @@ function 绑定() {
       const r = await fetch('../api/撤销基础姿势', { method: 'POST' });
       const d = await r.json();
       if (!d['成功']) { toast('撤销失败：' + (d['错误'] || '未知')); return; }
-      localStorage.removeItem('自定义初始姿势-v2');
+      localStorage.removeItem('自定义初始姿势-v8');
       toast('已用上一次的基础姿势覆盖，正在刷新…', 2500);
       setTimeout(() => location.reload(), 900);
     } catch (e) { toast('撤销失败：' + (e?.message || e)); }

@@ -1,13 +1,9 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "method": "char → primary English meaning → closest Chinese word (6-agent semantic review)",
  "totalMissing": 858,
- "bound": 725,
+ "bound": 746,
  "pending": [
-  {
-   "char": "丈",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
   {
    "char": "为",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
@@ -49,19 +45,11 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "佛",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "依",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
    "char": "偏",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "兰",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -125,10 +113,6 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "士",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "头",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
@@ -177,10 +161,6 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "巴",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "席",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
@@ -209,10 +189,6 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "戒",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "托",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
@@ -233,15 +209,7 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "斑",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "昆",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "昌",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -258,10 +226,6 @@
   },
   {
    "char": "条",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "架",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -301,23 +265,11 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "济",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "浩",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "湖",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
    "char": "湾",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "滨",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -353,10 +305,6 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "精",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "纠",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
@@ -374,10 +322,6 @@
   },
   {
    "char": "缺",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "羽",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -401,10 +345,6 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "肩",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "般",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
@@ -413,19 +353,11 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "萨",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "蛙",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
    "char": "融",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "袖",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -458,10 +390,6 @@
   },
   {
    "char": "辽",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "郑",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -505,23 +433,11 @@
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
-   "char": "馆",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "驰",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
    "char": "麻",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
    "char": "默",
-   "reason": "没有语义接近的词，或代理填了 null/无效词"
-  },
-  {
-   "char": "鼎",
    "reason": "没有语义接近的词，或代理填了 null/无效词"
   },
   {
@@ -538,6 +454,11 @@
   }
  ],
  "items": [
+  {
+   "char": "丈",
+   "target": "丈夫",
+   "kind": "curated"
+  },
   {
    "char": "专",
    "target": "专家",
@@ -734,6 +655,11 @@
    "kind": "translation"
   },
   {
+   "char": "佛",
+   "target": "仿佛",
+   "kind": "curated"
+  },
+  {
    "char": "作",
    "target": "工作",
    "kind": "curated"
@@ -852,6 +778,11 @@
    "char": "全",
    "target": "全部",
    "kind": "translation"
+  },
+  {
+   "char": "兰",
+   "target": "兰州",
+   "kind": "curated"
   },
   {
    "char": "共",
@@ -1359,6 +1290,11 @@
    "kind": "translation"
   },
   {
+   "char": "士",
+   "target": "博士",
+   "kind": "curated"
+  },
+  {
    "char": "声",
    "target": "声音",
    "kind": "translation"
@@ -1657,6 +1593,11 @@
    "char": "己",
    "target": "自己",
    "kind": "translation"
+  },
+  {
+   "char": "巴",
+   "target": "尾巴",
+   "kind": "curated"
   },
   {
    "char": "巾",
@@ -1979,6 +1920,11 @@
    "kind": "translation"
   },
   {
+   "char": "戒",
+   "target": "戒指",
+   "kind": "curated"
+  },
+  {
    "char": "或",
    "target": "或者",
    "kind": "translation"
@@ -2189,6 +2135,11 @@
    "kind": "translation"
   },
   {
+   "char": "斑",
+   "target": "斑马线",
+   "kind": "curated"
+  },
+  {
    "char": "料",
    "target": "材料",
    "kind": "translation"
@@ -2232,6 +2183,11 @@
    "char": "时",
    "target": "时间",
    "kind": "translation"
+  },
+  {
+   "char": "昌",
+   "target": "南昌",
+   "kind": "curated"
   },
   {
    "char": "明",
@@ -2362,6 +2318,11 @@
    "char": "果",
    "target": "水果",
    "kind": "translation"
+  },
+  {
+   "char": "架",
+   "target": "吵架",
+   "kind": "curated"
   },
   {
    "char": "染",
@@ -2584,9 +2545,19 @@
    "kind": "translation"
   },
   {
+   "char": "济",
+   "target": "经济",
+   "kind": "curated"
+  },
+  {
    "char": "浙",
    "target": "浙江",
    "kind": "translation"
+  },
+  {
+   "char": "浩",
+   "target": "呼和浩特",
+   "kind": "curated"
   },
   {
    "char": "浪",
@@ -2637,6 +2608,11 @@
    "char": "游",
    "target": "游泳",
    "kind": "translation"
+  },
+  {
+   "char": "滨",
+   "target": "哈尔滨",
+   "kind": "curated"
   },
   {
    "char": "漂",
@@ -3084,6 +3060,11 @@
    "kind": "translation"
   },
   {
+   "char": "精",
+   "target": "精彩",
+   "kind": "curated"
+  },
+  {
    "char": "糕",
    "target": "蛋糕",
    "kind": "translation"
@@ -3209,6 +3190,11 @@
    "kind": "translation"
   },
   {
+   "char": "羽",
+   "target": "羽毛球",
+   "kind": "curated"
+  },
+  {
    "char": "翻",
    "target": "翻译",
    "kind": "translation"
@@ -3266,6 +3252,11 @@
   {
    "char": "肥",
    "target": "胖",
+   "kind": "curated"
+  },
+  {
+   "char": "肩",
+   "target": "摩肩接踵",
    "kind": "curated"
   },
   {
@@ -3389,6 +3380,11 @@
    "kind": "translation"
   },
   {
+   "char": "萨",
+   "target": "拉萨",
+   "kind": "curated"
+  },
+  {
    "char": "著",
    "target": "著名",
    "kind": "translation"
@@ -3447,6 +3443,11 @@
    "char": "袋",
    "target": "塑料袋",
    "kind": "translation"
+  },
+  {
+   "char": "袖",
+   "target": "领袖",
+   "kind": "curated"
   },
   {
    "char": "袜",
@@ -3884,6 +3885,11 @@
    "kind": "translation"
   },
   {
+   "char": "郑",
+   "target": "郑州",
+   "kind": "curated"
+  },
+  {
    "char": "部",
    "target": "部分",
    "kind": "translation"
@@ -4114,9 +4120,19 @@
    "kind": "translation"
   },
   {
+   "char": "馆",
+   "target": "宾馆",
+   "kind": "curated"
+  },
+  {
    "char": "首",
    "target": "首长",
    "kind": "translation"
+  },
+  {
+   "char": "驰",
+   "target": "驰名",
+   "kind": "curated"
   },
   {
    "char": "驶",
@@ -4146,6 +4162,11 @@
   {
    "char": "鲁",
    "target": "山东",
+   "kind": "curated"
+  },
+  {
+   "char": "鼎",
+   "target": "大名鼎鼎",
    "kind": "curated"
   },
   {

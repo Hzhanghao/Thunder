@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -46,6 +47,7 @@ def main():
     ap.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     ap.add_argument("--mp-python", default=DEFAULT_MP)
     ap.add_argument("--only", default="", help="只补某一个词")
+    ap.add_argument("--force", action="store_true", help="已入库的词也重新导入")
     args = ap.parse_args()
 
     manifest = Path(args.manifest)
@@ -53,13 +55,24 @@ def main():
         raise SystemExit(f"找不到词表：{manifest}")
     rows = read_manifest(manifest)
     folder = manifest.parent
+    supp_path = ROOT / "句库" / "词库" / "补充词.json"
+    supp_words = set()
+    if supp_path.exists():
+        try:
+            supp_words = {w.get("word") for w in json.loads(supp_path.read_text(encoding="utf-8")).get("words", [])}
+        except Exception:
+            pass
 
     ok, skip, fail = [], [], []
     for row in rows:
-        word = (row.get("词") or "").strip()
+        word = (row.get("词") or row.get("字") or "").strip()
         if not word:
             continue
         if args.only and word != args.only:
+            continue
+        if word in supp_words and not args.force:
+            skip.append(word)
+            print(f"[已入库] {word}")
             continue
         video = (row.get("视频文件") or "").strip()
         src = folder / video

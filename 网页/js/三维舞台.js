@@ -7,6 +7,13 @@ const IDLE_BONES = [
   'J_Bip_C_Chest', 'J_Bip_C_Spine',
 ];
 
+// 肩部披肩跟随手臂：右肩布料原本挂在锁骨上，抬臂时不会跟着走。
+// 复原方法：把这里改成 false（或运行时 stage.setShoulderClothFollow(false)），刷新即可回到原状。
+const 肩部衣服跟随手臂 = true;
+
+// 手部碰撞：动作播放中把靠后的手沿深度后移，避免前后重合穿模。关闭改成 false。
+const 手部碰撞 = true;
+
 export class Stage {
   constructor(paneEl, role = 'avatar') {
     this.pane = paneEl;
@@ -138,6 +145,7 @@ export class Stage {
       const t = this.clock.elapsedTime;
 
       if (this.mixer) this.mixer.update(dt);
+      if (this.mixer && this._signAction) this._resolveHandCollision(dt);
       if (this.controls) this.controls.update();
 
       // 手语动作播完了，自动回到待机
@@ -233,6 +241,8 @@ export class Stage {
     this.scene.add(model);
     this.model = model;
     this._ensureUniqueBoneNames();
+    this._handOrig = null;
+    this._bindShoulderCloth();
     this.mixer = new THREE.AnimationMixer(model);
     this.animations = animations;
 
@@ -748,6 +758,8 @@ export class Stage {
     this.scene.add(model);
     this.model = model;
     this._ensureUniqueBoneNames();
+    this._handOrig = null;
+    this._bindShoulderCloth();
     this.mixer = new THREE.AnimationMixer(model);
     this.animations = source.animations || [];
     if (source.isFBX) this._dimLights();
@@ -818,6 +830,101 @@ export class Stage {
     }
   }
 
+  /** 把右肩披肩从锁骨改挂到右上臂：抬臂时布料跟着走。保持世界变换，静息外观不变。 */
+  _bindShoulderCloth() {
+    this._shoulderCloth = this._shoulderCloth || null;
+    if (!肩部衣服跟随手臂 || !this.model) return false;
+    const shawl = this.model.getObjectByName('Bone_ShawlA01_R');
+    const arm = this.model.getObjectByName('Bip001_R_UpperArm');
+    if (!shawl || !arm) return false;
+    this._shoulderCloth = { bone: shawl, arm, parent: shawl.parent };
+    if (shawl.parent === arm) return false;
+    this.model.updateMatrixWorld(true);
+    arm.attach(shawl);
+    return true;
+  }
+
+  /** 开关肩部披肩是否跟随手臂；复原时传 false。 */
+  setShoulderClothFollow(on) {
+    const r = this._shoulderCloth;
+    if (!r || !this.model) return false;
+    const target = on ? r.arm : r.parent;
+    if (r.bone.parent !== target) {
+      this.model.updateMatrixWorld(true);
+      target.attach(r.bone);
+    }
+    return true;
+  }
+
+  /** 手部碰撞：动作播放中把两只手当球体互相推开，避免前后重合穿模；首尾静息段不处理。 */
+  _resolveHandCollision(dt) {
+    if (!手部碰撞) return;
+    const LH = this.model?.getObjectByName('Bip001_L_Hand');
+    const RH = this.model?.getObjectByName('Bip001_R_Hand');
+    if (!LH || !RH) return;
+    const THREE = this.THREE;
+    if (!this._handOrig) {
+      this._handOrig = {
+        L: LH.position.clone(), R: RH.position.clone(),
+        pushL: new THREE.Vector3(), pushR: new THREE.Vector3(),
+      };
+    }
+    const orig = this._handOrig;
+    LH.position.copy(orig.L);
+    RH.position.copy(orig.R);
+
+    const act = this._signAction;
+    const playing = !!(act && act.isRunning());
+    const dur = playing ? (act.getClip()?.duration || 0) : 0;
+    const inMotion = playing && act.time > 0.08;
+
+    const targetL = new THREE.Vector3();
+    const targetR = new THREE.Vector3();
+    if (inMotion) {
+      const wp = (n) => { const o = this.model.getObjectByName(n); if (!o) return null; const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+      const palm = (side) => {
+        const h = wp(`Bip001_${side}_Hand`), f = wp(`Bip001_${side}_Finger2`);
+        return (h && f) ? h.lerp(f, 0.45) : h;
+      };
+      const points = (side) => [
+        { p: wp(`Bip001_${side}_Hand`), r: 0.028 },
+        { p: palm(side), r: 0.034 },
+        { p: wp(`Bip001_${side}_Finger22`), r: 0.014 },
+        { p: wp(`Bip001_${side}_Finger02`), r: 0.014 },
+      ].filter((x) => x.p);
+      const ptsL = points('L'), ptsR = points('R');
+      let best = null;
+      for (const a of ptsL) {
+        for (const b of ptsR) {
+          const d = a.p.distanceTo(b.p);
+          const ov = a.r + b.r - d;
+          if (ov > 0 && (!best || ov > best.ov)) best = { a, b, d, ov };
+        }
+      }
+      if (best && best.ov > 0 && best.d > 1e-4) {
+        // 沿深度分离：把靠后的那只手整体后移，前面的手保持不动，正面看就是自然遮挡
+        const palmL = ptsL[1]?.p, palmR = ptsR[1]?.p;
+        const rearIsL = (palmL && palmR) ? palmL.z <= palmR.z : true;
+        const push = Math.min(best.ov, 0.12);
+        if (rearIsL) targetL.set(0, 0, -push);
+        else targetR.set(0, 0, -push);
+      }
+    }
+    const a = 1 - Math.exp(-dt * 22);
+    orig.pushL.lerp(targetL, a);
+    orig.pushR.lerp(targetR, a);
+    for (const v of [orig.pushL, orig.pushR]) if (v.length() > 0.12) v.setLength(0.12);
+
+    const applyPush = (bone, push, base) => {
+      if (push.lengthSq() < 1e-9) return;
+      const qp = new THREE.Quaternion();
+      bone.parent.getWorldQuaternion(qp);
+      bone.position.copy(base).add(push.clone().applyQuaternion(qp.invert()));
+    };
+    applyPush(LH, orig.pushL, orig.L);
+    applyPush(RH, orig.pushR, orig.R);
+  }
+
   /** 播放一段动作（格式同 three.ws 的 clip：tracks[].type/name/times/values） */
   playClip(clipJson) {
     if (!this.mixer || !this.loaded) return { ok: false, reason: 'nomodel' };
@@ -826,22 +933,51 @@ export class Stage {
     const nodeNames = new Set();
     this.model.traverse((o) => o.name && nodeNames.add(o.name));
 
+    // 动作文件首尾各垫了 6 帧绑定姿势（双手垂在身侧），播放时裁掉，
+    // 让每段动作从视频里的抱手站姿开始、回到抱手站姿结束。
+    const PAD_FRAMES = 6;
+    const srcTracks = clipJson.tracks || [];
+    const srcTimes = srcTracks[0]?.times;
+    let s = 0, e = srcTimes ? srcTimes.length - 1 : 0, offset = 0;
+    if (srcTimes && srcTimes.length > PAD_FRAMES * 2 + 2) {
+      const dt = srcTimes[1] - srcTimes[0];
+      const stride = srcTracks[0].type === 'quaternion' ? 4 : srcTracks[0].type === 'vector' ? 3 : 1;
+      const v = srcTracks[0].values;
+      const same = (i, j) => {
+        for (let k = 0; k < stride; k++) if (Math.abs(v[i * stride + k] - v[j * stride + k]) > 1e-4) return false;
+        return true;
+      };
+      const last = srcTimes.length - 1;
+      if (dt > 0 && same(0, PAD_FRAMES - 1) && same(last, last - PAD_FRAMES + 1)) {
+        s = PAD_FRAMES;
+        e = last - PAD_FRAMES;
+        offset = srcTimes[s];
+      }
+    }
+
     const tracks = [];
     let dropped = 0;
-    for (const t of clipJson.tracks || []) {
+    for (const t of srcTracks) {
       const base = String(t.name).split('.')[0].replace(/\[.*\]/, '');
       const target = this._resolveNodeName(base);
       if (!nodeNames.has(target)) {
         dropped++;
         continue;
       }
+      const stride = t.type === 'quaternion' ? 4 : t.type === 'vector' ? 3 : t.type === 'number' ? 1 : 0;
+      if (!stride || !t.times?.length) continue;
+      const pick = (s === 0 && e === t.times.length - 1) ? t : {
+        ...t,
+        times: t.times.slice(s, e + 1).map((x) => +(x - offset).toFixed(4)),
+        values: t.values.slice(s * stride, (e + 1) * stride),
+      };
       const trackName = String(t.name).replace(base, target);
       if (t.type === 'quaternion') {
-        tracks.push(new THREE.QuaternionKeyframeTrack(trackName, t.times, t.values));
+        tracks.push(new THREE.QuaternionKeyframeTrack(trackName, pick.times, pick.values));
       } else if (t.type === 'number') {
-        tracks.push(new THREE.NumberKeyframeTrack(trackName, t.times, t.values));
+        tracks.push(new THREE.NumberKeyframeTrack(trackName, pick.times, pick.values));
       } else if (t.type === 'vector') {
-        tracks.push(new THREE.VectorKeyframeTrack(trackName, t.times, t.values));
+        tracks.push(new THREE.VectorKeyframeTrack(trackName, pick.times, pick.values));
       }
     }
     this._droppedTracks = dropped;
@@ -850,8 +986,10 @@ export class Stage {
       return { ok: false, reason: 'bone-mismatch', dropped };
     }
 
-    const clip = new THREE.AnimationClip(clipJson.name || 'sign', clipJson.duration || 2, tracks);
+    const trimmedDuration = tracks[0].times[tracks[0].times.length - 1] || clipJson.duration || 2;
+    const clip = new THREE.AnimationClip(clipJson.name || 'sign', trimmedDuration, tracks);
     this.mixer.stopAllAction();
+    this._restoreRestPose();
     this.idleAction = null;
     const action = this.mixer.clipAction(clip);
     action.reset();
@@ -880,7 +1018,7 @@ export class Stage {
 /* ---------------- 自定义初始姿势（页面之间共用） ---------------- */
 // 用户在编辑器里摆好一个姿势后点「设为初始姿势」，就存到 localStorage，
 // 主页面和编辑器加载模型后都会应用它，播完动作也回到这个姿势。
-const 键名 = '自定义初始姿势-v2';   // v2：作废旧版（旧版可能存了扭曲姿势，会让模型显示崩坏）
+const 键名 = '自定义初始姿势-v8';   // v8：直接复制动作片段首帧的抱手姿势
 
 /** 只允许手臂/手指类骨骼参与姿势恢复 */
 function 安全骨骼集合(model) {

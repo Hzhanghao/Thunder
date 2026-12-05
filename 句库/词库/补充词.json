@@ -379,6 +379,3975 @@
    "has3d": true,
    "source": "补充词",
    "added": "2026-12-04"
+  },
+  {
+   "id": "supp_user_15034b71_1503",
+   "word": "拜拜",
+   "raw": "拜拜",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_15034b71_1503.mp4",
+   "clip": "素材/手语词库/user_15034b71_1503.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_a1651ef8_a165",
+   "word": "恭喜",
+   "raw": "恭喜",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_a1651ef8_a165.mp4",
+   "clip": "素材/手语词库/user_a1651ef8_a165.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_05ac1bb4_05ac",
+   "word": "保重",
+   "raw": "保重",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_05ac1bb4_05ac.mp4",
+   "clip": "素材/手语词库/user_05ac1bb4_05ac.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_5f2a9420_5f2a",
+   "word": "扫码",
+   "raw": "扫码",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_5f2a9420_5f2a.mp4",
+   "clip": "素材/手语词库/user_5f2a9420_5f2a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_474cd02d_474c",
+   "word": "付款",
+   "raw": "付款",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_474cd02d_474c.mp4",
+   "clip": "素材/手语词库/user_474cd02d_474c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e7c0908c_e7c0",
+   "word": "现金",
+   "raw": "现金",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e7c0908c_e7c0.mp4",
+   "clip": "素材/手语词库/user_e7c0908c_e7c0.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_bffe28c8_bffe",
+   "word": "微信支付",
+   "raw": "微信支付",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_bffe28c8_bffe.mp4",
+   "clip": "素材/手语词库/user_bffe28c8_bffe.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ccd097a7_ccd0",
+   "word": "支付宝",
+   "raw": "支付宝",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ccd097a7_ccd0.mp4",
+   "clip": "素材/手语词库/user_ccd097a7_ccd0.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_2854fa1c_2854",
+   "word": "岁",
+   "raw": "岁",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_2854fa1c_2854.mp4",
+   "clip": "素材/手语词库/user_2854fa1c_2854.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_056f2d7d_056f",
+   "word": "导航",
+   "raw": "导航",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_056f2d7d_056f.mp4",
+   "clip": "素材/手语词库/user_056f2d7d_056f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_252ac743_252a",
+   "word": "迷路",
+   "raw": "迷路",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_252ac743_252a.mp4",
+   "clip": "素材/手语词库/user_252ac743_252a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_219dcc2e_219d",
+   "word": "馒头",
+   "raw": "馒头",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_219dcc2e_219d.mp4",
+   "clip": "素材/手语词库/user_219dcc2e_219d.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f37896e6_f378",
+   "word": "肉",
+   "raw": "肉",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_f37896e6_f378.mp4",
+   "clip": "素材/手语词库/user_f37896e6_f378.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_2134a402_2134",
+   "word": "辣",
+   "raw": "辣",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_2134a402_2134.mp4",
+   "clip": "素材/手语词库/user_2134a402_2134.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_70457042_7045",
+   "word": "咸",
+   "raw": "咸",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_70457042_7045.mp4",
+   "clip": "素材/手语词库/user_70457042_7045.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_3e8a6bd7_3e8a",
+   "word": "筷子",
+   "raw": "筷子",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_3e8a6bd7_3e8a.mp4",
+   "clip": "素材/手语词库/user_3e8a6bd7_3e8a.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_105f4975_105f",
+   "word": "勺子",
+   "raw": "勺子",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_105f4975_105f.mp4",
+   "clip": "素材/手语词库/user_105f4975_105f.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_661a960a_661a",
+   "word": "可乐",
+   "raw": "可乐",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "food"
+   ],
+   "url": "",
+   "video": "user_661a960a_661a.mp4",
+   "clip": "素材/手语词库/user_661a960a_661a.mp4",
+   "sort": {
+    "food": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d2aff141_d2af",
+   "word": "左",
+   "raw": "左",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "direction"
+   ],
+   "url": "",
+   "video": "user_d2aff141_d2af.mp4",
+   "clip": "素材/手语词库/user_d2aff141_d2af.mp4",
+   "sort": {
+    "direction": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4d9c32c2_4d9c",
+   "word": "右",
+   "raw": "右",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "direction"
+   ],
+   "url": "",
+   "video": "user_4d9c32c2_4d9c.mp4",
+   "clip": "素材/手语词库/user_4d9c32c2_4d9c.mp4",
+   "sort": {
+    "direction": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d8cbd046_d8cb",
+   "word": "前",
+   "raw": "前",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "direction"
+   ],
+   "url": "",
+   "video": "user_d8cbd046_d8cb.mp4",
+   "clip": "素材/手语词库/user_d8cbd046_d8cb.mp4",
+   "sort": {
+    "direction": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d047a27f_d047",
+   "word": "路",
+   "raw": "路",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "direction"
+   ],
+   "url": "",
+   "video": "user_d047a27f_d047.mp4",
+   "clip": "素材/手语词库/user_d047a27f_d047.mp4",
+   "sort": {
+    "direction": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_87438613_8743",
+   "word": "停",
+   "raw": "停",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "direction"
+   ],
+   "url": "",
+   "video": "user_87438613_8743.mp4",
+   "clip": "素材/手语词库/user_87438613_8743.mp4",
+   "sort": {
+    "direction": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_647d33af_647d",
+   "word": "台风",
+   "raw": "台风",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_647d33af_647d.mp4",
+   "clip": "素材/手语词库/user_647d33af_647d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d7b8eeac_d7b8",
+   "word": "老婆",
+   "raw": "老婆",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_d7b8eeac_d7b8.mp4",
+   "clip": "素材/手语词库/user_d7b8eeac_d7b8.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_db3ac57d_db3a",
+   "word": "老板",
+   "raw": "老板",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_db3ac57d_db3a.mp4",
+   "clip": "素材/手语词库/user_db3ac57d_db3a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_9fe1951b_9fe1",
+   "word": "救命",
+   "raw": "救命",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_9fe1951b_9fe1.mp4",
+   "clip": "素材/手语词库/user_9fe1951b_9fe1.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_432da1b6_432d",
+   "word": "报警",
+   "raw": "报警",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_432da1b6_432d.mp4",
+   "clip": "素材/手语词库/user_432da1b6_432d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_7c2ffe25_7c2f",
+   "word": "火警",
+   "raw": "火警",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_7c2ffe25_7c2f.mp4",
+   "clip": "素材/手语词库/user_7c2ffe25_7c2f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_8469aa32_8469",
+   "word": "急救",
+   "raw": "急救",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_8469aa32_8469.mp4",
+   "clip": "素材/手语词库/user_8469aa32_8469.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ef4605f8_ef46",
+   "word": "头疼",
+   "raw": "头疼",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ef4605f8_ef46.mp4",
+   "clip": "素材/手语词库/user_ef4605f8_ef46.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4a41d991_4a41",
+   "word": "头痛",
+   "raw": "头痛",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4a41d991_4a41.mp4",
+   "clip": "素材/手语词库/user_4a41d991_4a41.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_1627e739_1627",
+   "word": "痛",
+   "raw": "痛",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_1627e739_1627.mp4",
+   "clip": "素材/手语词库/user_1627e739_1627.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_47f18cd9_47f1",
+   "word": "疼",
+   "raw": "疼",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_47f18cd9_47f1.mp4",
+   "clip": "素材/手语词库/user_47f18cd9_47f1.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e659182e_e659",
+   "word": "病",
+   "raw": "病",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e659182e_e659.mp4",
+   "clip": "素材/手语词库/user_e659182e_e659.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_dbe7c617_dbe7",
+   "word": "过敏",
+   "raw": "过敏",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_dbe7c617_dbe7.mp4",
+   "clip": "素材/手语词库/user_dbe7c617_dbe7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_b9b5b84a_b9b5",
+   "word": "受伤",
+   "raw": "受伤",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_b9b5b84a_b9b5.mp4",
+   "clip": "素材/手语词库/user_b9b5b84a_b9b5.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_258591c3_2585",
+   "word": "流血",
+   "raw": "流血",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_258591c3_2585.mp4",
+   "clip": "素材/手语词库/user_258591c3_2585.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_258fc51d_258f",
+   "word": "体检",
+   "raw": "体检",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_258fc51d_258f.mp4",
+   "clip": "素材/手语词库/user_258fc51d_258f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_599489dd_5994",
+   "word": "消毒",
+   "raw": "消毒",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_599489dd_5994.mp4",
+   "clip": "素材/手语词库/user_599489dd_5994.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e24e2384_e24e",
+   "word": "收据",
+   "raw": "收据",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e24e2384_e24e.mp4",
+   "clip": "素材/手语词库/user_e24e2384_e24e.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_9627644f_9627",
+   "word": "退货",
+   "raw": "退货",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_9627644f_9627.mp4",
+   "clip": "素材/手语词库/user_9627644f_9627.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f1daf080_f1da",
+   "word": "尺码",
+   "raw": "尺码",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f1daf080_f1da.mp4",
+   "clip": "素材/手语词库/user_f1daf080_f1da.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_long_6825",
+   "word": "龙",
+   "raw": "龙",
+   "variant": 0,
+   "pinyin": "long",
+   "pinyinRaw": "long",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_long_6825.mp4",
+   "clip": "素材/手语词库/user_long_6825.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_552cacb8_552c",
+   "word": "市场",
+   "raw": "市场",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_552cacb8_552c.mp4",
+   "clip": "素材/手语词库/user_552cacb8_552c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_31ecc0e6_31ec",
+   "word": "项目",
+   "raw": "项目",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_31ecc0e6_31ec.mp4",
+   "clip": "素材/手语词库/user_31ecc0e6_31ec.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_2a0c4740_2a0c",
+   "word": "文件",
+   "raw": "文件",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_2a0c4740_2a0c.mp4",
+   "clip": "素材/手语词库/user_2a0c4740_2a0c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e9e8054f_e9e8",
+   "word": "邮件",
+   "raw": "邮件",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e9e8054f_e9e8.mp4",
+   "clip": "素材/手语词库/user_e9e8054f_e9e8.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_7fcf42ed_7fcf",
+   "word": "视频",
+   "raw": "视频",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_7fcf42ed_7fcf.mp4",
+   "clip": "素材/手语词库/user_7fcf42ed_7fcf.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_1573c74e_1573",
+   "word": "面试",
+   "raw": "面试",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_1573c74e_1573.mp4",
+   "clip": "素材/手语词库/user_1573c74e_1573.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d0d74b61_d0d7",
+   "word": "简历",
+   "raw": "简历",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_d0d74b61_d0d7.mp4",
+   "clip": "素材/手语词库/user_d0d74b61_d0d7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_01b6f87b_01b6",
+   "word": "耳机",
+   "raw": "耳机",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_01b6f87b_01b6.mp4",
+   "clip": "素材/手语词库/user_01b6f87b_01b6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_402d19e5_402d",
+   "word": "登录",
+   "raw": "登录",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_402d19e5_402d.mp4",
+   "clip": "素材/手语词库/user_402d19e5_402d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_fa524b72_fa52",
+   "word": "Wi-Fi",
+   "raw": "Wi-Fi",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_fa524b72_fa52.mp4",
+   "clip": "素材/手语词库/user_fa524b72_fa52.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_bed9ec1e_bed9",
+   "word": "拍照",
+   "raw": "拍照",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_bed9ec1e_bed9.mp4",
+   "clip": "素材/手语词库/user_bed9ec1e_bed9.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_48df356f_48df",
+   "word": "语音",
+   "raw": "语音",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_48df356f_48df.mp4",
+   "clip": "素材/手语词库/user_48df356f_48df.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_140c1842_140c",
+   "word": "视频通话",
+   "raw": "视频通话",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_140c1842_140c.mp4",
+   "clip": "素材/手语词库/user_140c1842_140c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_cfbf6f4c_cfbf",
+   "word": "微信",
+   "raw": "微信",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_cfbf6f4c_cfbf.mp4",
+   "clip": "素材/手语词库/user_cfbf6f4c_cfbf.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_aa267ae0_aa26",
+   "word": "难过",
+   "raw": "难过",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_aa267ae0_aa26.mp4",
+   "clip": "素材/手语词库/user_aa267ae0_aa26.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e8c6c4d9_e8c6",
+   "word": "生气",
+   "raw": "生气",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e8c6c4d9_e8c6.mp4",
+   "clip": "素材/手语词库/user_e8c6c4d9_e8c6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_dba64cc1_dba6",
+   "word": "困",
+   "raw": "困",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_dba64cc1_dba6.mp4",
+   "clip": "素材/手语词库/user_dba64cc1_dba6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_786df562_786d",
+   "word": "怎么",
+   "raw": "怎么",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_786df562_786d.mp4",
+   "clip": "素材/手语词库/user_786df562_786d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e0a11316_e0a1",
+   "word": "回",
+   "raw": "回",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e0a11316_e0a1.mp4",
+   "clip": "素材/手语词库/user_e0a11316_e0a1.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0e7c928c_0e7c",
+   "word": "睡",
+   "raw": "睡",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0e7c928c_0e7c.mp4",
+   "clip": "素材/手语词库/user_0e7c928c_0e7c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_5679e0e3_5679",
+   "word": "帮",
+   "raw": "帮",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_5679e0e3_5679.mp4",
+   "clip": "素材/手语词库/user_5679e0e3_5679.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_65f27a24_65f2",
+   "word": "学",
+   "raw": "学",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_65f27a24_65f2.mp4",
+   "clip": "素材/手语词库/user_65f27a24_65f2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d3db75fc_d3db",
+   "word": "教",
+   "raw": "教",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_d3db75fc_d3db.mp4",
+   "clip": "素材/手语词库/user_d3db75fc_d3db.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4d7dc6c5_4d7d",
+   "word": "写",
+   "raw": "写",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4d7dc6c5_4d7d.mp4",
+   "clip": "素材/手语词库/user_4d7dc6c5_4d7d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_75769d1a_7576",
+   "word": "读",
+   "raw": "读",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_75769d1a_7576.mp4",
+   "clip": "素材/手语词库/user_75769d1a_7576.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_84932056_8493",
+   "word": "开",
+   "raw": "开",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_84932056_8493.mp4",
+   "clip": "素材/手语词库/user_84932056_8493.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d58a55bc_d58a",
+   "word": "关",
+   "raw": "关",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_d58a55bc_d58a.mp4",
+   "clip": "素材/手语词库/user_d58a55bc_d58a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0169bebf_0169",
+   "word": "坐",
+   "raw": "坐",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0169bebf_0169.mp4",
+   "clip": "素材/手语词库/user_0169bebf_0169.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_84f3602f_84f3",
+   "word": "住",
+   "raw": "住",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_84f3602f_84f3.mp4",
+   "clip": "素材/手语词库/user_84f3602f_84f3.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_60efc071_60ef",
+   "word": "接",
+   "raw": "接",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_60efc071_60ef.mp4",
+   "clip": "素材/手语词库/user_60efc071_60ef.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_935e96a6_935e",
+   "word": "为",
+   "raw": "为",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_935e96a6_935e.mp4",
+   "clip": "素材/手语词库/user_935e96a6_935e.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f20eff35_f20e",
+   "word": "么",
+   "raw": "么",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f20eff35_f20e.mp4",
+   "clip": "素材/手语词库/user_f20eff35_f20e.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_61faca1c_61fa",
+   "word": "也",
+   "raw": "也",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_61faca1c_61fa.mp4",
+   "clip": "素材/手语词库/user_61faca1c_61fa.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0e79505b_0e79",
+   "word": "仓",
+   "raw": "仓",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0e79505b_0e79.mp4",
+   "clip": "素材/手语词库/user_0e79505b_0e79.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0de67b95_0de6",
+   "word": "以",
+   "raw": "以",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0de67b95_0de6.mp4",
+   "clip": "素材/手语词库/user_0de67b95_0de6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_888632a4_8886",
+   "word": "们",
+   "raw": "们",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_888632a4_8886.mp4",
+   "clip": "素材/手语词库/user_888632a4_8886.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_jian_f7ed",
+   "word": "件",
+   "raw": "件",
+   "variant": 0,
+   "pinyin": "jian",
+   "pinyinRaw": "jian",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jian_f7ed.mp4",
+   "clip": "素材/手语词库/user_jian_f7ed.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0e3e0e14_0e3e",
+   "word": "任",
+   "raw": "任",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0e3e0e14_0e3e.mp4",
+   "clip": "素材/手语词库/user_0e3e0e14_0e3e.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_029b9657_029b",
+   "word": "仿",
+   "raw": "仿",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_029b9657_029b.mp4",
+   "clip": "素材/手语词库/user_029b9657_029b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_08d7e824_08d7",
+   "word": "伤",
+   "raw": "伤",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_08d7e824_08d7.mp4",
+   "clip": "素材/手语词库/user_08d7e824_08d7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_cdf8f287_cdf8",
+   "word": "依",
+   "raw": "依",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_cdf8f287_cdf8.mp4",
+   "clip": "素材/手语词库/user_cdf8f287_cdf8.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f4abd014_f4ab",
+   "word": "偏",
+   "raw": "偏",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f4abd014_f4ab.mp4",
+   "clip": "素材/手语词库/user_f4abd014_f4ab.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_43608b6b_4360",
+   "word": "其",
+   "raw": "其",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_43608b6b_4360.mp4",
+   "clip": "素材/手语词库/user_43608b6b_4360.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_682bdd87_682b",
+   "word": "具",
+   "raw": "具",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_682bdd87_682b.mp4",
+   "clip": "素材/手语词库/user_682bdd87_682b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_dfa20026_dfa2",
+   "word": "典",
+   "raw": "典",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_dfa20026_dfa2.mp4",
+   "clip": "素材/手语词库/user_dfa20026_dfa2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d8dd7968_d8dd",
+   "word": "冒",
+   "raw": "冒",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_d8dd7968_d8dd.mp4",
+   "clip": "素材/手语词库/user_d8dd7968_d8dd.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_89b257b5_89b2",
+   "word": "凭",
+   "raw": "凭",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_89b257b5_89b2.mp4",
+   "clip": "素材/手语词库/user_89b257b5_89b2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_89d9a9ba_89d9",
+   "word": "利",
+   "raw": "利",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_89d9a9ba_89d9.mp4",
+   "clip": "素材/手语词库/user_89d9a9ba_89d9.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_994f48ba_994f",
+   "word": "别",
+   "raw": "别",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_994f48ba_994f.mp4",
+   "clip": "素材/手语词库/user_994f48ba_994f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_a578940c_a578",
+   "word": "势",
+   "raw": "势",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_a578940c_a578.mp4",
+   "clip": "素材/手语词库/user_a578940c_a578.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_b031618b_b031",
+   "word": "匙",
+   "raw": "匙",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_b031618b_b031.mp4",
+   "clip": "素材/手语词库/user_b031618b_b031.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f670a087_f670",
+   "word": "卫",
+   "raw": "卫",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f670a087_f670.mp4",
+   "clip": "素材/手语词库/user_f670a087_f670.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e1df1c39_e1df",
+   "word": "及",
+   "raw": "及",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e1df1c39_e1df.mp4",
+   "clip": "素材/手语词库/user_e1df1c39_e1df.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f4a0476b_f4a0",
+   "word": "只",
+   "raw": "只",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f4a0476b_f4a0.mp4",
+   "clip": "素材/手语词库/user_f4a0476b_f4a0.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_cd45464d_cd45",
+   "word": "吉",
+   "raw": "吉",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_cd45464d_cd45.mp4",
+   "clip": "素材/手语词库/user_cd45464d_cd45.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_96957453_9695",
+   "word": "哈",
+   "raw": "哈",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_96957453_9695.mp4",
+   "clip": "素材/手语词库/user_96957453_9695.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f47a2fd0_f47a",
+   "word": "圳",
+   "raw": "圳",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f47a2fd0_f47a.mp4",
+   "clip": "素材/手语词库/user_f47a2fd0_f47a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4be2abbc_4be2",
+   "word": "头",
+   "raw": "头",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4be2abbc_4be2.mp4",
+   "clip": "素材/手语词库/user_4be2abbc_4be2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_fc223516_fc22",
+   "word": "契",
+   "raw": "契",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_fc223516_fc22.mp4",
+   "clip": "素材/手语词库/user_fc223516_fc22.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_79547c0d_7954",
+   "word": "姑",
+   "raw": "姑",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_79547c0d_7954.mp4",
+   "clip": "素材/手语词库/user_79547c0d_7954.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_fac4922c_fac4",
+   "word": "委",
+   "raw": "委",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_fac4922c_fac4.mp4",
+   "clip": "素材/手语词库/user_fac4922c_fac4.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_eda5f98c_eda5",
+   "word": "宁",
+   "raw": "宁",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_eda5f98c_eda5.mp4",
+   "clip": "素材/手语词库/user_eda5f98c_eda5.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_9d730376_9d73",
+   "word": "室",
+   "raw": "室",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_9d730376_9d73.mp4",
+   "clip": "素材/手语词库/user_9d730376_9d73.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ced24986_ced2",
+   "word": "害",
+   "raw": "害",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ced24986_ced2.mp4",
+   "clip": "素材/手语词库/user_ced24986_ced2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_980b27d6_980b",
+   "word": "封",
+   "raw": "封",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_980b27d6_980b.mp4",
+   "clip": "素材/手语词库/user_980b27d6_980b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_7ce9ba6b_7ce9",
+   "word": "属",
+   "raw": "属",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_7ce9ba6b_7ce9.mp4",
+   "clip": "素材/手语词库/user_7ce9ba6b_7ce9.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_c4f3a6b6_c4f3",
+   "word": "履",
+   "raw": "履",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_c4f3a6b6_c4f3.mp4",
+   "clip": "素材/手语词库/user_c4f3a6b6_c4f3.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_shan_86fa",
+   "word": "山",
+   "raw": "山",
+   "variant": 0,
+   "pinyin": "shan",
+   "pinyinRaw": "shan",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_shan_86fa.mp4",
+   "clip": "素材/手语词库/user_shan_86fa.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ea5d3fd5_ea5d",
+   "word": "岳",
+   "raw": "岳",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ea5d3fd5_ea5d.mp4",
+   "clip": "素材/手语词库/user_ea5d3fd5_ea5d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e5951b7c_e595",
+   "word": "席",
+   "raw": "席",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e5951b7c_e595.mp4",
+   "clip": "素材/手语词库/user_e5951b7c_e595.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_2e8fba40_2e8f",
+   "word": "幽",
+   "raw": "幽",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_2e8fba40_2e8f.mp4",
+   "clip": "素材/手语词库/user_2e8fba40_2e8f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_1af5d568_1af5",
+   "word": "庄",
+   "raw": "庄",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_1af5d568_1af5.mp4",
+   "clip": "素材/手语词库/user_1af5d568_1af5.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_1696a596_1696",
+   "word": "床",
+   "raw": "床",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_1696a596_1696.mp4",
+   "clip": "素材/手语词库/user_1696a596_1696.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_jian_d248",
+   "word": "建",
+   "raw": "建",
+   "variant": 0,
+   "pinyin": "jian",
+   "pinyinRaw": "jian",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jian_d248.mp4",
+   "clip": "素材/手语词库/user_jian_d248.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_41da5d15_41da",
+   "word": "徽",
+   "raw": "徽",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_41da5d15_41da.mp4",
+   "clip": "素材/手语词库/user_41da5d15_41da.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_29d03553_29d0",
+   "word": "怀",
+   "raw": "怀",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_29d03553_29d0.mp4",
+   "clip": "素材/手语词库/user_29d03553_29d0.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0cdd63e6_0cdd",
+   "word": "托",
+   "raw": "托",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0cdd63e6_0cdd.mp4",
+   "clip": "素材/手语词库/user_0cdd63e6_0cdd.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_5b358d3e_5b35",
+   "word": "拜",
+   "raw": "拜",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_5b358d3e_5b35.mp4",
+   "clip": "素材/手语词库/user_5b358d3e_5b35.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_73490b8c_7349",
+   "word": "指",
+   "raw": "指",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_73490b8c_7349.mp4",
+   "clip": "素材/手语词库/user_73490b8c_7349.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ff4a8555_ff4a",
+   "word": "摩",
+   "raw": "摩",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ff4a8555_ff4a.mp4",
+   "clip": "素材/手语词库/user_ff4a8555_ff4a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ecb1c499_ecb1",
+   "word": "攀",
+   "raw": "攀",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ecb1c499_ecb1.mp4",
+   "clip": "素材/手语词库/user_ecb1c499_ecb1.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_603ca52e_603c",
+   "word": "昆",
+   "raw": "昆",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_603ca52e_603c.mp4",
+   "clip": "素材/手语词库/user_603ca52e_603c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_d1cde6ad_d1cd",
+   "word": "星",
+   "raw": "星",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_d1cde6ad_d1cd.mp4",
+   "clip": "素材/手语词库/user_d1cde6ad_d1cd.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_0cdf25f9_0cdf",
+   "word": "杂",
+   "raw": "杂",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_0cdf25f9_0cdf.mp4",
+   "clip": "素材/手语词库/user_0cdf25f9_0cdf.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_ac9c1349_ac9c",
+   "word": "束",
+   "raw": "束",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ac9c1349_ac9c.mp4",
+   "clip": "素材/手语词库/user_ac9c1349_ac9c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_cc1bacb5_cc1b",
+   "word": "条",
+   "raw": "条",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_cc1bacb5_cc1b.mp4",
+   "clip": "素材/手语词库/user_cc1bacb5_cc1b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_67fc1173_67fc",
+   "word": "柿",
+   "raw": "柿",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_67fc1173_67fc.mp4",
+   "clip": "素材/手语词库/user_67fc1173_67fc.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_76d96c38_76d9",
+   "word": "梯",
+   "raw": "梯",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_76d96c38_76d9.mp4",
+   "clip": "素材/手语词库/user_76d96c38_76d9.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_bcb48f18_bcb4",
+   "word": "款",
+   "raw": "款",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_bcb48f18_bcb4.mp4",
+   "clip": "素材/手语词库/user_bcb48f18_bcb4.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_be7b6af5_be7b",
+   "word": "汽",
+   "raw": "汽",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_be7b6af5_be7b.mp4",
+   "clip": "素材/手语词库/user_be7b6af5_be7b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f78a4fae_f78a",
+   "word": "沈",
+   "raw": "沈",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f78a4fae_f78a.mp4",
+   "clip": "素材/手语词库/user_f78a4fae_f78a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_08eec2c5_08ee",
+   "word": "沙",
+   "raw": "沙",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_08eec2c5_08ee.mp4",
+   "clip": "素材/手语词库/user_08eec2c5_08ee.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_da82fdfc_da82",
+   "word": "油",
+   "raw": "油",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_da82fdfc_da82.mp4",
+   "clip": "素材/手语词库/user_da82fdfc_da82.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_30a4a5c1_30a4",
+   "word": "洒",
+   "raw": "洒",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_30a4a5c1_30a4.mp4",
+   "clip": "素材/手语词库/user_30a4a5c1_30a4.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_fbe65adb_fbe6",
+   "word": "洲",
+   "raw": "洲",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_fbe65adb_fbe6.mp4",
+   "clip": "素材/手语词库/user_fbe65adb_fbe6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_hu_3849",
+   "word": "湖",
+   "raw": "湖",
+   "variant": 0,
+   "pinyin": "hu",
+   "pinyinRaw": "hu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_hu_3849.mp4",
+   "clip": "素材/手语词库/user_hu_3849.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_10551121_1055",
+   "word": "湾",
+   "raw": "湾",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_10551121_1055.mp4",
+   "clip": "素材/手语词库/user_10551121_1055.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_df3bbd52_df3b",
+   "word": "火",
+   "raw": "火",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_df3bbd52_df3b.mp4",
+   "clip": "素材/手语词库/user_df3bbd52_df3b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_21d3e9c6_21d3",
+   "word": "然",
+   "raw": "然",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_21d3e9c6_21d3.mp4",
+   "clip": "素材/手语词库/user_21d3e9c6_21d3.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_b26fc74c_b26f",
+   "word": "片",
+   "raw": "片",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_b26fc74c_b26f.mp4",
+   "clip": "素材/手语词库/user_b26fc74c_b26f.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_11391794_1139",
+   "word": "率",
+   "raw": "率",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_11391794_1139.mp4",
+   "clip": "素材/手语词库/user_11391794_1139.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_wang_891b",
+   "word": "王",
+   "raw": "王",
+   "variant": 0,
+   "pinyin": "wang",
+   "pinyinRaw": "wang",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_wang_891b.mp4",
+   "clip": "素材/手语词库/user_wang_891b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_shi_87cc",
+   "word": "石",
+   "raw": "石",
+   "variant": 0,
+   "pinyin": "shi",
+   "pinyinRaw": "shi",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_shi_87cc.mp4",
+   "clip": "素材/手语词库/user_shi_87cc.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4d29499d_4d29",
+   "word": "籍",
+   "raw": "籍",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4d29499d_4d29.mp4",
+   "clip": "素材/手语词库/user_4d29499d_4d29.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_040323e7_0403",
+   "word": "纠",
+   "raw": "纠",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_040323e7_0403.mp4",
+   "clip": "素材/手语词库/user_040323e7_0403.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_a456602a_a456",
+   "word": "纷",
+   "raw": "纷",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_a456602a_a456.mp4",
+   "clip": "素材/手语词库/user_a456602a_a456.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_xian_a16b",
+   "word": "线",
+   "raw": "线",
+   "variant": 0,
+   "pinyin": "xian",
+   "pinyinRaw": "xian",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_xian_a16b.mp4",
+   "clip": "素材/手语词库/user_xian_a16b.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e17a0bcf_e17a",
+   "word": "编",
+   "raw": "编",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e17a0bcf_e17a.mp4",
+   "clip": "素材/手语词库/user_e17a0bcf_e17a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e4d78e43_e4d7",
+   "word": "缺",
+   "raw": "缺",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e4d78e43_e4d7.mp4",
+   "clip": "素材/手语词库/user_e4d78e43_e4d7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_04837a0c_0483",
+   "word": "老",
+   "raw": "老",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_04837a0c_0483.mp4",
+   "clip": "素材/手语词库/user_04837a0c_0483.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_b8639d58_b863",
+   "word": "者",
+   "raw": "者",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_b8639d58_b863.mp4",
+   "clip": "素材/手语词库/user_b8639d58_b863.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_a8b816ed_a8b8",
+   "word": "而",
+   "raw": "而",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_a8b816ed_a8b8.mp4",
+   "clip": "素材/手语词库/user_a8b816ed_a8b8.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_fe510ad3_fe51",
+   "word": "联",
+   "raw": "联",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_fe510ad3_fe51.mp4",
+   "clip": "素材/手语词库/user_fe510ad3_fe51.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_b517aa6c_b517",
+   "word": "肃",
+   "raw": "肃",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_b517aa6c_b517.mp4",
+   "clip": "素材/手语词库/user_b517aa6c_b517.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_13665183_1366",
+   "word": "般",
+   "raw": "般",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_13665183_1366.mp4",
+   "clip": "素材/手语词库/user_13665183_1366.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_rong_ed55",
+   "word": "荣",
+   "raw": "荣",
+   "variant": 0,
+   "pinyin": "rong",
+   "pinyinRaw": "rong",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_rong_ed55.mp4",
+   "clip": "素材/手语词库/user_rong_ed55.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_9ca5e313_9ca5",
+   "word": "蛙",
+   "raw": "蛙",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_9ca5e313_9ca5.mp4",
+   "clip": "素材/手语词库/user_9ca5e313_9ca5.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_a21a9fa5_a21a",
+   "word": "融",
+   "raw": "融",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_a21a9fa5_a21a.mp4",
+   "clip": "素材/手语词库/user_a21a9fa5_a21a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_c431b50f_c431",
+   "word": "调",
+   "raw": "调",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_c431b50f_c431.mp4",
+   "clip": "素材/手语词库/user_c431b50f_c431.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_175141b4_1751",
+   "word": "象",
+   "raw": "象",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_175141b4_1751.mp4",
+   "clip": "素材/手语词库/user_175141b4_1751.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4fc2f523_4fc2",
+   "word": "貌",
+   "raw": "貌",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4fc2f523_4fc2.mp4",
+   "clip": "素材/手语词库/user_4fc2f523_4fc2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_26b41cbd_26b4",
+   "word": "贝",
+   "raw": "贝",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_26b41cbd_26b4.mp4",
+   "clip": "素材/手语词库/user_26b41cbd_26b4.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_12ea21d4_12ea",
+   "word": "货",
+   "raw": "货",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_12ea21d4_12ea.mp4",
+   "clip": "素材/手语词库/user_12ea21d4_12ea.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_f4965ce1_f496",
+   "word": "跳",
+   "raw": "跳",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_f4965ce1_f496.mp4",
+   "clip": "素材/手语词库/user_f4965ce1_f496.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_07c2b816_07c2",
+   "word": "踵",
+   "raw": "踵",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_07c2b816_07c2.mp4",
+   "clip": "素材/手语词库/user_07c2b816_07c2.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_aa707f4b_aa70",
+   "word": "辽",
+   "raw": "辽",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_aa707f4b_aa70.mp4",
+   "clip": "素材/手语词库/user_aa707f4b_aa70.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_fa713268_fa71",
+   "word": "重",
+   "raw": "重",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_fa713268_fa71.mp4",
+   "clip": "素材/手语词库/user_fa713268_fa71.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_9c418985_9c41",
+   "word": "金",
+   "raw": "金",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_9c418985_9c41.mp4",
+   "clip": "素材/手语词库/user_9c418985_9c41.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_8b3310f9_8b33",
+   "word": "鉴",
+   "raw": "鉴",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_8b3310f9_8b33.mp4",
+   "clip": "素材/手语词库/user_8b3310f9_8b33.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4d44cc97_4d44",
+   "word": "钟",
+   "raw": "钟",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4d44cc97_4d44.mp4",
+   "clip": "素材/手语词库/user_4d44cc97_4d44.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_81b70668_81b7",
+   "word": "铁",
+   "raw": "铁",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_81b70668_81b7.mp4",
+   "clip": "素材/手语词库/user_81b70668_81b7.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_cd876ccb_cd87",
+   "word": "锅",
+   "raw": "锅",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_cd876ccb_cd87.mp4",
+   "clip": "素材/手语词库/user_cd876ccb_cd87.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_af03abc3_af03",
+   "word": "闻",
+   "raw": "闻",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_af03abc3_af03.mp4",
+   "clip": "素材/手语词库/user_af03abc3_af03.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_e9fd8f2e_e9fd",
+   "word": "际",
+   "raw": "际",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_e9fd8f2e_e9fd.mp4",
+   "clip": "素材/手语词库/user_e9fd8f2e_e9fd.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_b797f431_b797",
+   "word": "顶",
+   "raw": "顶",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_b797f431_b797.mp4",
+   "clip": "素材/手语词库/user_b797f431_b797.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_47fcb110_47fc",
+   "word": "餐",
+   "raw": "餐",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_47fcb110_47fc.mp4",
+   "clip": "素材/手语词库/user_47fcb110_47fc.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4430d7da_4430",
+   "word": "麻",
+   "raw": "麻",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4430d7da_4430.mp4",
+   "clip": "素材/手语词库/user_4430d7da_4430.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_a4988ee8_a498",
+   "word": "默",
+   "raw": "默",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_a4988ee8_a498.mp4",
+   "clip": "素材/手语词库/user_a4988ee8_a498.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_abf53f44_abf5",
+   "word": "鼻",
+   "raw": "鼻",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_abf53f44_abf5.mp4",
+   "clip": "素材/手语词库/user_abf53f44_abf5.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_4a5c502b_4a5c",
+   "word": "齿",
+   "raw": "齿",
+   "variant": 0,
+   "pinyin": "",
+   "pinyinRaw": "",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_4a5c502b_4a5c.mp4",
+   "clip": "素材/手语词库/user_4a5c502b_4a5c.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_lanqiu_ea2e",
+   "word": "篮球",
+   "raw": "篮球",
+   "variant": 0,
+   "pinyin": "lanqiu",
+   "pinyinRaw": "lanqiu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_lanqiu_ea2e.mp4",
+   "clip": "素材/手语词库/user_lanqiu_ea2e.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_zuqiu_ed05",
+   "word": "足球",
+   "raw": "足球",
+   "variant": 0,
+   "pinyin": "zuqiu",
+   "pinyinRaw": "zuqiu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_zuqiu_ed05.mp4",
+   "clip": "素材/手语词库/user_zuqiu_ed05.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_paiqiu_234d",
+   "word": "排球",
+   "raw": "排球",
+   "variant": 0,
+   "pinyin": "paiqiu",
+   "pinyinRaw": "paiqiu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_paiqiu_234d.mp4",
+   "clip": "素材/手语词库/user_paiqiu_234d.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_yumaoqiu_f5c4",
+   "word": "羽毛球",
+   "raw": "羽毛球",
+   "variant": 0,
+   "pinyin": "yumaoqiu",
+   "pinyinRaw": "yumaoqiu",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_yumaoqiu_f5c4.mp4",
+   "clip": "素材/手语词库/user_yumaoqiu_f5c4.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_jiluo_5e0a",
+   "word": "击落",
+   "raw": "击落",
+   "variant": 0,
+   "pinyin": "jiluo",
+   "pinyinRaw": "jiluo",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jiluo_5e0a.mp4",
+   "clip": "素材/手语词库/user_jiluo_5e0a.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-05"
   }
  ]
 }

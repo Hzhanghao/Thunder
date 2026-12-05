@@ -2,8 +2,8 @@
 // 数据：句库/词库/手语词库.json（从 手语应用 APK 提取）
 // 剪辑点：句库/词库/视频剪辑点.json（去掉每条视频首尾静息帧）
 
-import { Stage, 初始姿势 } from './三维舞台.js?v=6';
-import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=12';
+import { Stage, 初始姿势 } from './三维舞台.js?v=22';
+import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=14';
 
 const $ = (s) => document.querySelector(s);
 const DATA_URL = '../句库/词库/手语词库.json';
@@ -229,9 +229,9 @@ function renderTokens(tokens) {
     if (t.kind === 'word') el.type = 'button';
     el.className = 'token ' + t.kind + (t.kind === 'word' && t.entry.variant ? ' v1' : '') + (t.alias ? (' alias ' + (t.aliasKind === 'auto' ? 'auto' : 'bind')) : '');
     if (t.kind === 'word') {
-      const badge = t.alias ? `<span class="badge">${t.aliasKind === 'auto' ? '替' : '绑'}</span>` : (t.entries.length > 1 ? '<span class="badge">多版</span>' : '');
+      const badge = (t.entries.length > 1) ? '<span class="badge">多版</span>' : '';
       el.innerHTML = `<span class="tw">${esc(t.text)}</span><span class="tp">${esc(t.entry.pinyin)}</span>${badge}`;
-      el.title = t.alias ? `${t.text} → ${t.word}（${t.aliasKind === 'auto' ? '自动替代' : '手动绑定'}）` : `${t.word} · ${t.entry.pinyinRaw || ''} · 点这个位置开始播`;
+      el.title = `${t.word} · ${t.entry.pinyinRaw || ''} · 点这个位置开始播`;
       el.addEventListener('click', () => {
         const idx = state.playlist.findIndex((x) => x.token === t);
         if (idx >= 0) playIndex(idx);
@@ -448,7 +448,7 @@ async function play3DItem(item) {
       if (state.handStage._signAction) state.handStage._signAction.timeScale = state.speed;
     } catch { /* 手特写失败不影响主画面 */ }
   }
-  const ms = Math.max(300, (clip.duration || 1) * 1000 / state.speed + 100);
+  const ms = Math.max(300, (res.duration || clip.duration || 1) * 1000 / state.speed + 100);
   state.timer = setTimeout(() => { if (state.playing3D) advance3D(1); }, ms);
 }
 

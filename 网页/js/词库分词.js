@@ -1,5 +1,5 @@
 // 词库分词：正向/反向最大匹配，供「手语演示」和「词库手语」共用
-import { SINGLE_CHAR_BINDINGS } from './单字绑定.js?v=2';
+import { SINGLE_CHAR_BINDINGS } from './单字绑定.js?v=4';
 // 数据来自 句库/词库/手语词库.json（手语应用 APK 提取）
 
 export const FUNC_WORDS = new Set('的了着过吗呢吧啊呀嘛哦嗯咯啦呗');

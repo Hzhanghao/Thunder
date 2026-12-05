@@ -192,7 +192,9 @@ def frame_targets(frame, side):
     w = hand["w"]
     hp = [to_model(vec_at(w, i)) for i in range(21)]
     out["hand"] = norm(hp[9] - hp[0])
-    out["palm"] = norm(np.cross(hp[5] - hp[0], hp[17] - hp[0]))
+    palm = norm(np.cross(hp[5] - hp[0], hp[17] - hp[0]))
+    # 右手与左手手性相反，叉积得到的是手背法线，取反才是手心
+    out["palm"] = -palm if side == "R" else palm
     fingers = {}
     for f, idx in FINGERS.items():
         segs = []
@@ -220,9 +222,9 @@ def build_clip(rig, landmarks, name=None):
     smooth = {"L": {}, "R": {}}
 
     rest_quats = {b: rig.q_rest[b] for b in bones}
-    # 首尾各 6 帧静息，方便串播
+    # 首尾各 6 帧静息：沿用视频首帧的姿势（视频里的抱手站姿），不再回落到模型绑定姿势
     pad = 6
-    seq = [None] * pad + frames + [None] * pad
+    seq = frames
 
     for frame in seq:
         for side in ("L", "R"):
@@ -313,8 +315,14 @@ def build_clip(rig, landmarks, name=None):
                 if b.startswith("Bip001_%s_" % side):
                     tracks[b].append(q[b])
 
-    duration = len(seq) / fps
-    times = [round(i / fps, 4) for i in range(len(seq))]
+    for b in bones:
+        if tracks[b]:
+            rest = tracks[b][0]
+            tracks[b] = [rest] * pad + tracks[b] + [rest] * pad
+
+    n_out = len(tracks[bones[0]])
+    duration = n_out / fps
+    times = [round(i / fps, 4) for i in range(n_out)]
     out_tracks = []
     for b in bones:
         vals = []
