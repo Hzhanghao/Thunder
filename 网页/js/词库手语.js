@@ -2,7 +2,7 @@
 // 数据：句库/词库/手语词库.json（从 手语应用 APK 提取）
 // 剪辑点：句库/词库/视频剪辑点.json（去掉每条视频首尾静息帧）
 
-import { Stage, 初始姿势 } from './三维舞台.js?v=22';
+import { Stage, 初始姿势 } from './三维舞台.js?v=29';
 import { buildWordLib, segmentText, uniqueByVideo, mergeSupplement } from './词库分词.js?v=14';
 
 const $ = (s) => document.querySelector(s);

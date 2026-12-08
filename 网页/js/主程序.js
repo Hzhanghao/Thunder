@@ -2,7 +2,7 @@
 
 import { CONFIG } from './配置.js';
 import { Matcher } from './匹配句子.js';
-import { Stage, 初始姿势 } from './三维舞台.js?v=22';
+import { Stage, 初始姿势 } from './三维舞台.js?v=29';
 import * as Speech from './语音识别.js';
 import { buildWordLib, segmentText, mergeSupplement } from './词库分词.js?v=14';
 

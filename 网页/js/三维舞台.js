@@ -148,9 +148,13 @@ export class Stage {
       if (this.mixer && this._signAction) this._resolveHandCollision(dt);
       if (this.controls) this.controls.update();
 
-      // 手语动作播完了，自动回到待机
+      // 手语动作播完了，自动回到待机（停止动作，避免残留在混合器里叠加）
       if (this._signAction && !this._signAction.isRunning()) {
+        const finished = this._signAction;
         this._signAction = null;
+        this._resetHandOffsets();
+        try { finished.stop(); } catch { /* 已停止 */ }
+        this._signActions?.delete(finished);
         this._startIdle();
       }
 
@@ -856,64 +860,94 @@ export class Stage {
     return true;
   }
 
+  /** 清除手部/前臂的碰撞位移，回到骨骼原始位置。 */
+  _resetHandOffsets() {
+    const o = this._handOrig;
+    if (!o || !this.model) return;
+    const set = (name, v) => { const b = this.model.getObjectByName(name); if (b) b.position.copy(v); };
+    set('Bip001_L_Hand', o.L);
+    set('Bip001_R_Hand', o.R);
+    set('Bip001_L_Forearm', o.FL);
+    set('Bip001_R_Forearm', o.FR);
+    o.pushL.set(0, 0, 0);
+    o.pushR.set(0, 0, 0);
+  }
+
   /** 手部碰撞：动作播放中把两只手当球体互相推开，避免前后重合穿模；首尾静息段不处理。 */
   _resolveHandCollision(dt) {
     if (!手部碰撞) return;
     const LH = this.model?.getObjectByName('Bip001_L_Hand');
     const RH = this.model?.getObjectByName('Bip001_R_Hand');
-    if (!LH || !RH) return;
+    const LFo = this.model?.getObjectByName('Bip001_L_Forearm');
+    const RFo = this.model?.getObjectByName('Bip001_R_Forearm');
+    if (!LH || !RH || !LFo || !RFo) return;
     const THREE = this.THREE;
     if (!this._handOrig) {
       this._handOrig = {
         L: LH.position.clone(), R: RH.position.clone(),
+        FL: LFo.position.clone(), FR: RFo.position.clone(),
         pushL: new THREE.Vector3(), pushR: new THREE.Vector3(),
       };
     }
     const orig = this._handOrig;
     LH.position.copy(orig.L);
     RH.position.copy(orig.R);
+    LFo.position.copy(orig.FL);
+    RFo.position.copy(orig.FR);
 
     const act = this._signAction;
     const playing = !!(act && act.isRunning());
-    const dur = playing ? (act.getClip()?.duration || 0) : 0;
     const inMotion = playing && act.time > 0.08;
 
     const targetL = new THREE.Vector3();
     const targetR = new THREE.Vector3();
     if (inMotion) {
-      const wp = (n) => { const o = this.model.getObjectByName(n); if (!o) return null; const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
-      const palm = (side) => {
-        const h = wp(`Bip001_${side}_Hand`), f = wp(`Bip001_${side}_Finger2`);
-        return (h && f) ? h.lerp(f, 0.45) : h;
+      const wp = (o) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
+      const points = (side) => {
+        const hand = this.model.getObjectByName(`Bip001_${side}_Hand`);
+        const fore = this.model.getObjectByName(`Bip001_${side}_Forearm`);
+        const mid = this.model.getObjectByName(`Bip001_${side}_Finger2`);
+        if (!hand) return [];
+        const wrist = wp(hand);
+        const elbow = fore ? wp(fore) : wrist;
+        const palm = mid ? wrist.clone().lerp(wp(mid), 0.45) : wrist.clone();
+        const out = [
+          { p: wrist, r: 0.045 },                                  // 手腕
+          { p: wrist.clone().lerp(elbow, 0.5), r: 0.045 },         // 前臂中段
+          { p: elbow, r: 0.040 },                                  // 肘部
+          { p: palm, r: 0.040 },                                   // 掌心
+        ];
+        for (const f of ['Finger22', 'Finger02']) {
+          const b = this.model.getObjectByName(`Bip001_${side}_${f}`);
+          if (b) out.push({ p: wp(b), r: 0.014 });               // 指尖
+        }
+        return out;
       };
-      const points = (side) => [
-        { p: wp(`Bip001_${side}_Hand`), r: 0.028 },
-        { p: palm(side), r: 0.034 },
-        { p: wp(`Bip001_${side}_Finger22`), r: 0.014 },
-        { p: wp(`Bip001_${side}_Finger02`), r: 0.014 },
-      ].filter((x) => x.p);
       const ptsL = points('L'), ptsR = points('R');
-      let best = null;
+      const sumL = new THREE.Vector3();
+      const sumR = new THREE.Vector3();
+      let any = false;
       for (const a of ptsL) {
         for (const b of ptsR) {
           const d = a.p.distanceTo(b.p);
           const ov = a.r + b.r - d;
-          if (ov > 0 && (!best || ov > best.ov)) best = { a, b, d, ov };
+          if (ov <= 0 || d < 1e-4) continue;
+          any = true;
+          const n = b.p.clone().sub(a.p).divideScalar(d); // 从左手点指向右手点
+          sumL.addScaledVector(n, -ov * 0.5);
+          sumR.addScaledVector(n, ov * 0.5);
         }
       }
-      if (best && best.ov > 0 && best.d > 1e-4) {
-        // 沿深度分离：把靠后的那只手整体后移，前面的手保持不动，正面看就是自然遮挡
-        const palmL = ptsL[1]?.p, palmR = ptsR[1]?.p;
-        const rearIsL = (palmL && palmR) ? palmL.z <= palmR.z : true;
-        const push = Math.min(best.ov, 0.12);
-        if (rearIsL) targetL.set(0, 0, -push);
-        else targetR.set(0, 0, -push);
+      if (any) {
+        for (const v of [sumL, sumR]) if (v.length() > 0.10) v.setLength(0.10);
+        targetL.copy(sumL);
+        targetR.copy(sumR);
       }
     }
-    const a = 1 - Math.exp(-dt * 22);
+    const a = 1 - Math.exp(-dt * 40);
     orig.pushL.lerp(targetL, a);
     orig.pushR.lerp(targetR, a);
-    for (const v of [orig.pushL, orig.pushR]) if (v.length() > 0.12) v.setLength(0.12);
+    for (const v of [orig.pushL, orig.pushR]) if (v.length() > 0.10) v.setLength(0.10);
 
     const applyPush = (bone, push, base) => {
       if (push.lengthSq() < 1e-9) return;
@@ -921,8 +955,9 @@ export class Stage {
       bone.parent.getWorldQuaternion(qp);
       bone.position.copy(base).add(push.clone().applyQuaternion(qp.invert()));
     };
-    applyPush(LH, orig.pushL, orig.L);
-    applyPush(RH, orig.pushR, orig.R);
+    // 推前臂骨骼，手腕和手作为子级一起移动，关节处不会断开
+    applyPush(LFo, orig.pushL, orig.FL);
+    applyPush(RFo, orig.pushR, orig.FR);
   }
 
   /** 播放一段动作（格式同 three.ws 的 clip：tracks[].type/name/times/values） */
@@ -988,22 +1023,48 @@ export class Stage {
 
     const trimmedDuration = tracks[0].times[tracks[0].times.length - 1] || clipJson.duration || 2;
     const clip = new THREE.AnimationClip(clipJson.name || 'sign', trimmedDuration, tracks);
-    this.mixer.stopAllAction();
-    this._restoreRestPose();
-    this.idleAction = null;
+    const FADE = 0.20;
+    const prev = this._signAction;
+    // 清理之前遗留的动作（已播完但没有停掉的），否则它们会以满权重参与混合
+    this._signActions = this._signActions || new Set();
+    for (const a of [...this._signActions]) {
+      if (a !== prev) {
+        try { a.stop(); } catch { /* 已停止 */ }
+        this._signActions.delete(a);
+      }
+    }
+    if (this.idleAction) {
+      try { this.idleAction.fadeOut(FADE); } catch { /* 无待机动作 */ }
+      this.idleAction = null;
+    }
     const action = this.mixer.clipAction(clip);
     action.reset();
     action.setLoop(THREE.LoopOnce, 1);
     action.clampWhenFinished = true;
+    action.enabled = true;
     action.play();
+    if (prev && prev !== action) {
+      // 上一段动作淡出、新动作淡入，避免生硬跳切
+      prev.fadeOut(FADE);
+      action.fadeIn(FADE);
+      setTimeout(() => {
+        try { if (this._signAction !== prev) prev.stop(); } catch { /* 已停止 */ }
+        this._signActions?.delete(prev);
+      }, FADE * 1000 + 100);
+    } else {
+      action.fadeIn(0.12);
+    }
     this._signAction = action;
+    this._signActions.add(action);
     this._lastClip = clip;
     return { ok: true, dropped, duration: clip.duration };
   }
 
   /** 淡出当前动作，回到待机 */
   clear() {
+    this._resetHandOffsets();
     if (this.mixer) this.mixer.stopAllAction();
+    this._signActions?.clear();
     this._signAction = null;
     this._restoreRestPose();
   }
