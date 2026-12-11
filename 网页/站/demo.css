@@ -133,3 +133,8 @@
 .demo-main{grid-template-rows:auto auto !important; align-content:start !important}
 .stage-wrap{display:flex !important; justify-content:center !important; align-items:flex-start !important; height:auto !important}
 .demo-main{padding-left:clamp(6px,1vw,14px) !important; padding-right:clamp(6px,1vw,14px) !important}
+
+
+/* 清掉多余上下内边距（这就是舞台与输入框之间空隙的来源） */
+.demo-main .stage-wrap{padding:0 !important; margin:0 !important}
+.demo-main .controls{padding:0 !important; margin:0 !important}
