@@ -142,7 +142,7 @@ vec3 bolt(
 ) {
   vec2 q = p * uSize + gDrift + offset;
   float pin = pinned > 0.5 ? fbm(gDrift + offset, octaves) * WARP : 0.0;
-  float warp = warpField(q, pin.x == pin.x ? p.x - pin : p.x, 1.3 * max(1.0, uGlow), octaves) - pin;
+  float warp = warpField(q, p.x - pin, 1.3 * max(1.0, uGlow), octaves) - pin;
   float crackle = heat > 0.001 ? heat * 0.012 * gnoise(q * 9.0 + vec2(41.0, 7.0), PERIOD * 9.0) : 0.0;
   float x = p.x + warp + crackle;
   float d = length(vec2(x, max(front - p.y, 0.0)));
@@ -313,7 +313,9 @@ export class 闪电背景 {
     gl.shaderSource(sh, source);
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.error('[闪电] 着色器编译失败', gl.getShaderInfoLog(sh));
+      const log = gl.getShaderInfoLog(sh);
+      console.error('[闪电] 着色器编译失败', log);
+      window.__glErr = (window.__glErr || '') + '\n' + log;
     }
     return sh;
   }
@@ -325,7 +327,9 @@ export class 闪电背景 {
     gl.attachShader(program, this.编译(gl.FRAGMENT_SHADER, FRAGMENT));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error('[闪电] 链接失败', gl.getProgramInfoLog(program));
+      const plog = gl.getProgramInfoLog(program);
+      console.error('[闪电] 链接失败', plog);
+      window.__glErr = (window.__glErr || '') + '\nLINK: ' + plog;
       throw new Error('着色器链接失败');
     }
     this.program = program;
