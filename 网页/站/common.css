@@ -357,8 +357,6 @@ section{padding:clamp(72px,11vh,140px) 0}
 .entries .entry-card:hover,.entries .entry-card.is-hover{flex-grow:2.3;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .entries .entry-card .entry-body h4{font-size:clamp(22px,2.4vw,34px);white-space:nowrap}
 .entries .entry-card .entry-body p{font-size:calc(13px*var(--fs))}
-.entries .entry-card:hover .entry-body h4,.entries .entry-card.is-hover .entry-body h4{font-size:clamp(26px,3vw,44px)}
-.entries .entry-card:hover .entry-body p{max-width:34ch}
 
 
 /* 开屏「惊蛰」技术字：画布叠在文字上，悬停时字变虚线轮廓 + 选框 */
@@ -369,11 +367,6 @@ section{padding:clamp(72px,11vh,140px) 0}
 .gate-title .tech-text canvas{display:block;width:100%;height:100%}
 
 
-/* 按钮：谁悬浮谁反色 */
-a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent !important;color:var(--ink) !important;border-color:var(--ink) !important}
-[data-theme="light"] a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent !important;color:var(--ink) !important;border-color:var(--ink) !important}
-.btn-ghost:hover{background:var(--ink) !important;color:var(--bg) !important;border-color:var(--ink) !important}
-.btn{transition:background .22s ease,color .22s ease,border-color .22s ease}
 
 
 /* 标题技术感悬停：画布盖在文字上，文字隐藏（画布自己绘制） */
@@ -402,3 +395,9 @@ a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent
 .gate, .gate p, .gate h1, .gate span{color:#F2F2F2 !important}
 .gate .tbtn{border-color:rgba(255,255,255,.22) !important;color:#F2F2F2 !important;background:transparent !important}
 .gate .tbtn:hover{background:rgba(255,255,255,.12) !important}
+
+
+/* 按钮：默认浅底深字 + 细边；谁被悬浮谁反色（深底浅字） */
+.btn{border:1px solid var(--line);transition:background .22s ease,color .22s ease,border-color .22s ease}
+.hero-actions .btn-solid,.hero-actions .btn-ghost{background:var(--surface-2) !important;color:var(--ink) !important;border-color:var(--line) !important}
+.hero-actions .btn-solid:hover,.hero-actions .btn-ghost:hover{background:var(--ink) !important;color:var(--bg) !important;border-color:var(--ink) !important}

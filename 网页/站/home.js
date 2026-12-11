@@ -2,7 +2,6 @@
 import * as THREE from 'three';
 import { 闪电背景 } from './lightning.js';
 import { 技术字 } from './tech-text.js';
-import { 挂标题技效 } from './tech-titles.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -26,7 +25,6 @@ function 切换主题(ev) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
     更新图标();
-  setTimeout(() => 挂标题技效(), 400);
     if (液态 && !液态.已停) {
       if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
     }
@@ -306,13 +304,12 @@ function 启动() {
   try {
     const 字容器 = document.getElementById('gateTech');
     if (字容器) {
-      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 500, intro: 'metrics', introDuration: 1.7, sweep: true, guides: false, lineStyle: 'solid', strokeWidth: 0.5, letterSpacing: -0.06, dashLength: 2, dashGap: 2, sweepSpeed: 0.9, 监听: document.getElementById('gateTitle') });
+      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 500, intro: 'metrics', introDuration: 1.7, sweep: false, guides: false, lineStyle: 'solid', strokeWidth: 0.5, letterSpacing: -0.06, dashLength: 2, dashGap: 2, sweepSpeed: 0.9, 监听: document.getElementById('gateTitle') });
       document.getElementById('gateTitle').classList.add('tech-on');
     }
   } catch (e) { console.warn('技术字启动失败', e); window.__err = '技术字: ' + ((e && (e.stack || e.message)) || e); }
   更新图标();
   setTimeout(() => $('#gate').classList.add('ready'), 80);
-  setTimeout(() => 挂标题技效(), 500);
 
   // 按钮绑定
   $('#gateTheme').onclick = 切换主题;

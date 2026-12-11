@@ -78,7 +78,6 @@ import * as THREE from 'three';
 import { Stage } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { 选项轮盘 } from './option-wheel.js';
-import { 挂标题技效 } from './tech-titles.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
@@ -209,7 +208,6 @@ async function 启动轮盘() {
   当前词文本 = 词们[0];
   $('#当前词').textContent = 词们[0];
   轮盘.设置主题?.(根.dataset.theme === 'dark');
-  setTimeout(() => 挂标题技效(), 300);
   window.__轮盘 = 轮盘;
 }
 
