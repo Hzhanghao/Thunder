@@ -517,9 +517,11 @@ export class 技术字 {
     }
 
     const 需要继续 =
+      this.入场中 ||
       this.停留过渡 > 0.002 ||
       this.字们.some((g) => g.轮廓 > 0.001 && g.轮廓 < 0.999) ||
       (this.选框.alpha > 0.01 && this.选框.alpha < 0.99) ||
+      (this.设.sweep && !this.入场中) ||
       this.指针.在内;
     if (需要继续) this.raf = requestAnimationFrame((t) => this.画(t));
   }
