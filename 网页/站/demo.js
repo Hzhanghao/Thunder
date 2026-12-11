@@ -222,6 +222,181 @@ async function 试播真实词(text) {
   return true;
 }
 
+/* ---------- 句子 → 词序列（T3：句子表 keywords / 词库最长匹配 → 多段 clip 拼接） ---------- */
+// 句子级 3D 没有烘焙（句子表 has_3d 全为 false），所以一句话按 keywords 拆成词，
+// 每个词取一段真实 clip，按顺序拼成一个多轨 clip 交给 舞台.playClip 一次播完。
+let 句子词序请求 = 0;   // 并发保护：后一次输入接管前一次，避免旧请求把新动作顶掉
+let 切词索引 = null;    // 首字 → 词库 key（长的在前），用于贪心切分
+const 片段帧 = 0.04;    // clips 固定 25fps
+
+/** 去掉标点/空白，只留能匹配的字 */
+function 规整文本(text) {
+  return String(text || '').replace(/[，。！？、,.!?；;：:\s"'“”‘’（）()【】\[\]…\-—~～·]/g, '');
+}
+
+/** 按单个词查词条：原样查不到就查去标点后的写法（整句匹配是 T1 的 精确查真词） */
+function 查词条目(名) {
+  if (!真词索引 || !真词索引.size) return null;
+  const 原 = String(名 || '').trim();
+  if (!原) return null;
+  return 真词索引.get(原) || 真词索引.get(规整文本(原)) || null;
+}
+
+/** 句子表匹配：text 精确 → 别名精确 → 输入里包含的句子 text（取最长的一句） */
+function 找匹配句(净) {
+  if (!净 || !句子.length) return null;
+  let 命中 = 句子.find((s) => 规整文本(s.text) === 净);
+  if (命中) return 命中;
+  命中 = 句子.find((s) => (s.aliases || []).some((a) => 规整文本(a) === 净));
+  if (命中) return 命中;
+  let 最长 = null;
+  for (const s of 句子) {
+    const 句 = 规整文本(s.text);
+    if (句.length >= 2 && 净.includes(句) && (!最长 || 句.length > 规整文本(最长.text).length)) 最长 = s;
+  }
+  return 最长;
+}
+
+/** 建贪心切词索引：按首字分组，组内按 key 长度从长到短 */
+function 建切词索引() {
+  if (切词索引 || !真词索引 || !真词索引.size) return;
+  const m = new Map();
+  for (const k of 真词索引.keys()) {
+    const 键 = String(k || '').trim();
+    if (!键) continue;
+    const 首 = 键[0];
+    if (!m.has(首)) m.set(首, []);
+    m.get(首).push(键);
+  }
+  for (const arr of m.values()) arr.sort((a, b) => b.length - a.length);
+  切词索引 = m;
+}
+
+/** 词库最长匹配切分：当前位置找最长的词库 key；一个字的都对不上就跳过这个字符 */
+function 贪心切词(净) {
+  建切词索引();
+  const 词们 = [];
+  let i = 0;
+  while (i < 净.length) {
+    const 候选 = (切词索引 && 切词索引.get(净[i])) || [];
+    const 命中 = 候选.find((k) => 净.startsWith(k, i));
+    if (命中) { 词们.push(命中); i += 命中.length; }
+    else i += 1;
+  }
+  return 词们;
+}
+
+/** T3-1：输入文本 → 词条数组（句子表 keywords，或词库最长匹配切分） */
+function 句子转序列(text) {
+  const 净 = 规整文本(text);
+  if (!净) return [];
+  const 句 = 找匹配句(净);
+  const 词名们 = 句
+    ? (句.keywords || []).map((k) => String(k || '').trim()).filter(Boolean)
+    : 贪心切词(净);
+  // 查不到的词条也保留（has3d=false），让 拼序列片段 统一 warn + 跳过，不中断整句
+  return 词名们.map((名) => 查词条目(名) || { id: '', has3d: false, duration: 0, word: 名, 缺失: true });
+}
+
+/** 一段 clip 的时长：优先 clip.duration → 最后一个关键帧 + 1 帧 → 词库时长 */
+function 片段时长(clip, 词条) {
+  const 自带 = Number(clip && clip.duration);
+  if (自带 > 0.01) return 自带;
+  let 末 = 0;
+  for (const tr of (clip && clip.tracks) || []) {
+    const t = Number(tr && tr.times && tr.times[tr.times.length - 1]);
+    if (Number.isFinite(t)) 末 = Math.max(末, t);
+  }
+  if (末 > 0) return +(末 + 片段帧).toFixed(4);
+  return Number(词条 && 词条.duration) > 0 ? Number(词条.duration) : 1;
+}
+
+/** T3-2：词条数组 → 一个多轨 clip（每段 times 加累计偏移，同 type+name 合并成一条 track） */
+async function 拼序列片段(词条数组) {
+  const 条目们 = Array.isArray(词条数组) ? 词条数组 : [];
+  const 可播 = [];
+  for (const 条 of 条目们) {
+    const 名 = String((条 && 条.word) || '') || '(空词)';
+    if (!条 || !条.has3d || !条.id) {
+      console.warn('[T3] 跳过「' + 名 + '」：词库没有 3D 数据');
+      continue;
+    }
+    可播.push(条);
+  }
+  if (!可播.length) return null;
+
+  const clips = await Promise.all(可播.map((条) => 取真实片段(条.id)));
+  const 轨表 = new Map();   // type|name → { type, name, times, values }
+  const 段们 = [];
+  const 跳过 = [];
+  let 累计 = 0;
+  for (let i = 0; i < 可播.length; i++) {
+    const 条 = 可播[i];
+    const clip = clips[i];
+    if (!clip || !Array.isArray(clip.tracks) || !clip.tracks.length) {
+      console.warn('[T3] 跳过「' + 条.word + '」：没有可用的 3D 片段文件');
+      跳过.push(条.word);
+      continue;
+    }
+    const 段长 = 片段时长(clip, 条);
+    for (const tr of clip.tracks) {
+      if (!tr || !tr.type || !tr.name || !Array.isArray(tr.times) || !Array.isArray(tr.values)) continue;
+      const 键 = tr.type + '|' + tr.name;
+      let 目标 = 轨表.get(键);
+      if (!目标) { 目标 = { type: tr.type, name: tr.name, times: [], values: [] }; 轨表.set(键, 目标); }
+      for (const t of tr.times) 目标.times.push(+(Number(t) + 累计).toFixed(4));
+      for (const v of tr.values) 目标.values.push(v);
+    }
+    段们.push({ 词: 条.word, 时长: 段长 });
+    累计 += 段长;
+  }
+  if (!段们.length) return null;
+
+  const 步长表 = { quaternion: 4, vector: 3, number: 1 };
+  const tracks = [];
+  for (const t of 轨表.values()) {
+    const 步长 = 步长表[t.type] || 0;
+    if (!步长 || !t.times.length || t.values.length !== t.times.length * 步长) continue;
+    tracks.push(t);
+  }
+  if (!tracks.length) return null;
+
+  const duration = +累计.toFixed(4);
+  return {
+    clip: { name: '词序列:' + 段们.map((s) => s.词).join(''), duration, tracks },
+    duration,
+    段们,
+    跳过,
+  };
+}
+
+/** T3：句子/文本 → 词序列 → 播放；返回 true 表示已走 T3 链路（播放失败也算接管过） */
+async function 试播句子序列(text) {
+  await 加载真词库();
+  if (!真词索引 || !真词索引.size) return false;
+  const 序列 = 句子转序列(text);
+  if (!序列.length) return false;
+  const 我的请求 = ++句子词序请求;
+  const 结果 = await 拼序列片段(序列);
+  if (我的请求 !== 句子词序请求) return true;   // 更新的输入已经接管，别把它的动作顶掉
+  if (!结果) return false;
+  if (!(await 等舞台())) {
+    console.warn('[T3] 舞台未就绪，暂不播序列');
+    return false;
+  }
+  console.log('[T3] words=' + 结果.段们.map((s) => s.词).join(',') + ' duration=' + 结果.duration.toFixed(2));
+  console.log('[T3] 段落 ' + 结果.段们.map((s) => s.词 + '=' + s.时长.toFixed(2)).join(' ') + (结果.跳过.length ? ' 跳过=' + 结果.跳过.join(',') : ''));
+  if (!播放(结果.clip, 结果.duration)) {
+    console.warn('[T3] playClip 失败（可能骨骼不匹配）', 结果.clip.name);
+    return false;
+  }
+  $('#noSign').hidden = true;
+  $('#stage').classList.remove('grayed');
+  $('#explain').hidden = true;
+  window.__上次片段 = 结果.clip;
+  return true;
+}
+
 /* ---------- 自选词（T2：真实词库 → 按分类分组的 optgroup） ---------- */
 // 下拉上限：每组最多 60 个，总数最多 300 个，避免一次塞进上千个词。
 const 自选每组上限 = 60;
@@ -530,6 +705,12 @@ async function 处理(text) {
     if (await 试播真实词(text)) return;
   } catch (e) {
     console.warn('[T1] 新链路出错，回退旧链路', e?.message || e);
+  }
+  // T3：整词没命中 → 按句子表 keywords / 词库最长匹配拆成词序列，拼一段多轨 clip 播
+  try {
+    if (await 试播句子序列(text)) return;
+  } catch (e) {
+    console.warn('[T3] 序列链路出错，回退旧链路', e?.message || e);
   }
   const 命中 = 匹配句子(text);
   let 片段 = null;

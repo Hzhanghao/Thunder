@@ -14,7 +14,7 @@
 - 做法：`#自选词` 改为从 `手语词库.json` 里 `has3d:true` 的词生成（按 categories 分组，最多 N 个），选中即播对应 clip。
 - 验收：下拉里出现真实词（如 爱/安全/八…），选「爱」能播；空库时回退提示。
 
-## T3 40 句 → 词序列组合播放
+## T3 ✅（2026-12-12 00:16 完成，已验证）40 句 → 词序列组合播放
 - 做法：`句子表.json` 的 `keywords` 逐词查词库 → 依次加载 clips → 拼成一个多轨 clip（每段带 offset）→ `playClip`。
 - 验收：输入「你好」按 keywords 顺序播放，总时长 = 各词时长之和 ±0.1s。
 
@@ -39,4 +39,6 @@
 - T1 ✅ 2026-12-12 00:02：window.__词库索引.size=1614，输入「爱」→ [T1] clip sign_language_word_00000115 2.12，进度 0→2.1/2.1(100%)；证据 D:\NIGHT_ARTIFACTS\t1-love.png；只改 网页/站/demo.js（+125/−3）。
 
 - T2 ✅ 00:10：#自选词 options=301 / optgroup=13；选中「爱」→ 字幕「爱」+ 进度 2.1/2.1(100%)；证据 D:\NIGHT_ARTIFACTS\t2-verified.png；只改 网页/站/demo.js（+171/−12）。
+
+- T3 ✅ 00:16：[T3] words=你,好 duration=4.00；「你好」进度 0→4.0/4.0(100%)；无 3D 词自动跳过；证据 D:\NIGHT_ARTIFACTS\t3-verified.png；网页/站/demo.js +181 行。
 
