@@ -138,6 +138,14 @@ function 加载真词库() {
           if (!旧的 || (!旧的.has3d && 条目.has3d)) 索引.set(键, 条目);
         }
       }
+      // T2：自选词要用原始条目（categories/pinyin）和词库自带的分类中文名
+      window.__词库列表 = 列表;
+      window.__词库分类 = new Map(
+        (Array.isArray(文档.categories) ? 文档.categories : [])
+          .filter((c) => c && c.key)
+          .map((c) => [c.key, c.name || c.key])
+      );
+      window.__词库分类顺序 = [...window.__词库分类.keys()];
       真词索引 = 索引;
       window.__词库索引 = 索引;
       console.log('[T1] 词库就绪', 索引.size);
@@ -214,6 +222,166 @@ async function 试播真实词(text) {
   return true;
 }
 
+/* ---------- 自选词（T2：真实词库 → 按分类分组的 optgroup） ---------- */
+// 下拉上限：每组最多 60 个，总数最多 300 个，避免一次塞进上千个词。
+const 自选每组上限 = 60;
+const 自选总数上限 = 300;
+
+/** 原始词条：T1 建的索引只有播放信息，分组/排序要用带 categories/pinyin 的原始数组 */
+function 取词库原始列表() {
+  if (Array.isArray(window.__词库列表) && window.__词库列表.length) return window.__词库列表;
+  // 兜底：从 T1 索引里反推（按 id 去重）
+  const 见过 = new Set();
+  const 列表 = [];
+  for (const w of 真词索引.values()) {
+    if (!w || 见过.has(w.id)) continue;
+    见过.add(w.id);
+    列表.push(w);
+  }
+  return 列表;
+}
+
+/** 词的主分类：优先第一个非 common 的分类（common,time → time），都没有就当 common */
+function 词的主分类(w) {
+  const 类 = Array.isArray(w.categories) ? w.categories.filter(Boolean) : [];
+  return 类.find((c) => c !== 'common') || 类[0] || 'common';
+}
+
+/** 过滤 has3d、按词去重、按主分类分组；组按词库分类元数据排序（common 在最前） */
+function 分组真实词(列表) {
+  const 见过 = new Set();
+  const 组表 = new Map();
+  for (const w of 列表) {
+    if (!w || !w.has3d) continue;
+    const 词 = String(w.word || '').trim();
+    if (!词 || 见过.has(词)) continue;
+    见过.add(词);
+    const 类 = 词的主分类(w);
+    if (!组表.has(类)) 组表.set(类, []);
+    组表.get(类).push(w);
+  }
+  const 拼音键 = (w) => String(w.pinyin || w.pinyinRaw || w.word || '');
+  const 组们 = [];
+  for (const [类, 词们] of 组表) {
+    词们.sort(
+      (a, b) =>
+        拼音键(a).localeCompare(拼音键(b), 'en') ||
+        String(a.word).localeCompare(String(b.word), 'zh-Hans-CN')
+    );
+    const 名 = window.__词库分类?.get?.(类);
+    组们.push({ 分类: 类, 标签: 名 || 类, 词们 });
+  }
+  const 顺序 = Array.isArray(window.__词库分类顺序) ? window.__词库分类顺序 : [];
+  const 位次 = (类) => {
+    const i = 顺序.indexOf(类);
+    return i < 0 ? 999 : i;
+  };
+  组们.sort((a, b) => 位次(a.分类) - 位次(b.分类) || b.词们.length - a.词们.length);
+  return 组们;
+}
+
+/** 名额：先每组均分保底，剩余名额依次补给大组；封顶每组 60、总共 300 */
+function 分配自选名额(组们) {
+  if (!组们.length) return;
+  const 保底 = Math.floor(自选总数上限 / 组们.length);
+  let 余 = 自选总数上限;
+  for (const g of 组们) {
+    g.名额 = Math.min(g.词们.length, 自选每组上限, 保底);
+    余 -= g.名额;
+  }
+  for (const g of 组们) {
+    if (余 <= 0) break;
+    const 加 = Math.min(余, 自选每组上限 - g.名额, g.词们.length - g.名额);
+    g.名额 += 加;
+    余 -= 加;
+  }
+}
+
+/** 渲染分组下拉，返回 DOM 里的 option / optgroup 数（用于 [T2] 日志和验收） */
+function 渲染自选词(组们) {
+  const 自选 = document.getElementById('自选词');
+  if (!自选) return { options: 0, groups: 0 };
+  自选.innerHTML = '';
+  const 占位 = document.createElement('option');
+  占位.value = '';
+  占位.textContent = '自选词（选一个直接播）';
+  自选.appendChild(占位);
+  for (const g of 组们) {
+    if (!g.名额) continue;
+    const 组 = document.createElement('optgroup');
+    组.label = g.标签;
+    for (const w of g.词们.slice(0, g.名额)) {
+      const o = document.createElement('option');
+      o.value = w.word;
+      o.textContent = w.word;
+      组.appendChild(o);
+    }
+    自选.appendChild(组);
+  }
+  自选.onchange = () => {
+    if (自选.value) 自选词播放(自选.value);
+  };
+  return { options: 自选.querySelectorAll('option').length, groups: 自选.querySelectorAll('optgroup').length };
+}
+
+/** 词库不可用时的旧链路：/api/动作块列表 的「词」→ 句子表，保持原来的平铺下拉 */
+function 回退填充自选词() {
+  const 自选 = document.getElementById('自选词');
+  if (!自选) return { options: 0, groups: 0 };
+  自选.innerHTML = '';
+  const 占位 = document.createElement('option');
+  占位.value = '';
+  占位.textContent = '自选词（选一个直接播）';
+  自选.appendChild(占位);
+  const 列表 = 词库.length ? 词库.map((w) => w['名称']) : 句子.map((x) => x.text);
+  const 加过 = new Set();
+  for (const 名 of 列表) {
+    const 词 = String(名 || '').trim();
+    if (!词 || 加过.has(词)) continue;
+    加过.add(词);
+    const o = document.createElement('option');
+    o.value = 词;
+    o.textContent = 词;
+    自选.appendChild(o);
+  }
+  自选.onchange = () => {
+    if (自选.value) 自选词播放(自选.value);
+  };
+  return { options: 自选.querySelectorAll('option').length, groups: 自选.querySelectorAll('optgroup').length };
+}
+
+/** 选中自选词：字幕先同步，再走 T1 的真实片段；没有 3D 就提示，不抛错 */
+async function 自选词播放(词) {
+  const 字幕 = document.getElementById('subtitle');
+  if (字幕) 字幕.textContent = 词;
+  let 已播 = false;
+  try {
+    已播 = await 试播真实词(词);
+  } catch (e) {
+    console.warn('[T2] 自选词播放失败', e?.message || e);
+  }
+  if (!已播) toast('「' + 词 + '」暂时没有可用的手语片段');
+  return 已播;
+}
+
+/** 启动时调用：优先真实词库分组，词库不可用就回退旧列表，绝不白屏 */
+async function 填充自选词() {
+  let 统计 = null;
+  try {
+    await 加载真词库();
+    const 组们 = 分组真实词(取词库原始列表());
+    if (组们.length) {
+      分配自选名额(组们);
+      统计 = 渲染自选词(组们);
+    }
+  } catch (e) {
+    console.warn('[T2] 词库分组失败，回退旧列表', e?.message || e);
+  }
+  if (!统计 || !统计.options) 统计 = 回退填充自选词();
+  console.log('[T2] options=' + 统计.options + ' groups=' + 统计.groups);
+  return 统计;
+}
+
 async function 读数据() {
   try {
     const r = await fetch('../../句库/句子表.json', { cache: 'no-store' });
@@ -226,18 +394,7 @@ async function 读数据() {
     词库 = (d['块'] || []).filter((b) => (b['分类'] || '') === '词');
   } catch (e) { 词库 = []; }
 
-  // 自选词：优先词库，没有就用句子表
-  const 自选 = document.getElementById('自选词');
-  if (自选) {
-    自选.innerHTML = '<option value="">自选词（选一个直接播）</option>';
-    const 列表 = 词库.length ? 词库.map((w) => w['名称']) : 句子.map((x) => x.text);
-    列表.forEach((名) => {
-      const o = document.createElement('option');
-      o.value = 名; o.textContent = 名;
-      自选.appendChild(o);
-    });
-    自选.onchange = () => { if (自选.value) 处理(自选.value); };
-  }
+  // 自选词改到 T2 的 填充自选词()：用真实词库按分类分组填充（这里不再动下拉）
 }
 
 function 播组(group) {
@@ -538,6 +695,8 @@ async function 启动() {
   }
 
   await Promise.all([读数据(), 加载真词库()]);
+  // T2：真实词库 → 自选词分组下拉（失败自动回退旧列表）
+  await 填充自选词().catch((e) => console.warn('[T2] 自选词填充失败', e?.message || e));
   await 启动舞台();
   适配一屏();
   [80, 300, 800, 1600].forEach((ms) => setTimeout(适配一屏, ms));

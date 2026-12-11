@@ -10,7 +10,7 @@
 - 做法：读取 `句库/词库/手语词库.json`；输入文本命中 `word`（或 `raw`/`pinyin`）后，取 `id` 拼 `../../句库/手语动作/clips/sign_language_word_<id>.json`，`fetch` 后 `舞台.playClip(clip)`。
 - 验收：在演示页输入「爱」→ 控制台/界面显示 clip 名 `sign_language_word_00000115`、时长 2.12s；模型确实做出动作（截图 `NIGHT_ARTIFACTS/t1-love.png`）；播放进度条走到 2.1/2.1。
 
-## T2 自选词下拉接真实词库
+## T2 ✅（2026-12-12 00:10 完成，已验证）自选词下拉接真实词库
 - 做法：`#自选词` 改为从 `手语词库.json` 里 `has3d:true` 的词生成（按 categories 分组，最多 N 个），选中即播对应 clip。
 - 验收：下拉里出现真实词（如 爱/安全/八…），选「爱」能播；空库时回退提示。
 
@@ -37,4 +37,6 @@
 
 ## 完成记录
 - T1 ✅ 2026-12-12 00:02：window.__词库索引.size=1614，输入「爱」→ [T1] clip sign_language_word_00000115 2.12，进度 0→2.1/2.1(100%)；证据 D:\NIGHT_ARTIFACTS\t1-love.png；只改 网页/站/demo.js（+125/−3）。
+
+- T2 ✅ 00:10：#自选词 options=301 / optgroup=13；选中「爱」→ 字幕「爱」+ 进度 2.1/2.1(100%)；证据 D:\NIGHT_ARTIFACTS\t2-verified.png；只改 网页/站/demo.js（+171/−12）。
 
