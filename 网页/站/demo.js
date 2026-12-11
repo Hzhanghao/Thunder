@@ -287,6 +287,18 @@ async function 处理(text) {
 }
 
 /* ---------- 启动 ---------- */
+
+/** 一屏布局：把剩余高度全部给舞台，避免中间留白（模板里 flex 在某些浏览器不生效） */
+function 适配一屏() {
+  const 包 = document.querySelector('.stage-wrap');
+  const 台 = document.querySelector('.stage');
+  const 读 = document.querySelector('.readout');
+  if (!包 || !台 || !读) return;
+  const 可用 = 包.clientHeight - 读.offsetHeight - 8;
+  if (可用 > 160) 台.style.height = 可用 + 'px';
+}
+window.addEventListener('resize', 适配一屏);
+
 async function 启动() {
   const 主 = localStorage.getItem('惊蛰-主题');
   if (主) document.documentElement.dataset.theme = 主;
@@ -366,6 +378,9 @@ async function 启动() {
 
   await 读数据();
   await 启动舞台();
+  适配一屏();
+  setTimeout(适配一屏, 300);
+  setTimeout(适配一屏, 1200);
 }
 
 启动().catch((e) => {
