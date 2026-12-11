@@ -3,7 +3,7 @@
 [data-theme="light"] .demo-page{--stage-bg:#FFFFFF}
 .demo-page .nav{position:fixed}
 .demo-main{padding-top:calc(var(--nav-h) + 18px);min-height:100vh;display:flex;flex-direction:column;gap:clamp(14px,2vh,22px);display:flex;flex-direction:column;gap:8px;
-  width:min(1180px,calc(100% - 2*clamp(14px,3vw,36px)));margin-inline:auto;padding-bottom:12px}
+  width:min(1180px,calc(100% - 2*clamp(14px,3vw,36px)));margin-inline:auto;padding-bottom:clamp(20px,4vh,44px)}
 
 .stage-wrap{display:block;margin-bottom:10px}
 .stage{height:clamp(340px,56vh,620px)}
@@ -81,7 +81,7 @@
 
 
 /* ===== 新输入区：文本框 + 自选词 ===== */
-.controls{display:flex;flex-direction:column;gap:10px}
+.controls{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
 .input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .input-row .input{flex:1;min-width:240px}
 .self-pick{min-width:220px;max-width:320px}
