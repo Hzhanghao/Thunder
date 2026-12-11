@@ -20,14 +20,15 @@ export class 技术字 {
     this.设 = Object.assign({
       text: '惊蛰',
       fontWeight: 700,
-      letterSpacing: -0.02,
+      letterSpacing: -0.06,
       color: '',
       accentColor: '',
       reach: 160,
       softness: 0.7,
-      dashLength: 3,
-      dashGap: 2.5,
-      strokeWidth: 0.9,
+      dashLength: 2,
+      dashGap: 2,
+      strokeWidth: 0.5,
+      lineStyle: 'solid',
       labels: true,
       frame: true,
       intro: 'line',
@@ -155,7 +156,7 @@ export class 技术字 {
       c.lineCap = 'butt';
       c.lineWidth = this.设.strokeWidth * 2;
       c.strokeStyle = ink;
-      c.setLineDash([Math.max(1, this.设.dashLength), Math.max(1, this.设.dashGap)]);
+      if (this.设.lineStyle !== 'solid') c.setLineDash([Math.max(1, this.设.dashLength), Math.max(1, this.设.dashGap)]);
       c.strokeText(字.char, 字.x, base.baseline);
       c.setLineDash([]);
       c.globalCompositeOperation = 'destination-out';
