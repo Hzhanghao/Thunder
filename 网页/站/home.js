@@ -1,0 +1,403 @@
+// 惊蛰 · 首页脚本：液态开屏 / 深浅色圆形扩散 / 语言字号 / 进场 / 计数 / 返回顶部
+import * as THREE from 'three';
+import { 闪电背景 } from './lightning.js';
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+/* ---------------- 吐司 ---------------- */
+let toastTimer = 0;
+function toast(msg, ms = 2200) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+/* ---------------- 主题（圆形扩散） ---------------- */
+function 切换主题(ev) {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const x = ev?.clientX ?? innerWidth - 60;
+  const y = ev?.clientY ?? 60;
+  const 应用 = () => {
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("惊蛰-主题", next);
+    if (液态 && !液态.已停) {
+      if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
+    }
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) return 应用();
+  // 圆圈从点击点扩散，扩到哪里哪里换色
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;
+  document.documentElement.style.setProperty("--tx", x + "px");
+  document.documentElement.style.setProperty("--ty", y + "px");
+  document.documentElement.style.setProperty("--tr", r + "px");
+  document.startViewTransition(应用);
+}
+
+/* ---------------- 语言 / 字号 ---------------- */
+const 语言表 = {
+  'zh-CN': { nav: ['入口', '关于', '联系'], enter: '开始使用 / Enter', hint: '拖动鼠标，液态会随你流动' },
+  en: { nav: ['Entries', 'About', 'Contact'], enter: 'Enter the site', hint: 'Move the cursor — the liquid follows' },
+};
+function 切换语言(ev) {
+  const cur = document.documentElement.lang === 'en' ? 'zh-CN' : 'en';
+  document.documentElement.lang = cur;
+  const t = 语言表[cur];
+  $$('.nav-links a').forEach((a, i) => { if (t.nav[i]) a.textContent = t.nav[i]; });
+  const enter = $('.enter-label');
+  if (enter) enter.textContent = t.enter;
+  const hint = $('.gate-hint');
+  if (hint) hint.textContent = t.hint;
+  $$('#langBtn, #gateLang').forEach((b) => { b.textContent = cur === 'en' ? '中' : 'EN'; });
+  localStorage.setItem('惊蛰-语言', cur);
+  toast(cur === 'en' ? 'English' : '中文');
+}
+
+const 字号档 = ['normal', 'large', 'senior'];
+const 字号名 = { normal: '标准', large: '大', senior: '老年版' };
+function 切换字号() {
+  const cur = document.documentElement.dataset.size;
+  const next = 字号档[(字号档.indexOf(cur) + 1) % 字号档.length];
+  document.documentElement.dataset.size = next;
+  localStorage.setItem('惊蛰-字号', next);
+  $('#sizeBtn').textContent = next === 'normal' ? 'A' : next === 'large' ? 'A+' : 'A++';
+  toast('字号：' + 字号名[next]);
+}
+
+/* ---------------- 液态背景（Three.js 着色器） ---------------- */
+class 液态背景 {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+    this.渲染比例 = 0.7;
+    this.renderer.setPixelRatio(Math.max(0.5, Math.min(devicePixelRatio || 1, 1.25) * this.渲染比例));
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.pointer = new THREE.Vector2(0.5, 0.5);
+    this.target = new THREE.Vector2(0.5, 0.5);
+    this.vel = new THREE.Vector2();
+    this.时间 = 0;
+    this.主题 = document.documentElement.dataset.theme;
+
+    this.uniforms = {
+      uTime: { value: 0 },
+      uRes: { value: new THREE.Vector2(1, 1) },
+      uMouse: { value: this.pointer },
+      uVel: { value: this.vel },
+      uDark: { value: this.主题 === 'dark' ? 1 : 0 },
+    };
+
+    const 片元 = `
+      precision highp float;
+      varying vec2 vUv;
+      uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform vec2 uVel; uniform float uDark;
+
+      vec3 hash3(vec3 p){
+        p = vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));
+        return fract(sin(p)*43758.5453)*2.0-1.0;
+      }
+      float noise(vec3 p){
+        vec3 i=floor(p), f=fract(p);
+        vec3 u=f*f*(3.0-2.0*f);
+        float n=mix(mix(mix(dot(hash3(i+vec3(0,0,0)),f-vec3(0,0,0)),dot(hash3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),
+                      mix(dot(hash3(i+vec3(0,1,0)),f-vec3(0,1,0)),dot(hash3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
+                  mix(mix(dot(hash3(i+vec3(0,0,1)),f-vec3(0,0,1)),dot(hash3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),
+                      mix(dot(hash3(i+vec3(0,1,1)),f-vec3(0,1,1)),dot(hash3(i+vec3(1,1,1)),f-vec3(1,1,1)),u.x),u.y),u.z);
+        return n;
+      }
+      float fbm(vec3 p){
+        float v=0.0,a=0.5;
+        for(int i=0;i<3;i++){ v+=a*noise(p); p*=2.02; a*=0.5; }
+        return v;
+      }
+      vec3 refractLiquid(vec2 uv, float t, float amt){
+        vec2 d = uVel*0.35;
+        float n1 = fbm(vec3(uv*2.4 + d, t*0.22));
+        vec2 warp = vec2(n1, n1 * 0.6);
+        uv += warp*amt;
+        float r = fbm(vec3(uv*3.1 + 0.00, t*0.24));
+        float g = fbm(vec3(uv*3.1 + 0.06, t*0.24));
+        float b = fbm(vec3(uv*3.1 + 0.12, t*0.24));
+        return vec3(r,g,b);
+      }
+      void main(){
+        vec2 uv = vUv;
+        vec2 p = (uv - 0.5) * vec2(uRes.x/uRes.y, 1.0);
+
+        vec2 m = (uMouse - 0.5) * vec2(uRes.x/uRes.y, 1.0);
+        float dist = length(p - m);
+        float ripple = exp(-dist*6.0) * clamp(length(uVel)*14.0, 0.0, 1.0);
+
+        vec3 col = refractLiquid(uv + ripple*0.10, uTime, 0.22 + ripple*0.22);
+
+        vec3 cA = vec3(0.486,0.906,0.878);   
+        vec3 cB = vec3(0.718,0.611,1.000);   
+        vec3 cC = vec3(1.000,0.722,0.420);   
+        float t1 = smoothstep(-0.2, 0.9, col.r);
+        vec3 rainbow = mix(cA, cB, t1);
+        rainbow = mix(rainbow, cC, smoothstep(0.35, 1.0, col.b) * 0.75);
+
+        float thick = length(col - vec3(col.g));
+        float spec = pow(smoothstep(0.55, 1.0, col.r + col.g + col.b), 6.0);
+
+        vec3 darkBase = vec3(0.035,0.035,0.045);
+        vec3 lightBase = vec3(0.94,0.94,0.95);
+        vec3 baseCol = mix(lightBase, darkBase, uDark);
+
+        vec3 liq = mix(rainbow, baseCol, 0.38 - ripple*0.12);
+        liq += rainbow * spec * (0.95 + uDark*0.35);
+        liq = mix(baseCol, liq, 0.72 + 0.08*uDark + ripple*0.12);
+
+        float vig = smoothstep(1.45, 0.10, length(p));
+        liq *= mix(0.42, 0.80, vig);
+        float grain = fract(sin(dot(uv*uRes, vec2(12.9898,78.233)))*43758.5453);
+        liq += (grain - 0.5) * 0.025;
+
+        gl_FragColor = vec4(liq, 1.0);
+      }
+    `;
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: this.uniforms,
+      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy,0.0,1.0); }`,
+      fragmentShader: 片元,
+    });
+    this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+    this.绑定();
+    this.缩放();
+    this.循环();
+  }
+  绑定() {
+    const 动 = (e) => {
+      this.target.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight);
+    };
+    addEventListener('pointermove', 动, { passive: true });
+    addEventListener('pointerdown', 动, { passive: true });
+    addEventListener('resize', () => this.缩放());
+    // 拖拽时速度更大
+    let 上 = null;
+    addEventListener('pointerdown', (e) => { 上 = { x: e.clientX, y: e.clientY }; });
+    addEventListener('pointermove', (e) => {
+      if (!上) return;
+      this.vel.set((e.clientX - 上.x) / innerWidth, -(e.clientY - 上.y) / innerHeight);
+      上 = { x: e.clientX, y: e.clientY };
+    });
+    addEventListener('pointerup', () => { 上 = null; });
+  }
+  缩放() {
+    const w = this.canvas.clientWidth || this.canvas.width || innerWidth;
+    const h = this.canvas.clientHeight || this.canvas.height || innerHeight;
+    this.renderer.setSize(w, h, false);
+    this.uniforms.uRes.value.set(w, h);
+  }
+  设置主题(t) { this.uniforms.uDark.value = t === 'dark' ? 1 : 0; }
+
+  /** 进站后彻底停掉：不再渲染，并释放 WebGL 上下文（省 GPU / 省电 / 不卡） */
+  停止() {
+    if (this.已停) return;
+    this.已停 = true;
+    try { cancelAnimationFrame(this.raf); } catch (e) {}
+    try {
+      const gl = this.renderer.getContext();
+      this.renderer.dispose();
+      gl && gl.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch (e) {}
+    this.canvas && (this.canvas.style.display = 'none');
+    console.log('[液态] 已停止并释放上下文');
+  }
+  循环() {
+    let 帧数 = 0;
+    let 起点 = performance.now();
+    检查帧率: {
+      // 每 2 秒统计一次帧率，低于 45 自动降档
+    }
+    const 跑 = () => {
+      帧数++;
+      const 过 = performance.now() - 起点;
+      if (过 > 2000) {
+        const fps = (帧数 / 过) * 1000;
+        if (fps < 45 && this.渲染比例 > 0.45) {
+          this.渲染比例 = 0.45;
+          this.renderer.setPixelRatio(0.9);
+          this.缩放();
+          console.log('[液态] 帧率 ' + fps.toFixed(0) + '，已降档');
+        }
+        帧数 = 0; 起点 = performance.now();
+      }
+
+      this.时间 += 0.016;
+      this.pointer.lerp(this.target, 0.08);
+      this.vel.multiplyScalar(0.9);
+      this.uniforms.uTime.value = this.时间;
+      this.uniforms.uMouse.value.copy(this.pointer);
+      this.uniforms.uVel.value.copy(this.vel);
+      this.renderer.render(this.scene, this.camera);
+      this.raf = requestAnimationFrame(跑);
+    };
+    跑();
+  }
+ 
+}
+let 液态 = null;
+
+/* ---------------- 启动 ---------------- */
+/** 把标题拆成单字：鼠标停在哪一个字，只有那个字放大 */
+function 单字化(el) {
+  if (!el || el.dataset.拆) return;
+  const 文本 = el.textContent;
+  if (!文本 || 文本.length > 40) return;
+  el.dataset.拆 = '1';
+  el.textContent = '';
+  [...文本].forEach((c) => {
+    const sp = document.createElement('span');
+    sp.className = 'ch' + (c === ' ' ? ' space' : '');
+    sp.textContent = c;
+    el.appendChild(sp);
+  });
+}
+
+function 启动() {
+  // 恢复偏好
+  const 主 = localStorage.getItem('惊蛰-主题');
+  if (主) document.documentElement.dataset.theme = 主;
+  else if (matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+  const 语 = localStorage.getItem('惊蛰-语言');
+  if (语) { document.documentElement.lang = 语; }
+  const 号 = localStorage.getItem('惊蛰-字号');
+  if (号) document.documentElement.dataset.size = 号;
+
+  // 液态开屏
+  try {
+    // 开屏背景：闪电（惊蛰=春雷）。想换回液态，把下面这行改成 new 液态背景(...)
+    液态 = new 闪电背景($('#liquid'));
+    液态.设置主题?.(document.documentElement.dataset.theme === 'dark');
+  } catch (e) {
+    console.warn('液态着色器启动失败，用渐变兜baseCol', e);
+    $('#liquid').style.background = 'radial-gradient(60% 60% at 30% 20%,#1d3b45,#0b0d12 70%)';
+  }
+  setTimeout(() => $('#gate').classList.add('ready'), 80);
+
+  // 按钮绑定
+  $('#gateTheme').onclick = 切换主题;
+  $('#themeBtn').onclick = 切换主题;
+  $('#gateLang').onclick = 切换语言;
+  $('#langBtn').onclick = 切换语言;
+  $('#sizeBtn').onclick = 切换字号;
+  if (号) $('#sizeBtn').textContent = 号 === 'normal' ? 'A' : 号 === 'large' ? 'A+' : 'A++';
+
+  // 进入站点：整屏可点 + 键盘 Enter（绑定前置，避免其他报错影响）
+  const 进站 = () => 进入站点();
+  document.getElementById('enterBtn').addEventListener('click', 进站);
+  document.getElementById('gate').addEventListener('click', (e) => {
+    if (e.target.closest('.tbtn')) return;   // 主题/语言按钮不触发进站
+    进站();
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !document.getElementById('gate').dataset.enter) 进站();
+  });
+
+  // 调试/兜底：URL 带 ?skipgate=1 时直接进站（跳过开屏）
+  if (location.search.includes('skipgate')) { setTimeout(() => 进入站点(), 150); }
+
+  // 滚动：导航收缩 / 返回顶部 / 进度环
+  const nav = $('#nav');
+  const top = $('#toTop');
+  const ring = $('#toTopRing');
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('shrink', y > 90);
+    top.classList.toggle('on', y > innerHeight * 0.9);
+    const 总 = document.body.scrollHeight - innerHeight;
+    const p = 总 > 0 ? Math.min(1, y / 总) : 0;
+    ring.style.strokeDashoffset = String(100 - p * 100);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  $('#toTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+  // 单字放大交给 charfx.js（它不会删掉 <em> 渐变字）
+
+  // 进场观察
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach((el, i) => { el.style.setProperty('--d', String(i % 6)); io.observe(el); });
+
+  // 关于段落逐段浮现
+  const 段io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); 段io.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  $$('#aboutProse p').forEach((p, i) => { p.style.setProperty('--d', String(i)); 段io.observe(p); });
+
+  // 计数器兜底：3 秒后无论如何显示最终数字，避免停在 0
+  setTimeout(() => {
+    document.querySelectorAll('.stat b[data-count]').forEach((b) => {
+      if (b.textContent === b.dataset.count) return;
+      b.textContent = b.dataset.count;
+    });
+  }, 3000);
+
+  // 数字滚动
+  const 数io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const b = e.target.querySelector('b');
+      const 目标 = +b.dataset.count;
+      let v = 0;
+      const step = Math.max(1, Math.round(目标 / 34));
+      const t = setInterval(() => {
+        v += step;
+        if (v >= 目标) { v = 目标; clearInterval(t); }
+        b.textContent = String(v);
+      }, 26);
+      数io.unobserve(e.target);
+    });
+  }, { threshold: 0.6 });
+  $$('.stat').forEach((s) => 数io.observe(s));
+
+  // 点击入口：淡化放大 → 跳转
+  // 入口卡：只做视觉反馈，跳转交给浏览器原生行为（最稳）
+  $$('[data-zoom]').forEach((a) => {
+    a.addEventListener('click', () => {
+      a.classList.add('zoom-in');
+      toast('正在进入…', 700);
+    });
+  });
+}
+
+function 进入站点() {
+  const gate = $('#gate');
+  if (!gate) return;
+  const site = $('#site');
+  // 立刻生效，不等动画：先保证"能进去"
+  gate.style.display = 'none';
+  gate.dataset.enter = '1';
+  if (site) {
+    site.classList.add('is-on');
+    site.setAttribute('aria-hidden', 'false');
+    site.style.opacity = '1';
+  }
+  window.scrollTo(0, 0);
+  // 液态只在开屏用：进站后停掉并释放
+  try { 液态?.停止?.(); } catch (e) {}
+  toast('欢迎来到惊蛰');
+  document.body.classList.add('page-ready');
+  site.setAttribute('aria-hidden', 'false');
+  toast('欢迎来到惊蛰');
+}
+
+try { 启动(); } catch (err) {
+  console.error('[启动异常]', err);
+  window.__err = String(err && err.message || err);
+}
+
+// 兜底：只要还没进站，开屏必须可见（防止任何异常把它藏起来）
+(function 保证开屏可见() {
+  const g = document.getElementById('gate');
+  if (g && g.dataset.enter !== '1') g.style.display = '';
+})();
+window.__ready = true;
+window.__首页 = { 液态背景: () => 液态, toast };

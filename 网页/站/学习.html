@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手语学习 · 惊蛰</title>
+<meta name="description" content="从手指字母开始，一个一个认识手语。">
+<meta name="theme-color" content="#0F0F0F">
+<link rel="stylesheet" href="common.css">
+<style>
+.learn-main{padding-top:calc(var(--nav-h) + 6vh);width:min(var(--max),calc(100% - 2*clamp(16px,4vw,48px)));margin-inline:auto;padding-bottom:80px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 0 22px}
+.lt{aspect-ratio:1;display:grid;place-content:center;gap:4px;text-align:center;
+  border:0;border-radius:var(--r-card);background:var(--surface-2);
+  transition:transform .25s var(--ease),border-color .25s,color .25s}
+.lt:hover{transform:translateY(-3px) scale(1.03)}
+.lt b{font-size:calc(24px*var(--fs));font-weight:600;letter-spacing:.02em}
+.lt span{font-size:calc(11px*var(--fs));color:var(--ink-3)}
+.lt.done{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.lt.done span{color:var(--accent)}
+.wordlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.wd{padding:16px 18px;border:0;border-radius:var(--r-card);background:var(--surface);
+  transition:transform .25s var(--ease),border-color .25s}
+.wd:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.wd b{display:block;font-size:calc(17px*var(--fs));font-weight:600}
+.wd span{font-size:calc(12px*var(--fs));color:var(--ink-3)}
+.note{margin-top:26px;padding:16px 18px;border-left:2px solid var(--accent);color:var(--ink-2);font-size:calc(14px*var(--fs))}
+.sec-h{font-size:clamp(24px,3.4vw,40px);margin:0 0 20px;font-weight:620;letter-spacing:-.01em}
+.sub-note{color:var(--ink-3);font-size:calc(13px*var(--fs));margin:0 0 26px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="nav shrink" id="nav">
+  <a class="nav-brand" href="index.html"><span class="logo-dot"></span><span>惊蛰</span></a>
+  <nav class="nav-links">
+    <a href="index.html">首页</a>
+    <a href="演示.html">手语翻译</a>
+    <a href="学习.html" aria-current="page">手语学习</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="tbtn" id="themeBtn" aria-label="切换深浅色">◐</button>
+    <button class="tbtn" id="langBtn" aria-label="切换语言">EN</button>
+    <button class="tbtn" id="sizeBtn" aria-label="切换字号">A</button>
+  </div>
+</header>
+
+<main id="main" class="learn-main">
+  <p class="eyebrow reveal">手语学习</p>
+  <h1 class="hero-title reveal" style="font-size:clamp(38px,6.4vw,84px);line-height:1.08;margin-bottom:18px">从<em>手指字母</em>开始</h1>
+  <p class="hero-sub reveal">汉语手指字母用单手的静态手形表示拼音字母。名字、地名、新词没有对应手语时，就靠它逐字母拼出来。</p>
+
+  <section style="padding:clamp(40px,6vh,72px) 0 0">
+    <h2 class="sec-h reveal">26 个字母</h2>
+    <p class="sub-note reveal">点亮表示这个字母的手形已经收录，可以播放。</p>
+    <div class="letters reveal" id="letters"></div>
+
+    <h2 class="sec-h reveal" style="margin-top:clamp(40px,6vh,64px)">常用词</h2>
+    <div class="wordlist reveal" id="words"></div>
+
+    <p class="note reveal">手指语只用于专名，日常说话仍然用手语词。这里的学习页只做入门认识，不替代正规手语课程。</p>
+  </section>
+</main>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 36 36"><defs><linearGradient id="rainbowStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7CE7E0"/><stop offset="35%" stop-color="#B79CFF"/><stop offset="70%" stop-color="#FFB86B"/><stop offset="100%" stop-color="#7CE7E0"/></linearGradient></defs><circle cx="18" cy="18" r="15.9" fill="none"/><circle id="toTopRing" cx="18" cy="18" r="15.9" fill="none"/></svg>
+  <span>↑</span>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+let toastTimer = 0;
+function toast(msg, ms = 2000) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+function 切换主题(ev) {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const x = ev?.clientX ?? innerWidth - 60;
+  const y = ev?.clientY ?? 60;
+  const 应用 = () => { document.documentElement.dataset.theme = next; localStorage.setItem("惊蛰-主题", next); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) return 应用();
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;
+  document.documentElement.style.setProperty("--tx", x + "px");
+  document.documentElement.style.setProperty("--ty", y + "px");
+  document.documentElement.style.setProperty("--tr", r + "px");
+  document.startViewTransition(应用);
+}
+const 号档 = ['normal', 'large', 'senior'];
+const 号名 = { normal: '标准', large: '大', senior: '老年版' };
+function 切字号() {
+  const cur = document.documentElement.dataset.size;
+  const next = 号档[(号档.indexOf(cur) + 1) % 号档.length];
+  document.documentElement.dataset.size = next; localStorage.setItem('惊蛰-字号', next);
+  $('#sizeBtn').textContent = next === 'normal' ? 'A' : next === 'large' ? 'A+' : 'A++';
+  toast('字号：' + 号名[next]);
+}
+function 切语言() {
+  const cur = document.documentElement.lang === 'en' ? 'zh-CN' : 'en';
+  document.documentElement.lang = cur; localStorage.setItem('惊蛰-语言', cur);
+  $('#langBtn').textContent = cur === 'en' ? '中' : 'EN';
+  toast(cur === 'en' ? 'English' : '中文');
+}
+
+async function 启动() {
+  const 主 = localStorage.getItem('惊蛰-主题'); if (主) document.documentElement.dataset.theme = 主;
+  const 号 = localStorage.getItem('惊蛰-字号'); if (号) { document.documentElement.dataset.size = 号; $('#sizeBtn').textContent = 号 === 'normal' ? 'A' : 号 === 'large' ? 'A+' : 'A++'; }
+  const 语 = localStorage.getItem('惊蛰-语言'); if (语) { document.documentElement.lang = 语; $('#langBtn').textContent = 语 === 'en' ? '中' : 'EN'; }
+
+  $('#themeBtn').onclick = 切换主题;
+  $('#sizeBtn').onclick = 切字号;
+  $('#langBtn').onclick = 切语言;
+  addEventListener('pointermove', (e) => { $('#cursorGlow').style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
+
+  // 字母
+  let 已做 = new Set();
+  try {
+    const d = await (await fetch('../api/动作块列表', { cache: 'no-store' })).json();
+    已做 = new Set((d['块'] || []).map((b) => b['名称']));
+  } catch { /* 忽略 */ }
+  const box = $('#letters');
+  for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+    const b = document.createElement('button');
+    b.className = 'lt' + (已做.has(ch) ? ' done' : '');
+    b.innerHTML = `<b>${ch}</b><span>${已做.has(ch) ? '可播放' : '待收录'}</span>`;
+    b.onclick = () => toast(已做.has(ch) ? `播放字母 ${ch}` : `字母 ${ch} 的手形还没有收录`);
+    box.appendChild(b);
+  }
+
+  // 常用词
+  const 词们 = [...已做].filter((n) => n.length <= 4).slice(0, 12);
+  const wbox = $('#words');
+  if (!词们.length) {
+    wbox.innerHTML = '<p class="sub-note">词库还是空的，去动作编辑器里存几个词，这里就会显示。</p>';
+  } else {
+    词们.forEach((n) => {
+      const d = document.createElement('button');
+      d.className = 'wd';
+      d.innerHTML = `<b>${n}</b><span>已收录</span>`;
+      d.onclick = () => toast('播放 ' + n);
+      wbox.appendChild(d);
+    });
+  }
+
+  // 进场（学习页自带，效果最稳）
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+  // 返回顶部
+  const top = $('#toTop'), ring = $('#toTopRing');
+  addEventListener('scroll', () => {
+    const y = scrollY; top.classList.toggle('on', y > 400);
+    const 总 = document.body.scrollHeight - innerHeight;
+    ring.style.strokeDashoffset = String(100 - (总 > 0 ? Math.min(1, y / 总) : 0) * 100);
+  }, { passive: true });
+  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  window.__ready = true;
+}
+启动();
+</script>
+<script src="charfx.js?v=1"></script>
+</body>
+</html>

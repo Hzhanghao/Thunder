@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>惊蛰 · Thunder in the Night</title>
+<meta name="description" content="惊蛰：把声音变成看得见的语言。实时字幕、三维手语与解释卡同步呈现。">
+<meta name="theme-color" content="#0F0F0F">
+<link rel="stylesheet" href="common.css?v=12">
+</head>
+<body>
+
+<!-- 光标光晕 -->
+
+<!-- ============ 开屏 Gate ============ -->
+<div class="gate" id="gate">
+  <canvas id="liquid"></canvas>
+  <div class="gate-inner">
+    <div class="gate-top">
+      <span class="brand-mini">惊蛰</span><span data-ver style="margin-left:10px;font-size:11px;color:#5f686f">v12</span>
+      <div class="gate-tools">
+        <button class="tbtn" id="gateTheme" aria-label="切换深浅色">◐</button>
+        <button class="tbtn" id="gateLang" aria-label="切换语言">EN</button>
+      </div>
+    </div>
+
+    <div class="gate-center">
+      <h1 class="gate-title" data-g>惊蛰</h1>
+      <p class="gate-en" data-g>Thunder in the Night</p>
+      <p class="gate-claim" data-g>惊蛰初醒，默然有声</p>
+    </div>
+
+    <div class="gate-bottom">
+      <p class="gate-hint" data-g>拖动鼠标，液态会随你流动</p>
+      <button class="enter-btn" id="enterBtn" data-g>
+        <span class="enter-ring"></span>
+        <span class="enter-label">开始使用 / Enter</span>
+      </button>
+      <p class="gate-meta" data-g>手语翻译 · 手语学习 · 三维呈现</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 站点 ============ -->
+<div class="site" id="site" aria-hidden="true">
+
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top">
+      <span class="logo-dot"></span>
+      <span>惊蛰</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#entries">入口</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="tbtn" id="themeBtn" aria-label="切换深浅色">◐</button>
+      <button class="tbtn" id="langBtn" aria-label="切换语言">EN</button>
+      <button class="tbtn" id="sizeBtn" aria-label="切换字号">A</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 两个入口 -->
+    <section class="entries home-first" id="entries">
+      <div class="wrap">
+        <p class="eyebrow reveal">惊蛰 · 手语辅助</p>
+        <h3 class="sec-title reveal home-title">选择你要去的地方</h3>
+        <div class="entry-grid">
+          <a class="entry-card reveal" href="演示.html" data-zoom>
+            <div class="entry-num">01</div>
+            <div class="entry-body">
+              <h4>手语翻译</h4>
+              <p>输入一句话，字幕与三维手语同步出现。</p>
+            </div>
+            <span class="entry-arrow">→</span>
+          </a>
+          <a class="entry-card reveal" href="学习.html" data-zoom>
+            <div class="entry-num">02</div>
+            <div class="entry-body">
+              <h4>手语学习</h4>
+              <p>从手指字母开始，一个一个认识手语。</p>
+            </div>
+            <span class="entry-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 首屏 -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow reveal">它是什么</p>
+        <h2 class="hero-title reveal">让声音<br><em>看得见</em></h2>
+        <p class="hero-sub reveal">实时字幕、三维手语与解释卡同步呈现。听不到的部分，用眼睛补上。</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-solid" href="#entries">看看它能做什么</a>
+          <a class="btn btn-ghost" href="#about">关于惊蛰</a>
+        </div>
+      </div>
+      <div class="hero-marquee" aria-hidden="true">
+        <span>实时字幕</span><i>·</i><span>三维手语</span><i>·</i><span>缺词不臆造</span><i>·</i><span>指语拼写</span><i>·</i>
+        <span>实时字幕</span><i>·</i><span>三维手语</span><i>·</i><span>缺词不臆造</span><i>·</i><span>指语拼写</span><i>·</i>
+      </div>
+    </section>
+
+    <!-- 三块能力 -->
+    <section class="abilities">
+      <div class="wrap">
+        <p class="eyebrow reveal">它做什么</p>
+        <h3 class="sec-title reveal">三件事，同时发生</h3>
+        <div class="ab-grid">
+          <article class="ab reveal">
+            <span class="ab-idx">01</span>
+            <h4>字幕先行</h4>
+            <p>无论有没有手语，文字永远在。信息不会因为缺词而中断。</p>
+          </article>
+          <article class="ab reveal">
+            <span class="ab-idx">02</span>
+            <h4>三维手语</h4>
+            <p>由动作、词、句子三层数据合成，可在本地运行，不依赖网络。</p>
+          </article>
+          <article class="ab reveal">
+            <span class="ab-idx">03</span>
+            <h4>缺词标注</h4>
+            <p>没有对应手语时，明确显示「暂无手语」，不作臆造。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于：文字逐渐浮起 -->
+    <section class="about" id="about">
+      <div class="wrap narrow">
+        <p class="eyebrow reveal">关于惊蛰</p>
+        <h3 class="sec-title reveal">我们相信，语言不该有门槛</h3>
+        <div class="about-prose" id="aboutProse">
+          <p>中国有超过两千万听障人士。他们中的大多数，能读字，却很少遇到过会手语的人。</p>
+          <p>讲座、课堂、窗口、医院——这些地方通常没有手语翻译。字幕能补一部分，但字幕是线性的，眼睛只能读一行。</p>
+          <p>惊蛰做的事很简单：让字幕、手语、解释同时出现在同一块屏幕上。手语看得见的时候，读起来就不那么累。</p>
+          <p>我们不声称能替代手语翻译员。翻译员会判断语气、会看表情、会停下来等你看懂。我们做的是另一件事：在没有翻译员的地方，让信息至少不要断。</p>
+          <p>所以我们选择诚实：没有对应的手语，就写「暂无手语」。宁可少一点，也不编一个看起来像手语的东西给你。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据带 -->
+    <section class="stats">
+      <div class="wrap">
+        <div class="stat-grid">
+          <div class="stat reveal"><b data-count="40">0</b><span>句常用语库</span></div>
+          <div class="stat reveal"><b data-count="11">0</b><span>匹配自测全通过</span></div>
+          <div class="stat reveal"><b data-count="3">0</b><span>层数据结构</span></div>
+          <div class="stat reveal"><b data-count="100">0</b><span>% 本地运行</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 / 联系 -->
+    <footer class="footer" id="contact">
+      <div class="wrap">
+        <div class="foot-top">
+          <div>
+            <p class="foot-brand">惊蛰</p>
+            <p class="foot-en">Thunder in the Night</p>
+          </div>
+          <div class="foot-cols">
+            <div>
+              <p class="foot-h">入口</p>
+              <a href="演示.html">手语翻译</a>
+              <a href="学习.html">手语学习</a>
+            </div>
+            <div>
+              <p class="foot-h">关于</p>
+              <a href="#about">项目</a>
+              <a href="编辑器.html">动作编辑器</a>
+            </div>
+            <div>
+              <p class="foot-h">联系</p>
+              <a href="mailto:team@jingzhe.example">team@jingzhe.example</a>
+            </div>
+          </div>
+        </div>
+        <p class="foot-credit">演示用三维模型仅限校内展示，版权归原权利人所有。字体与图标遵循各自许可。</p>
+      </div>
+    </footer>
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="返回顶部">
+    <svg viewBox="0 0 36 36"><defs><linearGradient id="rainbowStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7CE7E0"/><stop offset="35%" stop-color="#B79CFF"/><stop offset="70%" stop-color="#FFB86B"/><stop offset="100%" stop-color="#7CE7E0"/></linearGradient></defs><circle cx="18" cy="18" r="15.9" fill="none" stroke-width="1.5"/><circle id="toTopRing" cx="18" cy="18" r="15.9" fill="none" stroke-width="1.5"/></svg>
+    <span>↑</span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="importmap">
+{ "imports": { "three": "../第三方/three/three.module.js" } }
+</script>
+<script type="module" src="home.js?v=12"></script>
+<script src="charfx.js?v=1"></script>
+<script src="reveal.js?v=1"></script>
+</body>
+</html>

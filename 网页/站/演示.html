@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-size="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手语翻译 · 惊蛰</title>
+<meta name="description" content="输入一句话，字幕与三维手语同步出现。">
+<meta name="theme-color" content="#0F0F0F">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-page">
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="nav shrink" id="nav">
+  <a class="nav-brand" href="index.html"><span class="logo-dot"></span><span>惊蛰</span></a>
+  <nav class="nav-links">
+    <a href="index.html">首页</a>
+    <a href="演示.html" aria-current="page">手语翻译</a>
+    <a href="学习.html">手语学习</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="tbtn" id="themeBtn" aria-label="切换深浅色">◐</button>
+    <button class="tbtn" id="langBtn" aria-label="切换语言">EN</button>
+    <button class="tbtn" id="sizeBtn" aria-label="切换字号">A</button>
+  </div>
+</header>
+
+<main id="main" class="demo-main">
+  <section class="stage-wrap">
+    <!-- 单个人物舞台 -->
+    <div class="stage" id="stage">
+      <canvas></canvas>
+      <div class="stage-skeleton" id="skeleton">
+        <div class="sk-hand"><i></i><i></i><i></i><i></i><i></i></div>
+        <p>正在准备手语人物…</p>
+      </div>
+      <div class="stage-badge" id="noSign" hidden>暂无手语</div>
+      <div class="stage-tools">
+        <button class="tbtn" id="arrange" title="把镜头对准左手">对准手</button>
+        <label class="chk"><input type="checkbox" id="follow"> 跟随手</label>
+      </div>
+      <div class="player" id="player">
+        <button class="pb" id="playBtn" aria-label="播放/暂停">❚❚</button>
+        <div class="pbar"><div class="pfill" id="pfill"></div></div>
+        <span class="ptime" id="ptime">0.0 / 0.0</span>
+        <button class="pb" id="speedBtn" aria-label="播放速度">1×</button>
+        <button class="pb" id="replayBtn" aria-label="重播">↻</button>
+      </div>
+    </div>
+
+    <!-- 字幕 + 解释 -->
+    <div class="readout">
+      <p class="subtitle" id="subtitle">点一张话题卡，或者按下说话</p>
+      <div class="explain" id="explain" hidden></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="chips" id="chips"></div>
+    <div class="input-row">
+      <button class="btn btn-solid talk" id="talk">按住说话</button>
+      <input class="input" id="typed" type="text" placeholder="或者在这里输入，回车确认" aria-label="输入一句话">
+      <select class="input select" id="manual" aria-label="手动选句"><option value="">手动选句（救场用）</option></select>
+    </div>
+    <div class="hint-row">
+      <button class="link" id="report">上报缺词</button>
+      <button class="link" id="testClip">试播手指动作</button>
+      <span class="echo" id="echo"></span>
+    </div>
+  </section>
+</main>
+
+<button class="to-top" id="toTop" aria-label="返回顶部">
+  <svg viewBox="0 0 36 36"><defs><linearGradient id="rainbowStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7CE7E0"/><stop offset="35%" stop-color="#B79CFF"/><stop offset="70%" stop-color="#FFB86B"/><stop offset="100%" stop-color="#7CE7E0"/></linearGradient></defs><circle cx="18" cy="18" r="15.9" fill="none"/><circle id="toTopRing" cx="18" cy="18" r="15.9" fill="none"/></svg>
+  <span>↑</span>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "../第三方/three/three.module.js",
+    "three/addons/": "../第三方/three/addons/",
+    "@pixiv/three-vrm": "../第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+<script type="module" src="demo.js"></script>
+<script src="charfx.js?v=1"></script>
+<script src="reveal.js?v=1"></script>
+</body>
+</html>
