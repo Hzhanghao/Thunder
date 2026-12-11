@@ -18,7 +18,7 @@
 - 做法：`句子表.json` 的 `keywords` 逐词查词库 → 依次加载 clips → 拼成一个多轨 clip（每段带 offset）→ `playClip`。
 - 验收：输入「你好」按 keywords 顺序播放，总时长 = 各词时长之和 ±0.1s。
 
-## T4 学习页轮盘接真实词库
+## T4 ✅（2026-12-12 00:20 完成，已验证）学习页轮盘接真实词库
 - 做法：轮盘 items 改为词库真实词（按分类取样），选中即播 clip；播放状态/标题同步。
 - 验收：轮盘项都是真实词；切换「爱」→ 3D 播放；无 3D 的词给出提示。
 
@@ -41,4 +41,6 @@
 - T2 ✅ 00:10：#自选词 options=301 / optgroup=13；选中「爱」→ 字幕「爱」+ 进度 2.1/2.1(100%)；证据 D:\NIGHT_ARTIFACTS\t2-verified.png；只改 网页/站/demo.js（+171/−12）。
 
 - T3 ✅ 00:16：[T3] words=你,好 duration=4.00；「你好」进度 0→4.0/4.0(100%)；无 3D 词自动跳过；证据 D:\NIGHT_ARTIFACTS\t3-verified.png；网页/站/demo.js +181 行。
+
+- T4 ✅ 00:20：轮盘 items=60（真实词，分类轮换）、__learnIndex.size=1358；切「爱」→ 当前词「爱」、提示「时长 2.1s」、[T4] clip sign_language_word_00000115 2.12；新增 网页/站/learn-data.js + 改 学习.html 内联脚本；证据 D:\NIGHT_ARTIFACTS\t4-verified.png。
 

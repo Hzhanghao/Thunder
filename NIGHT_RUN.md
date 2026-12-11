@@ -59,3 +59,9 @@ GET /句库/动作块/词/我.json    → 200
 - 子代理补充数据：「老师好」4.72s、「今天天气很好」7.48s；谢谢 仍走 T1（整词优先未破坏）；「图书馆在哪里」跳过「在哪」只播「图书馆」4.80s。
 - 证据截图：D:\NIGHT_ARTIFACTS\t3-verified.png
 - 下一步：T4 学习页轮盘接真实词库。
+
+## 2026-12-12 00:20 · 第 4 轮 T4 ✅（独立验证通过）
+- 子代理新增 网页/站/learn-data.js + 重写 学习.html 内联轮盘段：真实词库 has3d 过滤去重、分类轮换取 60 词、clip 缓存、舞台.playClip。
+- 我的独立验证：items=60、__learnIndex.size=1358、默认词「爱」；__learnSelect('爱') 后 #当前词=爱、#词提示=时长 2.1s、__stage._lastClip.name=sign_language_word_00000115。
+- 证据截图：D:\NIGHT_ARTIFACTS\t4-verified.png
+- 下一步：T5 容错 + T6 性能缓存验证。

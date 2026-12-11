@@ -78,6 +78,7 @@ import * as THREE from 'three';
 import { Stage } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { 选项轮盘 } from './option-wheel.js';
+import { 加载轮盘数据, 取真实片段, 回退词 } from './learn-data.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
@@ -170,27 +171,129 @@ async function 启动舞台() {
   $('#skeleton')?.classList.add('off');
   window.__stage = stage;
   window.__ready = true;
+  // 模型加载期间用户已经选过词：补播一次
+  if (待播词) {
+    const 词 = 待播词;
+    待播词 = '';
+    选词(词).catch((e) => console.warn('[T4] 补播失败', e?.message || e));
+  }
 }
 
-/* ---------- 轮盘 ---------- */
-const 默认词 = ['你好', '谢谢', '对不起', '再见', '请坐', '喝水', '吃饭', '帮助', '名字', '朋友'];
+/* ---------- 轮盘：真实词库（T4） ---------- */
 let 轮盘 = null;
-let 当前词文本 = '';
+let 学习索引 = new Map();      // 词 → { id, word, duration, categories, pinyin }
+let 当前词名 = '';
+let 切词序号 = 0;              // 并发保护：快速切词时只播最后一次选择
+let 待播词 = '';               // 舞台没就绪时先记下，模型加载完补播
 
-async function 取词() {
+window.__learnIndex = 学习索引;
+window.__learnWheel = null;
+
+/** 字幕：#当前词 显示词，#词提示 显示状态/时长 */
+function 设置字幕(词, 提示) {
+  if (词 != null) $('#当前词').textContent = 词;
+  if (提示 != null) $('#词提示').textContent = 提示;
+}
+
+/** 等舞台/模型就绪（模型异步加载），最多等 最长 毫秒 */
+function 等舞台(最长 = 15000) {
+  if (舞台) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const 开始 = performance.now();
+    const 查 = () => {
+      if (舞台) return resolve(true);
+      if (performance.now() - 开始 > 最长) return resolve(false);
+      setTimeout(查, 100);
+    };
+    查();
+  });
+}
+
+/** 选词并播放：字幕同步 → clip（内存缓存）→ 舞台.playClip。
+    词没有 3D / clip 404 / 播放失败都只 toast 提示，不抛异常，页面保持可用。 */
+async function 选词(名) {
+  const 词 = String(名 || '').trim();
+  if (!词) return false;
+  当前词名 = 词;
+  设置字幕(词, '加载中…');
+  const 本次 = ++切词序号;
+
+  const 条 = 学习索引.get(词);
+  if (!条 || !条.id) {
+    设置字幕(词, '暂无 3D 动作');
+    toast('暂无 3D 动作');
+    return false;
+  }
+
+  const clip = await 取真实片段(条.id);
+  if (本次 !== 切词序号) return false;           // 已经切到别的词，丢弃这次结果
+  if (!clip) {
+    设置字幕(词, '暂无 3D 动作');
+    toast('暂无 3D 动作');
+    return false;
+  }
+
+  if (!(await 等舞台())) {
+    if (本次 === 切词序号) { 待播词 = 词; 设置字幕(词, '模型加载中…'); }
+    return false;
+  }
+  if (本次 !== 切词序号) return false;
+
+  let 结果 = null;
+  try { 结果 = 舞台?.playClip?.(clip) || null; } catch (e) { console.warn('[T4] playClip 异常', e?.message || e); }
+  if (!结果 || !结果.ok) {
+    设置字幕(词, '3D 播放失败');
+    toast('3D 播放失败');
+    return false;
+  }
+
+  const 时长 = 条.duration > 0 ? 条.duration : Number(clip.duration) || 0;
+  设置字幕(词, '时长 ' + 时长.toFixed(1) + 's');
+  window.__上次片段 = clip;
+  console.log('[T4] clip ' + (clip.name || ('sign_language_word_' + 条.id)) + ' ' + 时长.toFixed(2));
+  return true;
+}
+
+/** 旧链路（回退用）：/api/动作块列表 里「分类=词」的名称 */
+async function 取旧词() {
   try {
     const d = await (await fetch('../../api/动作块列表', { cache: 'no-store' })).json();
-    const 词们 = (d['块'] || []).filter((b) => (b['分类'] || '') === '词').map((b) => b['名称']).filter(Boolean);
-    if (词们.length >= 3) return 词们;
-  } catch (e) { /* 忽略 */ }
-  return 默认词;
+    return (d['块'] || [])
+      .filter((b) => (b['分类'] || '') === '词')
+      .map((b) => String(b['名称'] || '').trim())
+      .filter(Boolean);
+  } catch (e) {
+    console.warn('[T4] 旧词表不可用', e?.message || e);
+    return [];
+  }
 }
 
+/** 启动轮盘：真实词库 has3d 词（分类轮换 60 个）→ 失败回退旧词表 → 再失败内置 10 词 */
 async function 启动轮盘() {
-  const 词们 = await 取词();
+  let 词们 = [];
+  let 索引 = new Map();
+  let 来源 = '真实词库';
+  try {
+    const 数据 = await 加载轮盘数据();
+    索引 = 数据.索引;
+    词们 = 数据.词们;
+  } catch (e) {
+    console.warn('[T4] 真实词库加载失败，回退旧词表', e?.message || e);
+  }
+  if (!词们.length) {
+    来源 = '回退旧词表';
+    词们 = [...new Set(await 取旧词())].filter(Boolean);
+    if (词们.length < 3) { 词们 = [...回退词]; 来源 = '内置词'; }
+    索引 = new Map(词们.map((词) => [词, { id: '', word: 词, duration: 0 }]));
+  }
+  学习索引 = 索引;
+  window.__learnIndex = 索引;
+
+  // 默认停在「爱」（有真实 3D 片段）；词表里没有就停第一个
+  const 默认位 = Math.max(0, 词们.indexOf('爱'));
   轮盘 = new 选项轮盘($('#wheel'), {
     items: 词们,
-    defaultSelected: 0,
+    defaultSelected: 默认位,
     fontSize: 2.6,
     spacing: 1.5,
     curve: 1,
@@ -200,21 +303,41 @@ async function 启动轮盘() {
     inset: 26,
     dragArea: document.querySelector('.wheel-pane'),
     onChange: (i, 词) => {
-      当前词文本 = 词;
-      $('#当前词').textContent = 词;
-      $('#词提示').textContent = '第 ' + (i + 1) + ' / ' + 词们.length + ' 个词';
+      选词(词).catch((e) => console.warn('[T4] 选词失败', e?.message || e));
     },
   });
-  当前词文本 = 词们[0];
-  $('#当前词').textContent = 词们[0];
   轮盘.设置主题?.(根.dataset.theme === 'dark');
   window.__轮盘 = 轮盘;
+  window.__learnWheel = 轮盘;
+  console.log('[T4] 轮盘就绪 items=' + 词们.length + ' index=' + 索引.size + ' 来源=' + 来源);
+
+  // 字幕和轮盘选中项对齐：有真实片段就顺手播一段，页面打开就有演示
+  const 默认词 = 词们[默认位];
+  设置字幕(默认词, '滚轮切换，右侧演示对应手语');
+  if (学习索引.get(默认词)?.id) {
+    选词(默认词).catch((e) => console.warn('[T4] 初始播放失败', e?.message || e));
+  } else {
+    设置字幕(默认词, '暂无 3D 动作');
+  }
 }
 
+/** 验收/调试入口：按词选中并播放（轮盘同步移动；已在该词则直接重播） */
+window.__learnSelect = async (名) => {
+  const 词 = String(名 || '').trim();
+  if (!词) return false;
+  const i = 轮盘?.设置?.items?.indexOf?.(词) ?? -1;
+  if (轮盘 && i >= 0 && 轮盘.selected !== i) {
+    轮盘.应用目标(i, true);
+    return true;
+  }
+  return 选词(词);
+};
+/** 验收/调试入口：重播当前词 */
+window.__learnPlay = () => 选词(当前词名);
+
 $('#播放词').onclick = () => {
-  if (!当前词文本) return;
-  try { (舞台?.播放词 || 舞台?.playWord || 舞台?.playClip)?.call(舞台, 当前词文本); } catch (e) {}
-  toast('播放：' + 当前词文本);
+  if (!当前词名) return;
+  选词(当前词名).catch((e) => console.warn('[T4] 重播失败', e?.message || e));
 };
 
 /* ---------- 返回顶部 ---------- */
