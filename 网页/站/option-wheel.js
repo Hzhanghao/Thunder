@@ -28,6 +28,7 @@ export class 选项轮盘 {
       draggable: true,
       soundUrl: '',
       soundVolume: 0.5,
+      dragArea: null,
     }, 选项);
 
     this.pos = this.设置.defaultSelected;
@@ -87,6 +88,7 @@ export class 选项轮盘 {
 
   绑定() {
     const 根 = this.根;
+    const 拖区 = this.设置.dragArea || 根;
     根.addEventListener('wheel', (e) => {
       e.preventDefault();
       const cfg = this.配置;
@@ -97,13 +99,13 @@ export class 选项轮盘 {
       this.wheelTimer = setTimeout(() => this.应用目标(this.target, true), 140);
     }, { passive: false });
 
-    根.addEventListener('pointerdown', (e) => {
+    拖区.addEventListener('pointerdown', (e) => {
       if (!this.配置.draggable) return;
       this.drag = { y: e.clientY, start: this.target, id: e.pointerId };
       this.dragMoved = false;
       根.classList.add('option-wheel--dragging');
     });
-    根.addEventListener('pointermove', (e) => {
+    拖区.addEventListener('pointermove', (e) => {
       if (!this.drag) return;
       const dy = e.clientY - this.drag.y;
       if (!this.dragMoved && Math.abs(dy) > 4) {
@@ -118,8 +120,8 @@ export class 选项轮盘 {
       根.classList.remove('option-wheel--dragging');
       if (this.dragMoved) this.应用目标(this.target, true);
     };
-    根.addEventListener('pointerup', 结束);
-    根.addEventListener('pointercancel', 结束);
+    拖区.addEventListener('pointerup', 结束);
+    拖区.addEventListener('pointercancel', 结束);
 
     根.addEventListener('keydown', (e) => {
       let d = null;

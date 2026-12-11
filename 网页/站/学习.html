@@ -188,6 +188,7 @@ async function 启动轮盘() {
     blur: 2,
     fade: 0.3,
     inset: 26,
+    dragArea: document.querySelector('.wheel-pane'),
     onChange: (i, 词) => {
       当前词文本 = 词;
       $('#当前词').textContent = 词;
@@ -197,6 +198,7 @@ async function 启动轮盘() {
   当前词文本 = 词们[0];
   $('#当前词').textContent = 词们[0];
   轮盘.设置主题?.(根.dataset.theme === 'dark');
+  window.__轮盘 = 轮盘;
 }
 
 $('#播放词').onclick = () => {
@@ -211,7 +213,7 @@ addEventListener('scroll', () => 上.classList.toggle('on', scrollY > innerHeigh
 上.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---------- 启动 ---------- */
-启动轮盘().catch((e) => console.error('轮盘启动失败', e));
+启动轮盘().catch((e) => { console.error('轮盘启动失败', e); window.__err = '轮盘: ' + ((e && e.message) || e); });
 启动舞台().catch((e) => {
   console.error('舞台启动失败', e);
   window.__err = '舞台: ' + ((e && (e.stack || e.message)) || e);

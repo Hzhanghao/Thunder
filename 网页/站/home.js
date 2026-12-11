@@ -401,8 +401,8 @@ function 播放黑幕过渡(回稳) {
   幕.className = 'curtain';
   document.body.appendChild(幕);
   setTimeout(() => {
-    幕.classList.add('curtain--out');       // 1s 淡出
-    setTimeout(() => 幕.remove(), 1100);
+    幕.classList.add('curtain--out');       // 0.6s 淡出
+    setTimeout(() => 幕.remove(), 700);
     回稳 && 回稳();
   }, 1350);
 }

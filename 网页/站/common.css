@@ -203,7 +203,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 .gate.ready [data-g]{animation:gateIn .9s var(--ease) both}
 .gate.ready [data-g]:nth-child(1){animation-delay:.05s}
 @keyframes gateIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.reveal{opacity:.04;transform:translateY(45px);filter:blur(18px);transition:opacity 1.12s var(--ease),transform 1.12s var(--ease),filter 1.12s var(--ease);transition-delay:calc(var(--d,0) * 120ms)}
+.reveal{opacity:.03;transform:translateY(54px);filter:blur(20px);transition:opacity 1.45s var(--ease),transform 1.45s var(--ease),filter 1.45s var(--ease);transition-delay:calc(var(--d,0) * 120ms)}
 .reveal.in{opacity:1;transform:none;filter:blur(0)}
 
 @media (max-width:900px){
@@ -344,7 +344,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 
 /* 进站黑幕：1.35s 纯黑 → 2s 淡出 */
 .curtain{position:fixed;inset:0;z-index:70;background:#000;opacity:1;pointer-events:none;
-  transition:opacity 1s linear}
+  transition:opacity .6s linear}
 .curtain--out{opacity:0}
 
 
