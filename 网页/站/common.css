@@ -344,7 +344,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 
 /* 进站黑幕：1.35s 纯黑 → 2s 淡出 */
 .curtain{position:fixed;inset:0;z-index:70;background:#000;opacity:1;pointer-events:none;
-  transition:opacity .6s linear}
+  transition:opacity .5s linear}
 .curtain--out{opacity:0}
 
 
@@ -380,9 +380,23 @@ a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent
 [data-tech]{position:relative}
 [data-tech] .tech-base{display:inline-block}
 [data-tech].tech-on .tech-base{opacity:0}
-[data-tech] .tech-text{position:absolute;inset:0;display:block;cursor:crosshair;overflow:visible}
+[data-tech] .tech-text{position:absolute;inset:0;display:block;pointer-events:none;overflow:visible}
 [data-tech] .tech-text canvas{display:block;width:100%;height:100%}
 
 
 /* 开屏技术字必须能接收鼠标（[data-g] 曾设为 none） */
-.gate-title .tech-text{pointer-events:auto !important}
+.gate-title{pointer-events:auto !important}
+.gate-title .tech-text{pointer-events:none !important}
+
+
+/* 开屏标题入场：雾化 + 上浮 + 渐显 */
+.gate-title{opacity:0;filter:blur(18px);transform:translateY(28px)}
+.gate.ready .gate-title{animation:gateTitleIn 1s var(--ease) forwards}
+@keyframes gateTitleIn{
+  to{opacity:1;filter:blur(0);transform:translateY(0)}
+}
+/* 文字可选择（画布不挡） */
+.gate-title,[data-tech]{user-select:text}
+.gate-title .tech-text,[data-tech] .tech-text{user-select:none}
+
+.logo-img{width:18px;height:18px;border-radius:5px;display:block}

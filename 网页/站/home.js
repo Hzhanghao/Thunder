@@ -306,10 +306,10 @@ function 启动() {
   try {
     const 字容器 = document.getElementById('gateTech');
     if (字容器) {
-      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 800, dashLength: 5, dashGap: 3, strokeWidth: 1.8 });
+      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 800, dashLength: 3, dashGap: 2.5, strokeWidth: 0.9, 监听: document.getElementById('gateTitle') });
       document.getElementById('gateTitle').classList.add('tech-on');
     }
-  } catch (e) { console.warn('技术字启动失败', e); }
+  } catch (e) { console.warn('技术字启动失败', e); window.__err = '技术字: ' + ((e && (e.stack || e.message)) || e); }
   更新图标();
   setTimeout(() => $('#gate').classList.add('ready'), 80);
   setTimeout(() => 挂标题技效(), 500);
@@ -405,7 +405,7 @@ function 播放黑幕过渡(回稳) {
   document.body.appendChild(幕);
   setTimeout(() => {
     幕.classList.add('curtain--out');       // 0.6s 淡出
-    setTimeout(() => 幕.remove(), 700);
+    setTimeout(() => 幕.remove(), 600);
     回稳 && 回稳();
   }, 1350);
 }
@@ -416,7 +416,10 @@ function 更新图标() {
   const link = document.getElementById('favicon');
   if (!link) return;
   const 暗 = document.documentElement.dataset.theme === 'dark';
-  link.href = (暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png') + '?v=' + Date.now();
+  const 路径 = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
+  link.href = 路径 + '?v=' + Date.now();
+  const 品牌 = document.getElementById('brandIcon');
+  if (品牌) 品牌.src = 路径;
 }
 
 function 进入站点() {

@@ -23,7 +23,7 @@
 <a class="skip" href="#main">跳到主要内容</a>
 
 <header class="nav shrink" id="nav">
-  <a class="nav-brand" href="index.html"><span class="logo-dot"></span><span>惊蛰</span></a>
+  <a class="nav-brand" href="index.html"><img class="logo-img" id="brandIcon" src="assets/icon-dark.png" alt="" width="18" height="18"><span>惊蛰</span></a>
   <nav class="nav-links">
     <a href="index.html">首页</a>
     <a href="演示.html">手语翻译</a>
@@ -97,7 +97,10 @@ function 更新图标() {
   const link = document.getElementById('favicon');
   if (!link) return;
   const 暗 = document.documentElement.dataset.theme === 'dark';
-  link.href = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
+  const 路径 = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
+  link.href = 路径;
+  const 品牌 = document.getElementById('brandIcon');
+  if (品牌) 品牌.src = 路径;
 }
 
 function 刷新按钮() {

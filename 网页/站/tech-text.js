@@ -25,11 +25,12 @@ export class 技术字 {
       accentColor: '',
       reach: 160,
       softness: 0.7,
-      dashLength: 4,
-      dashGap: 2,
-      strokeWidth: 1.6,
+      dashLength: 3,
+      dashGap: 2.5,
+      strokeWidth: 0.9,
       labels: true,
       frame: true,
+      监听: null,
     }, 选项);
 
     this.画布 = document.createElement('canvas');
@@ -262,13 +263,17 @@ export class 技术字 {
 
   绑定() {
     const c = this.容器;
+    const 外 = this.设.监听;
     const 定位 = (e) => {
       const r = c.getBoundingClientRect();
       this.指针.x = e.clientX - r.left;
       this.指针.y = e.clientY - r.top;
     };
-    c.addEventListener('pointermove', (e) => { 定位(e); this.指针.在内 = true; this.唤醒(); }, { passive: true });
-    c.addEventListener('pointerenter', (e) => { 定位(e); this.指针.在内 = true; this.唤醒(); }, { passive: true });
+    const 进 = (e) => { 定位(e); this.指针.在内 = true; this.唤醒(); };
+    c.addEventListener('pointermove', 进, { passive: true });
+    if (外 && 外 !== c) 外.addEventListener('pointermove', 进, { passive: true });
+    c.addEventListener('pointerenter', 进, { passive: true });
+    if (外 && 外 !== c) 外.addEventListener('pointerenter', 进, { passive: true });
     c.addEventListener('pointerleave', () => { this.指针.在内 = false; this.唤醒(); }, { passive: true });
     new ResizeObserver(() => { this.调整(); this.唤醒(); }).observe(c);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.唤醒(); });

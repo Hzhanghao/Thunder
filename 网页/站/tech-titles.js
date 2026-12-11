@@ -38,9 +38,10 @@ function 装一个(el) {
       text: 文,
       fontWeight: parseInt(getComputedStyle(el).fontWeight, 10) || 600,
       letterSpacing: -0.015,
-      dashLength: 4,
-      dashGap: 3,
-      strokeWidth: 1.5,
+      dashLength: 3,
+      dashGap: 2.5,
+      strokeWidth: 0.9,
+      监听: el,
     });
     el.classList.add('tech-on');
     实例.唤醒();
