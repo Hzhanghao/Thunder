@@ -2,12 +2,12 @@
 .demo-page{--stage-bg:#15161A}
 [data-theme="light"] .demo-page{--stage-bg:#FFFFFF}
 .demo-page .nav{position:fixed}
-.demo-main{padding-top:calc(var(--nav-h) + 18px);min-height:100vh;display:flex;flex-direction:column;gap:clamp(14px,2vh,22px);
-  width:min(1180px,calc(100% - 2*clamp(14px,3vw,36px)));margin-inline:auto;padding-bottom:clamp(20px,4vh,44px)}
+.demo-main{padding-top:calc(var(--nav-h) + 10px);height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:8px;
+  width:min(1180px,calc(100% - 2*clamp(14px,3vw,36px)));margin-inline:auto;padding-bottom:12px}
 
 .stage-wrap{display:grid;grid-template-columns:1fr;gap:14px}
 .stage{position:relative;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;
-  height:clamp(340px,56vh,620px);
+  height:clamp(240px,46vh,460px);
   background:radial-gradient(120% 90% at 50% 12%, var(--stage-bg) 0%, var(--bg-2) 72%);
   transition:background .5s var(--ease)}
 /* 人物背景与主题相反 */
@@ -47,13 +47,13 @@
 .pfill{height:100%;width:0;background:var(--rainbow);transition:width .1s linear}
 .ptime{font-size:calc(11px*var(--fs));color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
 
-.readout{display:grid;gap:8px}
-.subtitle{margin:0;min-height:1.6em;font-size:clamp(19px,2.4vw,30px);line-height:1.4;font-weight:500;letter-spacing:.01em}
+.readout{display:grid;gap:6px}
+.subtitle{margin:0;min-height:1.4em;font-size:clamp(17px,2vw,24px);line-height:1.4;font-weight:500;letter-spacing:.01em}
 .explain{border-left:2px solid var(--accent);padding:6px 0 6px 12px;color:var(--ink-2);font-size:calc(14px*var(--fs))}
 
-.controls{display:grid;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 16px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);
+.controls{display:grid;gap:8px;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;overflow:hidden;max-height:74px}
+.chip{padding:7px 13px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);
   font-size:calc(13px*var(--fs));color:var(--ink-2);transition:transform .22s var(--ease),color .22s,border-color .22s,background .22s}
 .chip:hover{transform:translateY(-2px);color:var(--ink);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
 .chip:active{transform:translateY(0) scale(.98)}

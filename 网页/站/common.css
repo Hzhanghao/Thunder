@@ -344,19 +344,18 @@ section{padding:clamp(72px,11vh,140px) 0}
 
 /* 进站黑幕：1.35s 纯黑 → 2s 淡出 */
 .curtain{position:fixed;inset:0;z-index:70;background:#000;opacity:1;pointer-events:none;
-  transition:opacity 2s linear}
+  transition:opacity 1s linear}
 .curtain--out{opacity:0}
 
-/* 两张入口卡：默认小、悬停放大 2.2 倍 */
-.entry-grid{align-items:center}
-.entry-card{transform:scale(.86);transform-origin:center;transition:transform .45s var(--ease),background .3s,box-shadow .3s;
-  position:relative;z-index:1}
-.entry-card:hover{transform:scale(2.2);z-index:30;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.entry-grid{min-height:clamp(260px,38vh,420px)}
 
 
-/* 卡片默认更紧凑（hover 时再放大 2.2 倍） */
-.entries.home-first .entry-grid{max-width:900px;margin-inline:auto}
-.entry-card{min-height:clamp(170px,24vh,240px) !important;padding:clamp(16px,2vw,26px)}
-.entry-card .entry-body h4{font-size:clamp(22px,2.6vw,34px)}
-.entry-card .entry-body p{font-size:calc(13px*var(--fs))}
+
+/* ===== 入口卡：flex-grow 挤压（鼠标在哪张，哪张变宽，另一张被挤窄）===== */
+.entries .entry-grid{display:flex;gap:clamp(14px,2vw,22px);align-items:stretch;min-height:clamp(220px,34vh,360px)}
+.entries .entry-card{flex:1 1 0%;min-width:0;transition:flex-grow .55s var(--ease),background .3s,box-shadow .3s;
+  transform:none !important}
+.entries .entry-card:hover,.entries .entry-card.is-hover{flex-grow:2.3;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.entries .entry-card .entry-body h4{font-size:clamp(22px,2.4vw,34px);white-space:nowrap}
+.entries .entry-card .entry-body p{font-size:calc(13px*var(--fs))}
+.entries .entry-card:hover .entry-body h4,.entries .entry-card.is-hover .entry-body h4{font-size:clamp(26px,3vw,44px)}
+.entries .entry-card:hover .entry-body p{max-width:34ch}
