@@ -1,0 +1,47 @@
+# NIGHT_RUN · 夜间运行日志
+
+## 2026-12-11 23:52 · 第 0 轮（读程序 + 基线 + 备份）
+
+### 备份
+- 前端完整备份：`D:\备份-完美前端-1211-2349.zip`（437 KB，含 网页/站 + 网页/js + 动作编辑器.html）
+
+### 读到的程序事实
+- 服务：`启动服务.py`，端口 8000；API：`/api/动作块列表`、`/api/模型列表`、`/api/保存动作`、`/api/保存动作块`、`/api/保存基础姿势`、`/api/撤销基础姿势`、`/api/保存句子动作表`。
+- 编辑界面：`网页/动作编辑器.html` + `网页/js/动作编辑器.js`（30.9 KB）；读 `句库/基础姿势.json`，保存走 `/api/保存动作块`；动作库列表走 `/api/动作块列表`。
+- 三维：`网页/js/三维舞台.js`（41.5 KB），对外关键方法 `init()`、`loadModel(url)`、`playClip(clip)`、`followHand()`、`_applyPoseObject()`。
+- 演示页：`网页/站/演示.html` + `demo.js`；数据走 `句库/句子表.json`（40 句，`has_3d:false`）+ `/api/动作块列表`（动作块原语）+ `句库/动作文件/*.json`。
+- 学习页：`网页/站/学习.html` + `option-wheel.js`，词表同样取自 `/api/动作块列表`（分类=词），只有 2 个词（我 / 我 (1)）。
+
+### 真实数据（本次要接的东西）
+- `句库/词库/手语词库.json`：1419 词，字段 `id / word / raw / pinyin / categories / has3d / duration / start / end`；示例：`{"id":"00000115","word":"爱","has3d":true,"duration":2.12}`。
+- `句库/手语动作/clips/sign_language_word_<id>.json`：1002 个（1209 文件含旧版），结构 `{name,duration,tracks:[{type:"quaternion",name:"Bip001_L_UpperArm.quaternion",times:[...],values:[...]}]}`，36 tracks/clip，时长中位数 2.8s。
+- `句库/手语动作/清单.json`：`clips:1002`、`tracksPerClip:{36:1002}`、`missing` 1 条（自然）。
+
+### 基线（命令 + 结果）
+```
+GET /api/动作块列表            → 200，2492 字节，块=[动作块/词]（词只有「我」）
+GET /网页/动作编辑器.html      → 200
+GET /网页/站/index.html        → 200
+GET /网页/站/演示.html         → 200
+GET /网页/站/学习.html         → 200
+GET /句库/句子表.json          → 200（cards 6 / sentences 40，sentences[0].has_3d=false）
+GET /句库/动作块/词/我.json    → 200
+```
+- 结论：界面能打开、服务正常；但**真实词库 clips 尚未接入任何界面**，即本次核心缺口。
+
+### 现状判断（哪里是占位/假数据）
+- 演示页「输入一句话」走 `句子表.json` + `动作文件`，句子 `has_3d:false`，实际播放多为占位/回退逻辑。
+- 学习页轮盘词源是「动作块-词」，仅 2 个词，且不是真实手语 clip。
+- 真实 1002 个 3D 手语 clip 未被任何页面引用（grep `手语动作/clips` 无命中）。
+
+### 下一步
+- 从 T1 开始（演示页输入词 → 播真实 clip），验收后再 T2/T3。
+
+## 2026-12-12 00:02 · 第 1 轮 T1 ✅（独立验证通过）
+- 子代理（deepseek-flash，因 1017 路由在本会话不可用）只改 网页/站/demo.js（+125/−3）。
+- 我的独立验证（CDP，非子代理口述）：
+  - window.__词库索引.size = 1614；get('爱') = {id:'00000115', has3d:true, duration:2.12}
+  - 输入「爱」回车后：subtitle=爱，进度 1.2 / 2.1（56.6%）→ 1.5s 后 2.1 / 2.1（100%）
+  - 截图证据：D:\NIGHT_ARTIFACTS\t1-love.png
+- 结论：真实词库 → clips JSON → playClip 链路打通，T1 达标。
+- 下一步：T2 自选词下拉接真实词库。

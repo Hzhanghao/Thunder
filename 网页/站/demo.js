@@ -98,6 +98,122 @@ let 句子 = [];
 let 卡组 = [];
 let 词库 = [];
 
+/* ---------- 真实词库（T1：词库 → clips → playClip） ---------- */
+// 词库 1419 条只在启动时解析一次，建 Map；同一段 clip 也只 fetch 一次。
+window.__词库索引 = new Map();
+const 词库地址 = '../../句库/词库/手语词库.json';
+const 片段目录 = '../../句库/手语动作/clips/';
+let 真词索引 = window.__词库索引;
+let 真词索引加载 = null;
+const 片段缓存 = new Map();
+
+/** clip 文件名用去掉变体后缀的 id：00000115 / 00000289_0 → 00000115 / 00000289 */
+function 片段编号(id) {
+  return String(id || '').replace(/_\d+$/, '').trim();
+}
+
+/** 加载词库建索引：word 与 raw 都能命中；同一个词有多个变体时优先保留 has3d 的 */
+function 加载真词库() {
+  if (真词索引加载) return 真词索引加载;
+  真词索引加载 = (async () => {
+    try {
+      const r = await fetch(词库地址);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const 文档 = await r.json();
+      const 列表 = Array.isArray(文档) ? 文档 : (文档.words || 文档['词'] || []);
+      const 索引 = new Map();
+      for (const w of 列表) {
+        if (!w) continue;
+        const 条目 = {
+          id: 片段编号(w.id),
+          has3d: !!w.has3d,
+          duration: Number(w.duration) || 0,
+          word: String(w.word || ''),
+        };
+        if (!条目.id) continue;
+        for (const 写法 of [w.word, w.raw]) {
+          const 键 = String(写法 || '').trim();
+          if (!键) continue;
+          const 旧的 = 索引.get(键);
+          if (!旧的 || (!旧的.has3d && 条目.has3d)) 索引.set(键, 条目);
+        }
+      }
+      真词索引 = 索引;
+      window.__词库索引 = 索引;
+      console.log('[T1] 词库就绪', 索引.size);
+      return 索引;
+    } catch (e) {
+      console.warn('[T1] 词库加载失败，回退旧链路', e?.message || e);
+      return 真词索引;
+    }
+  })();
+  return 真词索引加载;
+}
+
+/** 精确查词：整句匹配（去首尾空白、忽略常用标点），分词组合留给后续任务 */
+function 精确查真词(text) {
+  if (!真词索引 || !真词索引.size) return null;
+  const 原 = String(text || '').trim();
+  if (!原) return null;
+  const 无标点 = 原.replace(/[，。！？、,.!?；;：:\s]/g, '');
+  return 真词索引.get(原) || (无标点 ? 真词索引.get(无标点) : null) || null;
+}
+
+/** 取真实 clip：缓存 Promise，同一个片段号只发一次请求（并发调用也不会重复请求） */
+function 取真实片段(编号) {
+  if (片段缓存.has(编号)) return 片段缓存.get(编号);
+  const 请求 = (async () => {
+    try {
+      const r = await fetch(`${片段目录}sign_language_word_${编号}.json`);
+      if (!r.ok) {
+        console.warn('[T1] 片段不存在', 编号, 'HTTP ' + r.status);
+        return null;
+      }
+      return await r.json();
+    } catch (e) {
+      console.warn('[T1] 片段加载失败', 编号, e?.message || e);
+      return null;
+    }
+  })();
+  片段缓存.set(编号, 请求);
+  return 请求;
+}
+
+/** 舞台还没就绪时等一会儿（模型异步下载），最多 12 秒 */
+function 等舞台(最长 = 12000) {
+  if (舞台) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const 开始 = performance.now();
+    const 查 = () => {
+      if (舞台) return resolve(true);
+      if (performance.now() - 开始 > 最长) return resolve(false);
+      setTimeout(查, 100);
+    };
+    查();
+  });
+}
+
+/** T1：整句精确命中词库且有 3D → 播真实片段；返回 true 表示已走新链路 */
+async function 试播真实词(text) {
+  await 加载真词库();
+  const 词 = 精确查真词(text);
+  if (!词 || !词.has3d || !词.id) return false;
+  const clip = await 取真实片段(词.id);
+  if (!clip || !Array.isArray(clip.tracks) || !clip.tracks.length) return false;
+  if (!(await 等舞台())) return false;
+  const 时长 = 词.duration > 0 ? 词.duration : (Number(clip.duration) || 0);
+  if (!播放(clip, 时长)) {
+    console.warn('[T1] playClip 失败（可能骨骼不匹配）', clip.name);
+    return false;
+  }
+  $('#noSign').hidden = true;
+  $('#stage').classList.remove('grayed');
+  $('#explain').hidden = true;
+  window.__上次片段 = clip;
+  console.log('[T1] clip', clip.name, 时长);
+  return true;
+}
+
 async function 读数据() {
   try {
     const r = await fetch('../../句库/句子表.json', { cache: 'no-store' });
@@ -159,11 +275,11 @@ let 播放时长 = 0;
 let 播放中 = false;
 let 倍速 = 1;
 
-function 播放(片段) {
+function 播放(片段, 时长 = 0) {
   if (!片段 || !舞台) return false;
   const r = 舞台.playClip(片段);
   if (!r || !r.ok) return false;
-  播放时长 = 片段.duration || 1;
+  播放时长 = Math.max(0.1, Number(时长) || Number(片段.duration) || 1);
   播放起点 = performance.now();
   播放中 = true;
   $('#playBtn').textContent = '❚❚';
@@ -252,6 +368,12 @@ async function 切词播放(text) {
 
 async function 处理(text) {
   $('#subtitle').textContent = text;
+  // T1：先试真实词库（整句精确匹配），命中就播真实 3D 片段；不中再回退旧链路
+  try {
+    if (await 试播真实词(text)) return;
+  } catch (e) {
+    console.warn('[T1] 新链路出错，回退旧链路', e?.message || e);
+  }
   const 命中 = 匹配句子(text);
   let 片段 = null;
 
@@ -415,7 +537,7 @@ async function 启动() {
     testClip.onclick = () => { 舞台?.playTestClip(); toast('试播手指开合'); };
   }
 
-  await 读数据();
+  await Promise.all([读数据(), 加载真词库()]);
   await 启动舞台();
   适配一屏();
   [80, 300, 800, 1600].forEach((ms) => setTimeout(适配一屏, ms));
