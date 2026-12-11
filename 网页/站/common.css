@@ -390,11 +390,6 @@ a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent
 
 
 /* 开屏标题入场：雾化 + 上浮 + 渐显 */
-.gate-title{opacity:0;filter:blur(18px);transform:translateY(28px)}
-.gate.ready .gate-title{animation:gateTitleIn 1s var(--ease) forwards}
-@keyframes gateTitleIn{
-  to{opacity:1;filter:blur(0);transform:translateY(0)}
-}
 /* 文字可选择（画布不挡） */
 .gate-title,[data-tech]{user-select:text}
 .gate-title .tech-text,[data-tech] .tech-text{user-select:none}

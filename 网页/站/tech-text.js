@@ -30,6 +30,8 @@ export class 技术字 {
       strokeWidth: 0.9,
       labels: true,
       frame: true,
+      intro: 'line',
+      introDuration: 0.95,
       监听: null,
     }, 选项);
 
@@ -51,6 +53,10 @@ export class 技术字 {
     this.上次 = 0;
     this.可见 = true;
     this.布局脏 = true;
+    this.入场 = 0;            // 0→1 入场进度
+    this.入场时钟 = 0;
+    this.入场开始 = performance.now();
+    this.入场中 = this.设.intro !== 'none';
 
     this.绑定();
     this.调整();
@@ -78,6 +84,10 @@ export class 技术字 {
     if (this.画布.width !== w) this.画布.width = w;
     if (this.画布.height !== h) this.画布.height = h;
     this.布局脏 = true;
+    this.入场 = 0;            // 0→1 入场进度
+    this.入场时钟 = 0;
+    this.入场开始 = performance.now();
+    this.入场中 = this.设.intro !== 'none';
   }
 
   量字(size) {
@@ -95,7 +105,27 @@ export class 技术字 {
     m = probe.measureText(this.设.text);
     const x = (this.宽 - (m.actualBoundingBoxLeft + m.actualBoundingBoxRight)) / 2 + m.actualBoundingBoxLeft;
     const baseline = (this.高 - (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent)) / 2 + m.actualBoundingBoxAscent;
-    return { size, x, baseline };
+    probe.font = this.字体(size);
+    const xHeight = baseline - probe.measureText('x').actualBoundingBoxAscent;
+    const capHeight = baseline - probe.measureText('H').actualBoundingBoxAscent;
+    const ascender = baseline - probe.measureText('d').actualBoundingBoxAscent;
+    const descender = baseline + probe.measureText('p').actualBoundingBoxDescent;
+    const inkTop = Math.min(baseline - m.actualBoundingBoxAscent, capHeight) - 2;
+    const inkBottom = Math.max(baseline + m.actualBoundingBoxDescent, baseline) + 2;
+    const lines = [
+      { y: baseline, label: 'baseline' },
+      { y: xHeight, label: 'x-height' },
+      { y: capHeight, label: 'cap height' },
+      ...(capHeight - ascender > Math.max(11, size * 0.06) ? [{ y: ascender, label: 'ascender' }] : []),
+      { y: descender, label: 'descender' },
+    ];
+    const bands = [
+      { y0: xHeight, y1: baseline, up: true, order: 0 },
+      { y0: capHeight, y1: xHeight, up: true, order: 1 },
+      { y0: inkTop, y1: capHeight, up: true, order: 2 },
+      { y0: baseline, y1: inkBottom, up: false, order: 1 },
+    ].filter((b) => b.y1 - b.y0 > 0.5);
+    return { size, x, baseline, left: x - m.actualBoundingBoxLeft, right: x + m.actualBoundingBoxRight, lines, bands, inkTop, inkBottom };
   }
 
   造图(字, base, {}, 虚线, ink) {
@@ -163,6 +193,184 @@ export class 技术字 {
     return base;
   }
 
+
+
+
+  画度量(视图, 进度, accent, 末端) {
+    const ctx = this.ctx;
+    const pad = Math.max(14, 视图.size * 0.14);
+    const x1 = Math.round(视图.left - pad * 0.6);
+    const x2 = Math.round(视图.right + pad * 0.6);
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.strokeStyle = accent;
+    ctx.fillStyle = accent;
+    ctx.lineWidth = Math.max(0.6, 1 / this.dpr);
+    ctx.font = `${10}px ui-monospace, Menlo, Consolas, monospace`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    视图.lines.forEach((line, k) => {
+      const grow = Math.min(1, Math.max(0, (进度 - 0.02 - 0.04 * k) / 0.18));
+      if (grow <= 0.001) return;
+      const y = Math.round(line.y) + 0.5;
+      const end = x1 + (x2 - x1) * grow;
+      ctx.globalAlpha = (末端 ? 0.5 : 0.4) * (1 - Math.max(0, (进度 - 0.75) / 0.25)) + 0.05;
+      ctx.beginPath();
+      ctx.moveTo(x1, y);
+      ctx.lineTo(end, y);
+      ctx.stroke();
+      ctx.globalAlpha = 0.75;
+      ctx.fillRect(x1 - 1.5, y - 1.5, 3, 3);
+      ctx.fillRect(end - 1.5, y - 1.5, 3, 3);
+      ctx.globalAlpha = 0.5 * grow;
+      ctx.fillText(line.label, x2 + 6, line.y);
+    });
+    ctx.globalAlpha = 1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  画填充(字, 视图, 进度, 序号, 总数) {
+    const ctx = this.ctx;
+    const lead = 总数 > 1 ? 序号 / (总数 - 1) : 0;
+    const art = 字.实心;
+    const left = Math.floor(art.left * this.dpr);
+    const top = Math.floor(art.top * this.dpr);
+    const w = art.img.width + 2;
+    const h = art.img.height + 2;
+    const fill = Math.min(1, Math.max(0, (进度 - 0.24 - 0.28 * lead) / 0.48));
+    const rects = [];
+    for (const band of 视图.bands) {
+      const t = Math.min(1, Math.max(0, (fill - 0.3 * band.order) / 0.4));
+      const amount = t * t * (3 - 2 * t);
+      if (amount <= 0) continue;
+      const span = (band.y1 - band.y0) * amount;
+      const y0 = Math.round((band.up ? band.y1 - span : band.y0) * this.dpr);
+      const y1 = Math.round((band.up ? band.y1 : band.y0 + span) * this.dpr);
+      if (y1 > y0) rects.push([y0, y1 - y0]);
+    }
+    const outline = Math.min(1, Math.max(0, (进度 - (0.08 + 0.2 * lead)) / (0.14))); 
+    if (outline > 0.001) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left - 2, top - 2, w + 2, h + 2);
+      for (const [y, span] of rects) ctx.rect(left - 2, y, w + 2, span);
+      ctx.clip('evenodd');
+      ctx.globalAlpha = outline;
+      ctx.drawImage(字.虚线.img, Math.round(字.虚线.left * this.dpr), Math.round(字.虚线.top * this.dpr));
+      ctx.restore();
+    }
+    if (rects.length) {
+      ctx.save();
+      ctx.beginPath();
+      for (const [y, span] of rects) ctx.rect(left - 2, y, w + 2, span);
+      ctx.clip();
+      ctx.drawImage(art.img, Math.round(art.left * this.dpr), Math.round(art.top * this.dpr));
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  画线性(字, base, 进度, 序号, 总数) {
+    const ctx = this.ctx;
+    const 错峰 = 0.18;                       // 字与字之间的间隔占比
+    const p = Math.min(1, Math.max(0, (进度 - 序号 * 错峰) / (1 - 错峰 * (总数 - 1))));
+    const eased = 1 - Math.pow(1 - p, 3);    // cubic ease-out（接近给你那套的 cubic-bezier）
+    const 位移 = (1 - eased) * (字.盒.y2 - 字.盒.y1) * 1.15;
+    const pad = 4;
+    const x = Math.round((字.盒.x1 - pad) * this.dpr);
+    const y = Math.round((字.盒.y1 - pad) * this.dpr);
+    const w = Math.round((字.盒.x2 - 字.盒.x1 + pad * 2) * this.dpr);
+    const h = Math.round((字.盒.y2 - 字.盒.y1 + pad * 2) * this.dpr);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.globalAlpha = Math.min(1, p * 1.6);
+    ctx.drawImage(
+      字.实心.img,
+      Math.round(字.实心.left * this.dpr),
+      Math.round((字.实心.top + 位移) * this.dpr)
+    );
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  确保格子(字, base) {
+    if (字.格子) return 字.格子;
+    const art = 字.实心;
+    const 格 = Math.max(3, Math.round(base.size / 26));
+    const w = art.img.width, h = art.img.height;
+    const src = art.img.getContext('2d');
+    const cells = [];
+    字.格子 = cells;
+    字.落定 = 0;
+    if (!src || w < 2 || h < 2) return cells;
+    const data = src.getImageData(0, 0, w, h).data;
+    const gx = Math.floor(art.left / 格) * 格;
+    const gy = Math.floor(art.top / 格) * 格;
+    const cols = Math.ceil((art.left + w / this.dpr - gx) / 格) + 1;
+    const rows = Math.ceil((art.top + h / this.dpr - gy) / 格) + 1;
+    const hit = new Uint8Array(cols * rows);
+    for (let py = 0; py < h; py++) {
+      for (let px = 0; px < w; px++) {
+        if (data[(py * w + px) * 4 + 3] < 24) continue;
+        const cx = Math.floor((art.left + px / this.dpr - gx) / 格);
+        const cy = Math.floor((art.top + py / this.dpr - gy) / 格);
+        hit[cy * cols + cx] = 1;
+      }
+    }
+    const 序 = 字.序号 || 0;
+    for (let k = 0; k < hit.length; k++) {
+      if (!hit[k]) continue;
+      const ang = Math.random() * Math.PI * 2;
+      const dist = base.size * (0.25 + Math.random() * 0.6);
+      const start = 0.03 + 0.10 * 序 + Math.random() * 0.12;
+      const land = start + 0.30 + Math.random() * 0.14;
+      cells.push({
+        x: gx + (k % cols) * 格,
+        y: gy + Math.floor(k / cols) * 格,
+        格,
+        dx: Math.cos(ang) * dist,
+        dy: Math.sin(ang) * dist * 0.7,
+        start, land,
+      });
+      字.落定 = Math.max(字.落定, land);
+    }
+    return cells;
+  }
+
+  画拼装(字, base, 进度) {
+    const ctx = this.ctx;
+    const cells = 字.格子 || [];
+    ctx.save();
+    ctx.beginPath();
+    let landed = 0;
+    for (const c of cells) {
+      if (进度 < c.land) continue;
+      const l = Math.round(c.x * this.dpr), t = Math.round(c.y * this.dpr);
+      ctx.rect(l, t, Math.round(c.格 * this.dpr), Math.round(c.格 * this.dpr));
+      landed++;
+    }
+    if (landed) {
+      ctx.clip();
+      ctx.drawImage(字.实心.img, Math.round(字.实心.left * this.dpr), Math.round(字.实心.top * this.dpr));
+    }
+    ctx.restore();
+    // 飞行中的像素格
+    const { accent } = this.取色();
+    ctx.fillStyle = accent;
+    for (const c of cells) {
+      if (进度 < c.start || 进度 >= c.land) continue;
+      const u = (进度 - c.start) / (c.land - c.start);
+      const eased = 1 - Math.pow(1 - u, 4);
+      const size = c.格 * (0.4 + 0.6 * eased) * this.dpr;
+      const x = (c.x + (c.格 - size / this.dpr) / 2 + c.dx * (1 - eased)) * this.dpr;
+      const y = (c.y + (c.格 - size / this.dpr) / 2 + c.dy * (1 - eased)) * this.dpr;
+      ctx.globalAlpha = Math.min(1, u * 4) * (0.55 + 0.45 * eased);
+      ctx.fillRect(x, y, Math.max(1, size), Math.max(1, size));
+    }
+    ctx.globalAlpha = 1;
+  }
+
   在字上(x, y) {
     if (!this.词) return -1;
     if (y < this.词.baseline - this.词.size || y > this.词.baseline + this.词.size * 0.4) return -1;
@@ -209,6 +417,26 @@ export class 技术字 {
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.画布.width, this.画布.height);
+
+    // 入场：默认线性（逐字从下方向上顶出）；也支持 assemble 像素拼装
+    if (this.入场中) {
+      this.入场时钟 += dt;
+      this.入场 = Math.min(1, this.入场时钟 / Math.max(0.3, this.设.introDuration));
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, this.画布.width, this.画布.height);
+      const n = this.字们.length;
+      if (this.设.intro === 'metrics') {
+        this.画度量(base, this.入场, accent, false);
+        this.字们.forEach((g, i) => this.画填充(g, base, this.入场, i, n));
+      } else if (this.设.intro === 'assemble') {
+        this.字们.forEach((g, i) => { g.序号 = i; this.确保格子(g, base); });
+        this.字们.forEach((g) => this.画拼装(g, base, this.入场));
+      } else {
+        this.字们.forEach((g, i) => this.画线性(g, base, this.入场, i, n));
+      }
+      if (this.入场 < 1) { this.raf = requestAnimationFrame((t) => this.画(t)); return; }
+      this.入场中 = false;
+    }
 
     // 字：实心 + 虚线按轮廓强度混合
     this.字们.forEach((g) => {
