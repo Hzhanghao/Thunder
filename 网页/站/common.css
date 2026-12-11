@@ -331,3 +331,10 @@ section{padding:clamp(72px,11vh,140px) 0}
 #toTopRing{stroke:url(#rainbowStroke);stroke-dasharray:100 100;stroke-dashoffset:100}
 
 .entry-card{transition:transform .35s var(--ease),background .3s,box-shadow .3s}
+
+
+/* 开屏：干净深色渐变 + 极淡的光斑，不做花哨动效 */
+.gate{background:
+  radial-gradient(120% 80% at 50% 0%, rgba(120,140,190,.16) 0%, transparent 55%),
+  radial-gradient(90% 70% at 80% 100%, rgba(124,231,224,.08) 0%, transparent 60%),
+  #08080A}

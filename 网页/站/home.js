@@ -383,9 +383,27 @@ function 进入站点() {
   window.scrollTo(0, 0);
   // 液态只在开屏用：进站后停掉并释放
   try { 液态?.停止?.(); } catch (e) {}
+  // 强制显示首屏内的内容（窄窗口/观察器未触发时的保险）
+  requestAnimationFrame(() => {
+    const 首屏范围 = innerHeight * 1.2;
+    [...document.querySelectorAll('.reveal')].forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < 首屏范围) setTimeout(() => el.classList.add('in'), Math.min(i * 60, 600));
+    });
+    window.__reveal?.检查?.();
+  });
   toast('欢迎来到惊蛰');
   document.body.classList.add('page-ready');
   site.setAttribute('aria-hidden', 'false');
+  // 强制显示首屏内的内容（窄窗口/观察器未触发时的保险）
+  requestAnimationFrame(() => {
+    const 首屏范围 = innerHeight * 1.2;
+    [...document.querySelectorAll('.reveal')].forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < 首屏范围) setTimeout(() => el.classList.add('in'), Math.min(i * 60, 600));
+    });
+    window.__reveal?.检查?.();
+  });
   toast('欢迎来到惊蛰');
 }
 
