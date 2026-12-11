@@ -275,14 +275,22 @@ async function 处理(text) {
 
 /* ---------- 启动 ---------- */
 
-/** 一屏：舞台高度 = 主区高度 - 控件区高度 - 间距（显式设置，不依赖 CSS 弹性） */
+/** 16:9 画幅：能占多宽占多宽，受可用高度限制，一屏放下且不留空白 */
 function 适配一屏() {
   const 主 = document.querySelector('.demo-main');
   const 台 = document.querySelector('.stage');
   const 控 = document.querySelector('.controls');
   if (!主 || !台 || !控) return;
-  const 高 = 主.clientHeight - 控.offsetHeight - 20;
-  if (高 > 180) 台.style.height = 高 + 'px';
+  const 顶 = 主.getBoundingClientRect().top;
+  const 可用高 = innerHeight - 顶 - 控.offsetHeight - 24;
+  const 可用宽 = 主.clientWidth;
+  if (可用高 < 160 || 可用宽 < 200) return;
+  let 高 = 可用高;
+  let 宽 = 高 * (16 / 9);
+  if (宽 > 可用宽) { 宽 = 可用宽; 高 = 宽 * (9 / 16); }
+  台.style.width = Math.round(宽) + 'px';
+  台.style.height = Math.round(高) + 'px';
+  台.style.marginInline = 'auto';
 }
 window.addEventListener('resize', 适配一屏);
 if (window.ResizeObserver) {
@@ -290,6 +298,26 @@ if (window.ResizeObserver) {
   if (控) new ResizeObserver(适配一屏).observe(控);
 }
 window.addEventListener('resize', 适配一屏);
+
+
+/** 相机取景：宽高都装得下，留 8% 边距（舞台变宽后人物不再被放大） */
+function 取景适配() {
+  if (!舞台 || !舞台.model) return;
+  const THREE = 舞台.THREE;
+  const 盒 = new THREE.Box3().setFromObject(舞台.model);
+  const 尺寸 = 盒.getSize(new THREE.Vector3());
+  const 中心 = 盒.getCenter(new THREE.Vector3());
+  const 画布 = 舞台.renderer.domElement;
+  const 宽高比 = 画布.clientWidth / Math.max(1, 画布.clientHeight);
+  const fov弧度 = (舞台.camera.fov * Math.PI) / 180;
+  const 高距 = (尺寸.y / 2) / Math.tan(fov弧度 / 2);
+  const 宽距 = (尺寸.x / 2) / (Math.tan(fov弧度 / 2) * 宽高比);
+  const 距离 = Math.max(高距, 宽距) * 1.08;
+  舞台.camera.position.set(中心.x, 中心.y, 中心.z + 距离);
+  舞台.camera.lookAt(中心);
+  if (舞台.controls) { 舞台.controls.target.copy(中心); 舞台.controls.update(); }
+}
+window.addEventListener('resize', () => setTimeout(取景适配, 120));
 
 async function 启动() {
   const 主 = localStorage.getItem('惊蛰-主题');
@@ -383,6 +411,7 @@ async function 启动() {
   await 启动舞台();
   适配一屏();
   [80, 300, 800, 1600].forEach((ms) => setTimeout(适配一屏, ms));
+  [400, 1200, 2400].forEach((ms) => setTimeout(取景适配, ms));
 }
 
 启动().catch((e) => {

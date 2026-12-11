@@ -116,3 +116,20 @@
 .stage-wrap{display:block !important; min-height:0 !important; height:auto !important; margin:0 !important}
 .controls{display:flex !important; flex-direction:column !important; gap:8px !important; margin:0 !important}
 .subtitle{margin:0 !important}
+
+
+/* 演示页满宽：舞台左右不再留边 */
+.demo-main{width:100% !important; max-width:none !important;
+  padding-left:clamp(12px,2vw,28px) !important; padding-right:clamp(12px,2vw,28px) !important}
+
+
+/* 16:9 电影画幅：舞台居中，边距收紧 */
+.stage-wrap{display:flex !important; justify-content:center !important; align-items:center !important}
+.stage{margin-inline:auto}
+.demo-main{padding-left:clamp(8px,1.2vw,18px) !important; padding-right:clamp(8px,1.2vw,18px) !important}
+
+
+/* 16:9 画幅：高度由 JS 算，容器不再撑高，消除多余空白 */
+.demo-main{grid-template-rows:auto auto !important; align-content:start !important}
+.stage-wrap{display:flex !important; justify-content:center !important; align-items:flex-start !important; height:auto !important}
+.demo-main{padding-left:clamp(6px,1vw,14px) !important; padding-right:clamp(6px,1vw,14px) !important}
