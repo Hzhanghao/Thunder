@@ -1,0 +1,422 @@
+[
+ {
+  "syllable": "A",
+  "time": 2.7,
+  "raised": "R",
+  "stability": 0.00067,
+  "raise_score": 0.0134,
+  "hands": [
+   [
+    "Right",
+    0.991
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "B",
+  "time": 6.9,
+  "raised": "R",
+  "stability": 0.00148,
+  "raise_score": -0.0184,
+  "hands": [
+   [
+    "Right",
+    0.987
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "C",
+  "time": 11.1,
+  "raised": "R",
+  "stability": 0.00156,
+  "raise_score": 0.0789,
+  "hands": [
+   [
+    "Right",
+    0.995
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "D",
+  "time": 15.5,
+  "raised": "R",
+  "stability": 0.00201,
+  "raise_score": 0.0069,
+  "hands": [
+   [
+    "Right",
+    0.996
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "E",
+  "time": 18.9,
+  "raised": "R",
+  "stability": 0.00477,
+  "raise_score": 0.0203,
+  "hands": [
+   [
+    "Right",
+    0.998
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "F",
+  "time": 22.1,
+  "raised": "R",
+  "stability": 0.0015,
+  "raise_score": 0.0073,
+  "hands": [
+   [
+    "Right",
+    0.999
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "G",
+  "time": 25.2,
+  "raised": "R",
+  "stability": 0.00385,
+  "raise_score": -0.0296,
+  "hands": [
+   [
+    "Right",
+    0.997
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "H",
+  "time": 28.1,
+  "raised": "R",
+  "stability": 0.00126,
+  "raise_score": -0.0823,
+  "hands": [
+   [
+    "Right",
+    0.989
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "I",
+  "time": 31.2,
+  "raised": "R",
+  "stability": 0.00207,
+  "raise_score": -0.1175,
+  "hands": [
+   [
+    "Right",
+    0.99
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "J",
+  "time": 34.8,
+  "raised": "R",
+  "stability": 0.00167,
+  "raise_score": -0.0222,
+  "hands": [
+   [
+    "Right",
+    0.983
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "K",
+  "time": 38.0,
+  "raised": "R",
+  "stability": 0.00164,
+  "raise_score": -0.025,
+  "hands": [
+   [
+    "Right",
+    0.991
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "L",
+  "time": 41.2,
+  "raised": "R",
+  "stability": 0.00136,
+  "raise_score": -0.0374,
+  "hands": [
+   [
+    "Right",
+    0.98
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "M",
+  "time": 44.7,
+  "raised": "R",
+  "stability": 0.00238,
+  "raise_score": -0.1071,
+  "hands": [
+   [
+    "Right",
+    0.999
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "N",
+  "time": 48.4,
+  "raised": "R",
+  "stability": 0.00162,
+  "raise_score": -0.0229,
+  "hands": [
+   [
+    "Right",
+    0.998
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "O",
+  "time": 53.7,
+  "raised": "R",
+  "stability": 0.00098,
+  "raise_score": 0.0161,
+  "hands": [
+   [
+    "Right",
+    0.967
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "P",
+  "time": 57.4,
+  "raised": "R",
+  "stability": 0.00679,
+  "raise_score": -0.1334,
+  "hands": [
+   [
+    "Right",
+    0.988
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "Q",
+  "time": 61.8,
+  "raised": "R",
+  "stability": 0.00297,
+  "raise_score": -0.0228,
+  "hands": [
+   [
+    "Right",
+    0.997
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "R",
+  "time": 65.2,
+  "raised": "R",
+  "stability": 0.0019,
+  "raise_score": -0.0165,
+  "hands": [
+   [
+    "Right",
+    0.994
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "S",
+  "time": 68.4,
+  "raised": "R",
+  "stability": 0.00156,
+  "raise_score": 0.0501,
+  "hands": [
+   [
+    "Right",
+    0.998
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "T",
+  "time": 74.0,
+  "raised": "R",
+  "stability": 0.00298,
+  "raise_score": -0.0942,
+  "hands": [
+   [
+    "Right",
+    0.992
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "U",
+  "time": 77.3,
+  "raised": "R",
+  "stability": 0.00114,
+  "raise_score": -0.0504,
+  "hands": [
+   [
+    "Right",
+    0.979
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "V",
+  "time": 80.9,
+  "raised": "R",
+  "stability": 0.00134,
+  "raise_score": -0.0955,
+  "hands": [
+   [
+    "Right",
+    0.996
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "W",
+  "time": 84.4,
+  "raised": "R",
+  "stability": 0.00129,
+  "raise_score": -0.1096,
+  "hands": [
+   [
+    "Right",
+    0.996
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "X",
+  "time": 87.8,
+  "raised": "R",
+  "stability": 0.00181,
+  "raise_score": -0.1563,
+  "hands": [
+   [
+    "Right",
+    0.999
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "Y",
+  "time": 91.3,
+  "raised": "R",
+  "stability": 0.00152,
+  "raise_score": -0.1402,
+  "hands": [
+   [
+    "Right",
+    0.983
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "Z",
+  "time": 94.4,
+  "raised": "R",
+  "stability": 0.00266,
+  "raise_score": -0.0033,
+  "hands": [
+   [
+    "Right",
+    0.995
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "ZH",
+  "time": 98.1,
+  "raised": "R",
+  "stability": 0.00206,
+  "raise_score": -0.0111,
+  "hands": [
+   [
+    "Right",
+    0.999
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "CH",
+  "time": 100.7,
+  "raised": "R",
+  "stability": 0.00144,
+  "raise_score": 0.0363,
+  "hands": [
+   [
+    "Right",
+    0.999
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "SH",
+  "time": 104.6,
+  "raised": "R",
+  "stability": 0.00132,
+  "raise_score": 0.0106,
+  "hands": [
+   [
+    "Right",
+    0.966
+   ]
+  ],
+  "bones": 18
+ },
+ {
+  "syllable": "NG",
+  "time": 107.7,
+  "raised": "R",
+  "stability": 0.00185,
+  "raise_score": 0.0259,
+  "hands": [
+   [
+    "Right",
+    0.981
+   ]
+  ],
+  "bones": 18
+ }
+]

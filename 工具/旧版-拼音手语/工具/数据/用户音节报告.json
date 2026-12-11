@@ -1,0 +1,54 @@
+{
+ "A": {
+  "time": 3.87,
+  "raised": "L",
+  "raise_score": null,
+  "stability": 1.0,
+  "bones": 18,
+  "hand_labels": [
+   [
+    "Right",
+    0.998
+   ]
+  ]
+ },
+ "B": {
+  "time": 2.0,
+  "raised": "L",
+  "raise_score": null,
+  "stability": 0.007416493880588298,
+  "bones": 18,
+  "hand_labels": [
+   [
+    "Right",
+    0.989
+   ]
+  ]
+ },
+ "C": {
+  "time": 1.77,
+  "raised": "L",
+  "raise_score": null,
+  "stability": 0.03802911816841797,
+  "bones": 18,
+  "hand_labels": [
+   [
+    "Right",
+    0.997
+   ]
+  ]
+ },
+ "D": {
+  "time": 1.81,
+  "raised": "L",
+  "raise_score": null,
+  "stability": 0.008112470131345825,
+  "bones": 18,
+  "hand_labels": [
+   [
+    "Right",
+    0.93
+   ]
+  ]
+ }
+}

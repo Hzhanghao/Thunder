@@ -1,0 +1,396 @@
+{
+ "version": 1,
+ "note": "简单词学习页数据：只收录有现成 3D 动作的词；desc 为动作文字说明，供学习参考",
+ "categories": [
+  {
+   "key": "greeting",
+   "name": "问候与礼貌",
+   "words": [
+    {
+     "word": "好",
+     "clip": "sign_language_word_00000017.json",
+     "duration": 1.68,
+     "desc": "一手握拳，拇指向上伸出，向前点一下。"
+    },
+    {
+     "word": "谢谢",
+     "clip": "sign_language_word_00000096.json",
+     "duration": 2.52,
+     "desc": "一手伸出拇指，其余四指握拳，拇指向前弯动两下。"
+    },
+    {
+     "word": "请",
+     "clip": "sign_language_word_00000028.json",
+     "duration": 2.28,
+     "desc": "一手五指并拢、掌心向上，向对方伸出，做邀请的手势。"
+    },
+    {
+     "word": "对不起",
+     "clip": "sign_language_word_00000103.json",
+     "duration": 2.48,
+     "desc": "一手五指并拢，掌心向下，在额头前轻拍一下。"
+    },
+    {
+     "word": "没关系",
+     "clip": "sign_language_word_00000372.json",
+     "duration": 2.52,
+     "desc": "双手在胸前交叉，再向两侧分开，表示不要紧。"
+    },
+    {
+     "word": "可以",
+     "clip": "sign_language_word_00000011.json",
+     "duration": 1.84,
+     "desc": "一手伸出拇指，向前点一下，表示赞同、允许。"
+    },
+    {
+     "word": "是",
+     "clip": "sign_language_word_00000005.json",
+     "duration": 1.72,
+     "desc": "一手握拳伸出食指，向前点一下，表示肯定。"
+    },
+    {
+     "word": "不",
+     "clip": "sign_language_word_00000010.json",
+     "duration": 2.44,
+     "desc": "一手食指伸出，左右摆动，表示否定。"
+    },
+    {
+     "word": "有",
+     "clip": "sign_language_word_00000014.json",
+     "duration": 1.76,
+     "desc": "一手五指微曲、掌心向内，在胸前向外翻出，表示拥有。"
+    }
+   ]
+  },
+  {
+   "key": "family",
+   "name": "家人朋友",
+   "words": [
+    {
+     "word": "我",
+     "clip": "sign_language_word_00000002.json",
+     "duration": 1.28,
+     "desc": "一手食指指向自己的胸口。"
+    },
+    {
+     "word": "你",
+     "clip": "sign_language_word_00000003.json",
+     "duration": 1.36,
+     "desc": "一手食指指向对方。"
+    },
+    {
+     "word": "他",
+     "clip": "sign_language_word_00000006.json",
+     "duration": 1.36,
+     "desc": "一手食指指向侧前方的第三人。"
+    },
+    {
+     "word": "爸爸",
+     "clip": "sign_language_word_00000194.json",
+     "duration": 1.92,
+     "desc": "一手拇指伸出，在嘴唇或下巴旁点两下，表示男性长辈。"
+    },
+    {
+     "word": "妈妈",
+     "clip": "sign_language_word_00000159.json",
+     "duration": 2.12,
+     "desc": "一手食指伸出，在嘴唇或脸颊旁点两下，表示女性长辈。"
+    },
+    {
+     "word": "哥哥",
+     "clip": "sign_language_word_00000288.json",
+     "duration": 2.52,
+     "desc": "一手拇指伸出，在脸颊旁向前点两下，表示年长的男性。"
+    },
+    {
+     "word": "姐姐",
+     "clip": "sign_language_word_00000246.json",
+     "duration": 2.44,
+     "desc": "一手食指伸出，在脸颊旁向前点两下，表示年长的女性。"
+    },
+    {
+     "word": "弟弟",
+     "clip": "sign_language_word_00000305.json",
+     "duration": 2.44,
+     "desc": "一手拇指伸出，在脸颊旁向下点两下，表示年幼的男性。"
+    },
+    {
+     "word": "妹妹",
+     "clip": "sign_language_word_00000271.json",
+     "duration": 2.4,
+     "desc": "一手食指伸出，在脸颊旁向下点两下，表示年幼的女性。"
+    },
+    {
+     "word": "朋友",
+     "clip": "sign_language_word_00000105.json",
+     "duration": 2.16,
+     "desc": "双手在胸前相握或相碰，表示彼此结交。"
+    },
+    {
+     "word": "老师",
+     "clip": "sign_language_word_00000068.json",
+     "duration": 2.08,
+     "desc": "一手五指并拢、掌心向下，在胸前做讲授、下压的动作。"
+    },
+    {
+     "word": "学生",
+     "clip": "sign_language_word_00000300.json",
+     "duration": 1.76,
+     "desc": "一手五指并拢按在胸前，配合读书的动作，表示求学的人。"
+    }
+   ]
+  },
+  {
+   "key": "action",
+   "name": "日常动作",
+   "words": [
+    {
+     "word": "吃",
+     "clip": "sign_language_word_00000034.json",
+     "duration": 1.2,
+     "desc": "一手五指并拢，指尖靠近嘴边，做进食的动作。"
+    },
+    {
+     "word": "喝",
+     "clip": "sign_language_word_00000175.json",
+     "duration": 1.92,
+     "desc": "一手做握杯状，抬到嘴边，做喝水的动作。"
+    },
+    {
+     "word": "睡觉",
+     "clip": "sign_language_word_00000119.json",
+     "duration": 2.08,
+     "desc": "一手五指并拢贴在脸颊一侧，头微侧，表示睡觉。"
+    },
+    {
+     "word": "起床",
+     "clip": "sign_language_word_00000298.json",
+     "duration": 2.88,
+     "desc": "双手从身侧向上抬起，表示从床上起来。"
+    },
+    {
+     "word": "来",
+     "clip": "sign_language_word_00000045.json",
+     "duration": 1.56,
+     "desc": "一手掌心向上，向自己方向招动，表示过来。"
+    },
+    {
+     "word": "去",
+     "clip": "sign_language_word_00000020.json",
+     "duration": 1.84,
+     "desc": "一手掌心向前或向下，向外推出，表示离开、前往。"
+    },
+    {
+     "word": "走",
+     "clip": "sign_language_word_00000099.json",
+     "duration": 1.72,
+     "desc": "一手食指、中指在另一手掌心上向前移动，表示行走。"
+    },
+    {
+     "word": "看",
+     "clip": "sign_language_word_00000042.json",
+     "duration": 1.48,
+     "desc": "一手食指、中指分开，指尖朝前，从眼前向前指出，表示看。"
+    },
+    {
+     "word": "听",
+     "clip": "sign_language_word_00000110.json",
+     "duration": 2.28,
+     "desc": "一手五指并拢、掌心向前，放在耳旁，表示听。"
+    },
+    {
+     "word": "说",
+     "clip": "sign_language_word_00000022.json",
+     "duration": 2.2,
+     "desc": "一手五指并拢、掌心向内，在嘴边向前移动，表示说话。"
+    },
+    {
+     "word": "想",
+     "clip": "sign_language_word_00000024.json",
+     "duration": 2.8,
+     "desc": "一手食指在太阳穴或头侧点动，表示思考。"
+    },
+    {
+     "word": "等",
+     "clip": "sign_language_word_00000100.json",
+     "duration": 1.6,
+     "desc": "一手掌心向上，在身前停住，表示等待。"
+    }
+   ]
+  },
+  {
+   "key": "time",
+   "name": "时间",
+   "words": [
+    {
+     "word": "今天",
+     "clip": "sign_language_word_00000052.json",
+     "duration": 1.84,
+     "desc": "一手掌心向上，在身前向下按一下，表示今天。"
+    },
+    {
+     "word": "明天",
+     "clip": "sign_language_word_00000090.json",
+     "duration": 2.32,
+     "desc": "一手拇指伸出，从脸颊旁向外移动，表示明天。"
+    },
+    {
+     "word": "现在",
+     "clip": "sign_language_word_00000029.json",
+     "duration": 1.76,
+     "desc": "双手在胸前或腰前，掌心向下按一下，表示此刻。"
+    },
+    {
+     "word": "早上",
+     "clip": "sign_language_word_00000221.json",
+     "duration": 2.0,
+     "desc": "一手从胸前向上抬起、掌心向上，表示太阳升起、早上。"
+    },
+    {
+     "word": "晚上",
+     "clip": "sign_language_word_00000124.json",
+     "duration": 2.0,
+     "desc": "一手五指并拢，从眼前向下遮过，表示天黑、晚上。"
+    },
+    {
+     "word": "时间",
+     "clip": "sign_language_word_00000037.json",
+     "duration": 2.04,
+     "desc": "一手食指在另一手腕处点一下（手表位置），表示时间。"
+    }
+   ]
+  },
+  {
+   "key": "food",
+   "name": "食物饮料",
+   "words": [
+    {
+     "word": "米饭",
+     "clip": "sign_language_word_00000807.json",
+     "duration": 1.6,
+     "desc": "一手做端碗状，另一手做扒饭动作，表示米饭。"
+    },
+    {
+     "word": "苹果",
+     "clip": "sign_language_word_00000737.json",
+     "duration": 2.48,
+     "desc": "双手在胸前围成圆形，表示苹果。"
+    },
+    {
+     "word": "牛奶",
+     "clip": "sign_language_word_00001148.json",
+     "duration": 2.92,
+     "desc": "一手五指微曲，从额头或头侧向下做挤奶动作，表示牛奶。"
+    },
+    {
+     "word": "茶",
+     "clip": "sign_language_word_00000479.json",
+     "duration": 1.76,
+     "desc": "一手做端杯状，在胸前向前送出，表示茶。"
+    },
+    {
+     "word": "咖啡",
+     "clip": "sign_language_word_00000328.json",
+     "duration": 1.88,
+     "desc": "双手在身前做研磨或搅拌的动作，表示咖啡。"
+    }
+   ]
+  },
+  {
+   "key": "feeling",
+   "name": "心情状态",
+   "words": [
+    {
+     "word": "高兴",
+     "clip": "sign_language_word_00000113.json",
+     "duration": 2.2,
+     "desc": "双手在胸前张开、向上扬起，表示高兴。"
+    },
+    {
+     "word": "喜欢",
+     "clip": "sign_language_word_00000035.json",
+     "duration": 1.92,
+     "desc": "一手五指并拢，从胸前向外翻出，表示喜欢。"
+    },
+    {
+     "word": "爱",
+     "clip": "sign_language_word_00000115.json",
+     "duration": 2.12,
+     "desc": "双手交叉贴在胸前，表示爱。"
+    },
+    {
+     "word": "累",
+     "clip": "sign_language_word_00000406.json",
+     "duration": 1.72,
+     "desc": "一手叉腰或手扶额头，身体微倾，表示疲惫。"
+    },
+    {
+     "word": "冷",
+     "clip": "sign_language_word_00000598.json",
+     "duration": 2.28,
+     "desc": "双臂抱在胸前，身体微缩，表示寒冷。"
+    },
+    {
+     "word": "热",
+     "clip": "sign_language_word_00000435.json",
+     "duration": 2.52,
+     "desc": "一手在脸旁扇动，表示炎热。"
+    },
+    {
+     "word": "大",
+     "clip": "sign_language_word_00000112.json",
+     "duration": 1.68,
+     "desc": "双手在胸前向外张开，表示大。"
+    },
+    {
+     "word": "小",
+     "clip": "sign_language_word_00000206.json",
+     "duration": 1.72,
+     "desc": "双手在胸前靠近，表示小。"
+    }
+   ]
+  },
+  {
+   "key": "life",
+   "name": "生活场所",
+   "words": [
+    {
+     "word": "家",
+     "clip": "sign_language_word_00000121.json",
+     "duration": 1.72,
+     "desc": "双手指尖相对，搭成屋顶形状，表示家。"
+    },
+    {
+     "word": "学校",
+     "clip": "sign_language_word_00000169.json",
+     "duration": 2.4,
+     "desc": "双手在胸前做读书、写字的动作，表示学校。"
+    },
+    {
+     "word": "工作",
+     "clip": "sign_language_word_00000047.json",
+     "duration": 2.92,
+     "desc": "双手握拳，在胸前做敲击或操作的动作，表示工作。"
+    },
+    {
+     "word": "学习",
+     "clip": "sign_language_word_00000238.json",
+     "duration": 2.76,
+     "desc": "一手五指并拢放在头侧，再向前移动，表示学习。"
+    },
+    {
+     "word": "手机",
+     "clip": "sign_language_word_00000179.json",
+     "duration": 2.08,
+     "desc": "一手做握手机状，放在耳旁，表示手机。"
+    },
+    {
+     "word": "钱",
+     "clip": "sign_language_word_00000082.json",
+     "duration": 1.56,
+     "desc": "双手在胸前相合、捻动，表示钱。"
+    }
+   ]
+  }
+ ]
+}

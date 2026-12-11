@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简单词手语 · 日常用词 3D 示范</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./第三方/three/three.module.js",
+    "three/addons/": "./第三方/three/addons/",
+    "@pixiv/three-vrm": "./第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+<style>
+  :root { --bg:#0f1115; --panel:#161a21; --line:#262c36; --fg:#e8ecf2; --muted:#8b96a7; --accent:#4c9aff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, "Microsoft YaHei", sans-serif; }
+  header { padding:18px 22px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header .sub { color:var(--muted); font-size:13px; }
+  header a { color:var(--muted); font-size:13px; text-decoration:none; }
+  header a:hover { color:var(--accent); }
+  main { display:grid; grid-template-columns: minmax(360px, 46%) 1fr; gap:18px; padding:18px; }
+  .pane { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:12px; height:min(72vh, 720px); overflow:hidden; }
+  .pane canvas { display:block; width:100%; height:100%; }
+  .pane .tag { position:absolute; left:12px; top:10px; color:var(--muted); font-size:12px; letter-spacing:.06em; }
+  .right { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .now { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+  .now .now-head { display:flex; align-items:baseline; gap:12px; }
+  .now .word { font-size:30px; font-weight:700; }
+  .now .state { color:var(--muted); font-size:13px; }
+  .now .desc { margin:2px 0 0; color:#cfd6e2; font-size:14px; line-height:1.65; min-height:1.65em; }
+  .groups { display:flex; flex-direction:column; gap:14px; }
+  .group-label { color:var(--muted); font-size:12px; letter-spacing:.08em; margin-bottom:-6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:8px; }
+  .grid button { padding:11px 4px; border:1px solid var(--line); background:#12151b; color:var(--fg); border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; }
+  .grid button:hover { border-color:var(--accent); }
+  .grid button.active { border-color:var(--accent); background:#17233a; }
+  .note { color:var(--muted); font-size:12px; line-height:1.6; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>简单词手语</h1>
+  <span class="sub">日常用词 · 点击播放 3D 手语示范</span>
+  <a href="index.html">← 返回演示</a>
+</header>
+<main>
+  <div class="pane" id="word-stage">
+    <canvas></canvas>
+    <span class="tag">数字人 · 冰之女皇</span>
+  </div>
+  <div class="right">
+    <div class="now">
+      <div class="now-head">
+        <span class="word" id="now-word">好</span>
+        <span class="state" id="now-state"></span>
+      </div>
+      <p class="desc" id="now-desc"></p>
+    </div>
+    <div class="groups" id="groups"></div>
+    <p class="note">词级手语示范来自词库现成动作，按词播放；连词成句的语序与语法不在本页范围内。</p>
+  </div>
+</main>
+<script type="module">
+  import { initSimpleWords, getCategories, playWord } from './js/简单词手语.js?v=2';
+
+  const pane = document.querySelector('#word-stage');
+  const groups = document.querySelector('#groups');
+  const wordEl = document.querySelector('#now-word');
+  const descEl = document.querySelector('#now-desc');
+  const stateEl = document.querySelector('#now-state');
+  let stage = null;
+  let firstBtn = null;
+
+  function makeButton(entry, category) {
+    const b = document.createElement('button');
+    b.textContent = entry.word;
+    b.dataset.word = entry.word;
+    b.dataset.category = category;
+    groups.querySelector(`#group-${category}`)?.appendChild(b);
+    return b;
+  }
+
+  function build(categories) {
+    for (const cat of categories) {
+      const label = document.createElement('div');
+      label.className = 'group-label';
+      label.textContent = cat.name;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      grid.id = `group-${cat.key}`;
+      groups.append(label, grid);
+      for (const entry of cat.words) {
+        const b = makeButton(entry, cat.key);
+        b._entry = entry;
+        if (!firstBtn) firstBtn = b;
+      }
+    }
+  }
+
+  async function show(btn) {
+    document.querySelectorAll('.grid button.active').forEach((x) => x.classList.remove('active'));
+    btn?.classList.add('active');
+    const entry = btn?._entry;
+    if (!entry) return;
+    wordEl.textContent = entry.word;
+    descEl.textContent = entry.desc || '';
+    if (!stage) { stateEl.textContent = '（模型加载中…）'; return; }
+    try {
+      const r = await playWord(stage, entry);
+      stateEl.textContent = r?.ok ? '' : '（暂不可播放）';
+    } catch (e) {
+      stateEl.textContent = '（播放失败）';
+      console.warn(e);
+    }
+  }
+
+  groups.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-word]');
+    if (b) show(b);
+  });
+
+  try {
+    stage = await initSimpleWords(pane);
+    build(getCategories());
+    if (firstBtn) show(firstBtn);
+  } catch (e) {
+    stateEl.textContent = '（3D 初始化失败）';
+    console.warn(e);
+  }
+</script>
+</body>
+</html>

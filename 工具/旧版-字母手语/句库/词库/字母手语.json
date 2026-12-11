@@ -1,0 +1,136 @@
+{
+ "version": 2,
+ "fps": 25,
+ "letters": {
+  "A": {
+   "clip": "letter_A.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "B": {
+   "clip": "letter_B.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "C": {
+   "clip": "letter_C.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "D": {
+   "clip": "letter_D.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "E": {
+   "clip": "letter_E.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "F": {
+   "clip": "letter_F.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "G": {
+   "clip": "letter_G.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "H": {
+   "clip": "letter_H.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "I": {
+   "clip": "letter_I.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "J": {
+   "clip": "letter_J.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "K": {
+   "clip": "letter_K.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "L": {
+   "clip": "letter_L.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "M": {
+   "clip": "letter_M.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "N": {
+   "clip": "letter_N.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "O": {
+   "clip": "letter_O.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "P": {
+   "clip": "letter_P.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "Q": {
+   "clip": "letter_Q.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "R": {
+   "clip": "letter_R.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "S": {
+   "clip": "letter_S.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "T": {
+   "clip": "letter_T.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "U": {
+   "clip": "letter_U.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "V": {
+   "clip": "letter_V.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "W": {
+   "clip": "letter_W.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "X": {
+   "clip": "letter_X.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "Y": {
+   "clip": "letter_Y.json",
+   "duration": 2.28,
+   "hold": 1.0
+  },
+  "Z": {
+   "clip": "letter_Z.json",
+   "duration": 2.28,
+   "hold": 1.0
+  }
+ }
+}

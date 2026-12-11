@@ -1,0 +1,188 @@
+{
+ "version": 1,
+ "fps": 25,
+ "order": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+  "V",
+  "W",
+  "X",
+  "Y",
+  "Z",
+  "ZH",
+  "CH",
+  "SH",
+  "NG"
+ ],
+ "syllables": {
+  "A": {
+   "clip": "pinyin_A.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "B": {
+   "clip": "pinyin_B.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "C": {
+   "clip": "pinyin_C.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "D": {
+   "clip": "pinyin_D.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "E": {
+   "clip": "pinyin_E.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "F": {
+   "clip": "pinyin_F.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "G": {
+   "clip": "pinyin_G.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "H": {
+   "clip": "pinyin_H.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "I": {
+   "clip": "pinyin_I.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "J": {
+   "clip": "pinyin_J.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "K": {
+   "clip": "pinyin_K.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "L": {
+   "clip": "pinyin_L.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "M": {
+   "clip": "pinyin_M.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "N": {
+   "clip": "pinyin_N.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "O": {
+   "clip": "pinyin_O.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "P": {
+   "clip": "pinyin_P.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "Q": {
+   "clip": "pinyin_Q.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "R": {
+   "clip": "pinyin_R.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "S": {
+   "clip": "pinyin_S.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "T": {
+   "clip": "pinyin_T.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "U": {
+   "clip": "pinyin_U.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "V": {
+   "clip": "pinyin_V.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "W": {
+   "clip": "pinyin_W.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "X": {
+   "clip": "pinyin_X.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "Y": {
+   "clip": "pinyin_Y.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "Z": {
+   "clip": "pinyin_Z.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "ZH": {
+   "clip": "pinyin_ZH.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "CH": {
+   "clip": "pinyin_CH.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "SH": {
+   "clip": "pinyin_SH.json",
+   "duration": 2.72,
+   "hold": 1.2
+  },
+  "NG": {
+   "clip": "pinyin_NG.json",
+   "duration": 2.72,
+   "hold": 1.2
+  }
+ }
+}
