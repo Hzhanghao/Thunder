@@ -61,13 +61,16 @@ export class 选项轮盘 {
     };
   }
 
+  设置主题(暗) {
+    this.根.style.setProperty('--ow-text-color', 暗 ? '#7d828d' : '#9a9ea8');
+    this.根.style.setProperty('--ow-active-color', 暗 ? '#ffffff' : '#0d0d0d');
+  }
+
   构建() {
     const s = this.设置;
     this.根.className = 'option-wheel' + (s.side === 'right' ? ' option-wheel--right' : '');
     this.根.setAttribute('role', 'listbox');
     this.根.tabIndex = 0;
-    this.根.style.setProperty('--ow-text-color', s.textColor);
-    this.根.style.setProperty('--ow-active-color', s.activeColor);
     this.根.style.setProperty('--ow-font-size', s.fontSize + 'rem');
     this.根.style.setProperty('--ow-inset', s.inset + 'px');
     this.根.innerHTML = '';

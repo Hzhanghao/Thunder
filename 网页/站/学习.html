@@ -96,7 +96,7 @@ function 刷新按钮() {
 }
 function 切主题() {
   const 下一个 = 根.dataset.theme === 'dark' ? 'light' : 'dark';
-  const 切 = () => { 根.dataset.theme = 下一个; localStorage.setItem('主题', 下一个); 舞台?.背景色?.(); };
+  const 切 = () => { 根.dataset.theme = 下一个; localStorage.setItem('主题', 下一个); 舞台?.背景色?.(); 轮盘?.设置主题?.(下一个 === 'dark'); };
   if (document.startViewTransition) document.startViewTransition(切); else 切();
 }
 function 切字号() {
@@ -186,6 +186,7 @@ async function 启动轮盘() {
   });
   当前词文本 = 词们[0];
   $('#当前词').textContent = 词们[0];
+  轮盘.设置主题?.(根.dataset.theme === 'dark');
 }
 
 $('#播放词').onclick = () => {
@@ -200,10 +201,12 @@ addEventListener('scroll', () => 上.classList.toggle('on', scrollY > innerHeigh
 上.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---------- 启动 ---------- */
-(async () => {
-  await 启动舞台().catch((e) => { console.error('舞台启动失败', e); window.__err = '舞台: ' + (e && (e.stack || e.message) || e); $('#skeleton')?.classList.add('off'); });
-  await 启动轮盘();
-})();
+启动轮盘().catch((e) => console.error('轮盘启动失败', e));
+启动舞台().catch((e) => {
+  console.error('舞台启动失败', e);
+  window.__err = '舞台: ' + ((e && (e.stack || e.message)) || e);
+  $('#skeleton')?.classList.add('off');
+});
 </script>
 </body>
 </html>
