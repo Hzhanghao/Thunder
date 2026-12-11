@@ -161,6 +161,13 @@ async function 启动舞台() {
     catch (e) { console.warn('模型加载失败', url, e?.message || e); }
   }
   舞台 = stage;
+  // 取景：相机稍微拉远，保证人物完整（右栏是竖长比例，默认取景会偏大）
+  try {
+    const 目标 = stage.controls?.target?.clone?.() || new THREE.Vector3(0, 1, 0);
+    stage.camera.position.sub(目标).multiplyScalar(1.2).add(目标);
+    stage.camera.updateProjectionMatrix?.();
+    stage.controls?.update?.();
+  } catch (e) { console.warn('取景调整失败', e); }
   $('#skeleton')?.classList.add('off');
   window.__stage = stage;
   window.__ready = true;

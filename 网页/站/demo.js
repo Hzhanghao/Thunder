@@ -81,6 +81,13 @@ async function 启动舞台() {
     } catch (e) { console.warn('模型加载失败', url, e?.message || e); }
   }
   舞台 = stage;
+  // 相机微调：留出脚部空间
+  try {
+    const 目标 = stage.controls?.target?.clone?.() || new THREE.Vector3(0, 1, 0);
+    stage.camera.position.sub(目标).multiplyScalar(1.06).add(目标);
+    stage.camera.updateProjectionMatrix?.();
+    stage.controls?.update?.();
+  } catch (e) { /* 相机微调 */ }
   $('#skeleton').classList.add('off');
   window.__stage = stage;
   window.__ready = true;
