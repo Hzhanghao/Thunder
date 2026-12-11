@@ -61,3 +61,8 @@
 @media (max-width:860px){
   .learn-split{grid-template-columns:1fr;grid-template-rows:44vh 1fr;height:auto;overflow:visible}
 }
+
+
+/* 深浅色反色：浅色模式用深字、选中更黑；深色模式白字 */
+.option-wheel{--ow-text-color:#7d828d;--ow-active-color:#ffffff}
+[data-theme="light"] .option-wheel{--ow-text-color:#9a9ea8;--ow-active-color:#0d0d0d}

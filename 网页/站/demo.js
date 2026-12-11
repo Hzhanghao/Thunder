@@ -275,19 +275,20 @@ async function 处理(text) {
 
 /* ---------- 启动 ---------- */
 
-/** 16:9 画幅：能占多宽占多宽，受可用高度限制，一屏放下且不留空白 */
+/** 舞台：按改造前的原始比例（约 1.9:1）等比放大，尽量占满，边距很小 */
 function 适配一屏() {
   const 主 = document.querySelector('.demo-main');
   const 台 = document.querySelector('.stage');
   const 控 = document.querySelector('.controls');
   if (!主 || !台 || !控) return;
+  const 比例 = 1.9;                     // 改造前的原始宽高比
+  const 可用宽 = innerWidth - 24;        // 左右各留 12px
   const 顶 = 主.getBoundingClientRect().top;
   const 可用高 = innerHeight - 顶 - 控.offsetHeight - 24;
-  const 可用宽 = 主.clientWidth;
   if (可用高 < 160 || 可用宽 < 200) return;
-  let 高 = 可用高;
-  let 宽 = 高 * (16 / 9);
-  if (宽 > 可用宽) { 宽 = 可用宽; 高 = 宽 * (9 / 16); }
+  let 宽 = 可用宽;
+  let 高 = 宽 / 比例;
+  if (高 > 可用高) { 高 = 可用高; 宽 = 高 * 比例; }
   台.style.width = Math.round(宽) + 'px';
   台.style.height = Math.round(高) + 'px';
   台.style.marginInline = 'auto';
