@@ -291,10 +291,6 @@ function 启动() {
   // 进入站点：整屏可点 + 键盘 Enter（绑定前置，避免其他报错影响）
   const 进站 = () => 进入站点();
   document.getElementById('enterBtn').addEventListener('click', 进站);
-  document.getElementById('gate').addEventListener('click', (e) => {
-    if (e.target.closest('.tbtn')) return;   // 主题/语言按钮不触发进站
-    进站();
-  });
   addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !document.getElementById('gate').dataset.enter) 进站();
   });
