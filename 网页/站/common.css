@@ -338,3 +338,19 @@ section{padding:clamp(72px,11vh,140px) 0}
   radial-gradient(120% 80% at 50% 0%, rgba(120,140,190,.16) 0%, transparent 55%),
   radial-gradient(90% 70% at 80% 100%, rgba(124,231,224,.08) 0%, transparent 60%),
   #08080A}
+
+
+/* WebGL 不可用时的开屏兜底：暗色光雾 + 缓慢呼吸 */
+.gate--fallback{background:
+  radial-gradient(60% 45% at 32% 12%, rgba(120,150,220,.22), transparent 70%),
+  radial-gradient(50% 40% at 72% 78%, rgba(90,200,200,.16), transparent 72%),
+  #0a0b10 !important;
+  animation: gateBreathe 9s ease-in-out infinite}
+@keyframes gateBreathe{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.35)}
+}
+
+
+/* 闪电画布用 screen 混合：参数不变，但暗色底上能看见光（否则深蓝 alpha 叠加到近黑=看不见） */
+.gate canvas{ mix-blend-mode: screen; opacity: 1 }
