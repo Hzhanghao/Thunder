@@ -40,7 +40,12 @@ function 装一个(el) {
       letterSpacing: -0.015,
       dashLength: 3,
       dashGap: 2.5,
-      strokeWidth: 0.9,
+      strokeWidth: 0.5,
+      lineStyle: 'solid',
+      sweep: false,
+      guides: false,
+      frame: false,
+      labels: false,
       监听: el,
     });
     el.classList.add('tech-on');
