@@ -318,8 +318,8 @@ section{padding:clamp(72px,11vh,140px) 0}
 
 
 /* 选中文字：反色（深底白字 / 浅底黑字），不要系统蓝 */
-::selection{background:rgba(120,140,190,.28);color:inherit}
-::-moz-selection{background:rgba(120,140,190,.28);color:inherit}
+::selection{background:var(--ink);color:var(--bg)}
+::-moz-selection{background:var(--ink);color:var(--bg)}
 
 
 /* 01 / 02 编号：彩虹渐变字 */
