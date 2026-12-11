@@ -1,6 +1,7 @@
 // 惊蛰 · 首页脚本：液态开屏 / 深浅色圆形扩散 / 语言字号 / 进场 / 计数 / 返回顶部
 import * as THREE from 'three';
 import { 闪电背景 } from './lightning.js';
+import { 技术字 } from './tech-text.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -298,6 +299,14 @@ function 启动() {
     console.error('[闪电启动失败]', e);
     window.__err = '闪电: ' + ((e && e.message) || e);
   }
+  // 开屏「惊蛰」悬停技术字
+  try {
+    const 字容器 = document.getElementById('gateTech');
+    if (字容器) {
+      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 800, dashLength: 5, dashGap: 3, strokeWidth: 1.8 });
+      document.getElementById('gateTitle').classList.add('tech-on');
+    }
+  } catch (e) { console.warn('技术字启动失败', e); }
   setTimeout(() => $('#gate').classList.add('ready'), 80);
 
   // 按钮绑定

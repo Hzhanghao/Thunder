@@ -359,3 +359,11 @@ section{padding:clamp(72px,11vh,140px) 0}
 .entries .entry-card .entry-body p{font-size:calc(13px*var(--fs))}
 .entries .entry-card:hover .entry-body h4,.entries .entry-card.is-hover .entry-body h4{font-size:clamp(26px,3vw,44px)}
 .entries .entry-card:hover .entry-body p{max-width:34ch}
+
+
+/* 开屏「惊蛰」技术字：画布叠在文字上，悬停时字变虚线轮廓 + 选框 */
+.gate-title{position:relative}
+.gate-fallback{transition:opacity .35s ease}
+.gate-title.tech-on .gate-fallback{opacity:0}
+.gate-title .tech-text{position:absolute;left:-6%;top:-8%;width:112%;height:116%;display:block;cursor:crosshair}
+.gate-title .tech-text canvas{display:block;width:100%;height:100%}
