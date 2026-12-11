@@ -78,7 +78,8 @@ import * as THREE from 'three';
 import { Stage } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { 选项轮盘 } from './option-wheel.js';
-import { 加载轮盘数据, 取真实片段, 回退词 } from './learn-data.js';
+import { 加载轮盘数据, 取真实片段, 回退词, 片段统计 } from './learn-data.js';
+import { 记错误 } from './请求.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
@@ -188,6 +189,9 @@ let 待播词 = '';               // 舞台没就绪时先记下，模型加载�
 
 window.__learnIndex = 学习索引;
 window.__learnWheel = null;
+window.__learnLastWord = '';      // T5/T6 验收：最后一个真正播出的词
+window.__learnLastClip = null;
+window.__learnClipStats = () => 片段统计();
 
 /** 字幕：#当前词 显示词，#词提示 显示状态/时长 */
 function 设置字幕(词, 提示) {
@@ -240,7 +244,10 @@ async function 选词(名) {
   if (本次 !== 切词序号) return false;
 
   let 结果 = null;
-  try { 结果 = 舞台?.playClip?.(clip) || null; } catch (e) { console.warn('[T4] playClip 异常', e?.message || e); }
+  try { 结果 = 舞台?.playClip?.(clip) || null; } catch (e) {
+    记错误('学习页 playClip 异常', e, { word: 词 });
+    console.warn('[T4] playClip 异常', e?.message || e);
+  }
   if (!结果 || !结果.ok) {
     设置字幕(词, '3D 播放失败');
     toast('3D 播放失败');
@@ -250,6 +257,8 @@ async function 选词(名) {
   const 时长 = 条.duration > 0 ? 条.duration : Number(clip.duration) || 0;
   设置字幕(词, '时长 ' + 时长.toFixed(1) + 's');
   window.__上次片段 = clip;
+  window.__learnLastWord = 词;        // 验收：连切后这里应等于最后一个词
+  window.__learnLastClip = clip;
   console.log('[T4] clip ' + (clip.name || ('sign_language_word_' + 条.id)) + ' ' + 时长.toFixed(2));
   return true;
 }
@@ -263,6 +272,7 @@ async function 取旧词() {
       .map((b) => String(b['名称'] || '').trim())
       .filter(Boolean);
   } catch (e) {
+    记错误('旧词表加载', e);
     console.warn('[T4] 旧词表不可用', e?.message || e);
     return [];
   }
@@ -278,6 +288,7 @@ async function 启动轮盘() {
     索引 = 数据.索引;
     词们 = 数据.词们;
   } catch (e) {
+    记错误('学习页词库加载', e);
     console.warn('[T4] 真实词库加载失败，回退旧词表', e?.message || e);
   }
   if (!词们.length) {
@@ -346,8 +357,13 @@ addEventListener('scroll', () => 上.classList.toggle('on', scrollY > innerHeigh
 上.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---------- 启动 ---------- */
-启动轮盘().catch((e) => { console.error('轮盘启动失败', e); window.__err = '轮盘: ' + ((e && e.message) || e); });
+启动轮盘().catch((e) => {
+  记错误('轮盘启动', e);
+  console.error('轮盘启动失败', e);
+  window.__err = '轮盘: ' + ((e && e.message) || e);
+});
 启动舞台().catch((e) => {
+  记错误('学习页舞台启动', e);
   console.error('舞台启动失败', e);
   window.__err = '舞台: ' + ((e && (e.stack || e.message)) || e);
   $('#skeleton')?.classList.add('off');

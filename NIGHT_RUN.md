@@ -65,3 +65,15 @@ GET /句库/动作块/词/我.json    → 200
 - 我的独立验证：items=60、__learnIndex.size=1358、默认词「爱」；__learnSelect('爱') 后 #当前词=爱、#词提示=时长 2.1s、__stage._lastClip.name=sign_language_word_00000115。
 - 证据截图：D:\NIGHT_ARTIFACTS\t4-verified.png
 - 下一步：T5 容错 + T6 性能缓存验证。
+
+## 2026-12-12 00:38 · 第 5 轮 T5 + T6 ✅（独立验证通过）
+- 新增 网页/站/请求.js：safeFetchJson(url, 8000)、window.__nightErrors、?broken=1 / ?broken=parse 测试开关（默认关闭）。
+- demo.js：严格 id 校验、词库格式异常回退、clip 404/坏 tracks 提示、连切序号、[T6] clipRequests/cacheHits。
+- learn-data.js：接 safeFetchJson、索引跳过非法条目、词库单次加载、片段统计。
+- 我的独立验证：
+  - 正常：index=1613、#自选词 options=301、输入「爱」播放 1.8 / 2.1 ✅
+  - 坏输入「不存在的词啊啊」：有提示、__nightErrors=0、body 正常 ✅
+  - ?broken=1：演示页 options=3（回退动作块）、学习页 items=10 词「你好」（回退内置词），均不白屏 ✅
+  - 学习页回归：items=60 / index=1358，切「八」后 _lastClip 同步变化 ✅
+- 证据截图：D:\NIGHT_ARTIFACTS\（t56-verified.png、t5-t6.png、learn-regress.png）
+- 下一步：普适性自检（还有明显不满意的地方吗）→ 收工写 NIGHT_REPORT。

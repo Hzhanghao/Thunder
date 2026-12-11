@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Stage } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
+import { safeFetchJson, 记错误, 取测试坏词库 } from './请求.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -106,10 +107,20 @@ const 片段目录 = '../../句库/手语动作/clips/';
 let 真词索引 = window.__词库索引;
 let 真词索引加载 = null;
 const 片段缓存 = new Map();
+const 无3D词 = new Set();        // has3d:false 的词：不进播放索引，命中时提示「暂无 3D 动作」
+let 词库请求次数 = 0;            // T6：词库真实网络请求次数（只应为 1）
+let 片段请求数 = 0;              // T6：真正发出的 clip 网络请求数
+let 片段缓存命中数 = 0;          // T6：命中内存缓存的次数
+let 处理序号 = 0;                // T5：快速连切时只让最后一次输入/选词生效
+let 上次真实词缺片段 = '';       // T5：命中了词库但 clip 404/损坏，回退时提示「暂无 3D 动作」
+let 上次序列跳过 = [];           // T5：上一句话里没有 3D 的词
+let 上次未匹配字符 = [];         // T5：上一句里词库完全不认识的字
 
-/** clip 文件名用去掉变体后缀的 id：00000115 / 00000289_0 → 00000115 / 00000289 */
+/** clip 文件名取 id 开头的纯数字段（词库 id 可能带变体后缀：00000825_1 / 00001220.1_2）；
+    缺 id 或含其它非法字符返回 ''，调用方跳过该条，不抛异常 */
 function 片段编号(id) {
-  return String(id || '').replace(/_\d+$/, '').trim();
+  const m = /^(\d{6,8})(?:[._]\d+)*$/.exec(String(id ?? '').trim());
+  return m ? m[1] : '';
 }
 
 /** 加载词库建索引：word 与 raw 都能命中；同一个词有多个变体时优先保留 has3d 的 */
@@ -117,20 +128,40 @@ function 加载真词库() {
   if (真词索引加载) return 真词索引加载;
   真词索引加载 = (async () => {
     try {
-      const r = await fetch(词库地址);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const 文档 = await r.json();
-      const 列表 = Array.isArray(文档) ? 文档 : (文档.words || 文档['词'] || []);
+      // T5 测试开关：?broken=1 时故意拿坏词库（默认关闭），用来验证回退不白屏
+      const 测试坏 = await 取测试坏词库();
+      let 文档;
+      if (测试坏 !== undefined) {
+        文档 = 测试坏;
+      } else {
+        词库请求次数++;
+        window.__词库请求数 = 词库请求次数;
+        文档 = await safeFetchJson(词库地址);
+      }
+      const 列表 = Array.isArray(文档) ? 文档 : (文档 && (文档.words || 文档['词']));
+      if (!Array.isArray(列表) || !列表.length) {
+        console.warn('[T5] 词库格式异常（words 不是数组），回退旧链路');
+        throw new Error('词库 words 不是数组/为空');
+      }
       const 索引 = new Map();
+      let 跳过 = 0;
       for (const w of 列表) {
-        if (!w) continue;
+        if (!w || typeof w !== 'object') { 跳过++; continue; }
+        const 词 = String(w.word || '').trim();
+        if (!词) { 跳过++; continue; }
+        if (!w.has3d) { 无3D词.add(词); 跳过++; continue; }   // 无 3D：不进播放索引，改为提示
+        const id = 片段编号(w.id);
+        if (!id) {
+          console.warn('[T5] 跳过词条（缺 id / id 非法）：' + 词);
+          跳过++;
+          continue;
+        }
         const 条目 = {
-          id: 片段编号(w.id),
-          has3d: !!w.has3d,
+          id,
+          has3d: true,
           duration: Number(w.duration) || 0,
-          word: String(w.word || ''),
+          word: 词,
         };
-        if (!条目.id) continue;
         for (const 写法 of [w.word, w.raw]) {
           const 键 = String(写法 || '').trim();
           if (!键) continue;
@@ -140,8 +171,9 @@ function 加载真词库() {
       }
       // T2：自选词要用原始条目（categories/pinyin）和词库自带的分类中文名
       window.__词库列表 = 列表;
+      window.__词库无3D = 无3D词;
       window.__词库分类 = new Map(
-        (Array.isArray(文档.categories) ? 文档.categories : [])
+        (Array.isArray(文档 && 文档.categories) ? 文档.categories : [])
           .filter((c) => c && c.key)
           .map((c) => [c.key, c.name || c.key])
       );
@@ -149,8 +181,10 @@ function 加载真词库() {
       真词索引 = 索引;
       window.__词库索引 = 索引;
       console.log('[T1] 词库就绪', 索引.size);
+      if (跳过) console.warn('[T5] 词库跳过 ' + 跳过 + ' 条（无 id / id 非法 / has3d:false）');
       return 索引;
     } catch (e) {
+      记错误('词库加载/解析', e, { url: 词库地址 });
       console.warn('[T1] 词库加载失败，回退旧链路', e?.message || e);
       return 真词索引;
     }
@@ -167,25 +201,48 @@ function 精确查真词(text) {
   return 真词索引.get(原) || (无标点 ? 真词索引.get(无标点) : null) || null;
 }
 
-/** 取真实 clip：缓存 Promise，同一个片段号只发一次请求（并发调用也不会重复请求） */
+/** 命中「有词库条目但没 3D」的词：返回命中的词，否则 ''（T5：给明确提示，不白屏） */
+function 查无3D词(text) {
+  const 原 = String(text || '').trim();
+  if (!原 || !无3D词.size) return '';
+  if (无3D词.has(原)) return 原;
+  const 净 = 规整文本(原);
+  return 净 && 无3D词.has(净) ? 净 : '';
+}
+
+/** 取真实 clip：缓存 Promise，同一个片段号只发一次请求（并发调用也不会重复请求）。
+    404 / JSON 解析失败 / tracks 不是数组都返回 null，不抛异常，由调用方提示与回退。 */
 function 取真实片段(编号) {
-  if (片段缓存.has(编号)) return 片段缓存.get(编号);
+  if (片段缓存.has(编号)) {
+    片段缓存命中数++;
+    return 片段缓存.get(编号);
+  }
+  片段请求数++;
   const 请求 = (async () => {
-    try {
-      const r = await fetch(`${片段目录}sign_language_word_${编号}.json`);
-      if (!r.ok) {
-        console.warn('[T1] 片段不存在', 编号, 'HTTP ' + r.status);
-        return null;
-      }
-      return await r.json();
-    } catch (e) {
-      console.warn('[T1] 片段加载失败', 编号, e?.message || e);
+    const clip = await safeFetchJson(`${片段目录}sign_language_word_${编号}.json`);
+    if (!clip) {
+      console.warn('[T5] 片段不可用 sign_language_word_' + 编号);
       return null;
     }
+    if (!Array.isArray(clip.tracks) || !clip.tracks.length) {
+      console.warn('[T5] 片段 JSON 损坏（tracks 不是非空数组） sign_language_word_' + 编号);
+      记错误('片段损坏', new Error('tracks 不是非空数组'), { url: 'sign_language_word_' + 编号 });
+      return null;
+    }
+    return clip;
   })();
   片段缓存.set(编号, 请求);
   return 请求;
 }
+
+/** T6 验收用：当前请求/命中统计 */
+window.__clipStats = () => ({
+  requests: 片段请求数,
+  cacheHits: 片段缓存命中数,
+  cached: 片段缓存.size,
+  wordRequests: 词库请求次数,
+  plays: Array.isArray(window.__播放记录) ? window.__播放记录.length : 0,
+});
 
 /** 舞台还没就绪时等一会儿（模型异步下载），最多 12 秒 */
 function 等舞台(最长 = 12000) {
@@ -202,15 +259,24 @@ function 等舞台(最长 = 12000) {
 }
 
 /** T1：整句精确命中词库且有 3D → 播真实片段；返回 true 表示已走新链路 */
-async function 试播真实词(text) {
+async function 试播真实词(text, 我的请求 = ++处理序号) {
   await 加载真词库();
+  if (我的请求 !== 处理序号) return true;          // 已被更新的输入接管
   const 词 = 精确查真词(text);
   if (!词 || !词.has3d || !词.id) return false;
   const clip = await 取真实片段(词.id);
-  if (!clip || !Array.isArray(clip.tracks) || !clip.tracks.length) return false;
+  if (我的请求 !== 处理序号) return true;
+  if (!clip) {
+    if (我的请求 === 处理序号) {
+      上次真实词缺片段 = 词.word;
+      toast('「' + 词.word + '」暂无 3D 动作');
+    }
+    return false;
+  }
   if (!(await 等舞台())) return false;
+  if (我的请求 !== 处理序号) return true;
   const 时长 = 词.duration > 0 ? 词.duration : (Number(clip.duration) || 0);
-  if (!播放(clip, 时长)) {
+  if (!播放(clip, 时长, 词.word)) {
     console.warn('[T1] playClip 失败（可能骨骼不匹配）', clip.name);
     return false;
   }
@@ -225,7 +291,6 @@ async function 试播真实词(text) {
 /* ---------- 句子 → 词序列（T3：句子表 keywords / 词库最长匹配 → 多段 clip 拼接） ---------- */
 // 句子级 3D 没有烘焙（句子表 has_3d 全为 false），所以一句话按 keywords 拆成词，
 // 每个词取一段真实 clip，按顺序拼成一个多轨 clip 交给 舞台.playClip 一次播完。
-let 句子词序请求 = 0;   // 并发保护：后一次输入接管前一次，避免旧请求把新动作顶掉
 let 切词索引 = null;    // 首字 → 词库 key（长的在前），用于贪心切分
 const 片段帧 = 0.04;    // clips 固定 25fps
 
@@ -276,18 +341,22 @@ function 建切词索引() {
 function 贪心切词(净) {
   建切词索引();
   const 词们 = [];
+  const 未匹配 = [];
   let i = 0;
   while (i < 净.length) {
     const 候选 = (切词索引 && 切词索引.get(净[i])) || [];
     const 命中 = 候选.find((k) => 净.startsWith(k, i));
     if (命中) { 词们.push(命中); i += 命中.length; }
-    else i += 1;
+    else { 未匹配.push(净[i]); i += 1; }
   }
+  上次未匹配字符 = 未匹配;   // T5：告诉用户哪些字没有手语，而不是悄悄吞掉
   return 词们;
 }
 
 /** T3-1：输入文本 → 词条数组（句子表 keywords，或词库最长匹配切分） */
 function 句子转序列(text) {
+  上次序列跳过 = [];
+  上次未匹配字符 = [];
   const 净 = 规整文本(text);
   if (!净) return [];
   const 句 = 找匹配句(净);
@@ -315,20 +384,24 @@ function 片段时长(clip, 词条) {
 async function 拼序列片段(词条数组) {
   const 条目们 = Array.isArray(词条数组) ? 词条数组 : [];
   const 可播 = [];
+  const 跳过 = [];
   for (const 条 of 条目们) {
     const 名 = String((条 && 条.word) || '') || '(空词)';
     if (!条 || !条.has3d || !条.id) {
       console.warn('[T3] 跳过「' + 名 + '」：词库没有 3D 数据');
+      跳过.push(名);
       continue;
     }
     可播.push(条);
   }
-  if (!可播.length) return null;
+  if (!可播.length) {
+    上次序列跳过 = 跳过;
+    return null;
+  }
 
   const clips = await Promise.all(可播.map((条) => 取真实片段(条.id)));
   const 轨表 = new Map();   // type|name → { type, name, times, values }
   const 段们 = [];
-  const 跳过 = [];
   let 累计 = 0;
   for (let i = 0; i < 可播.length; i++) {
     const 条 = 可播[i];
@@ -350,7 +423,10 @@ async function 拼序列片段(词条数组) {
     段们.push({ 词: 条.word, 时长: 段长 });
     累计 += 段长;
   }
-  if (!段们.length) return null;
+  if (!段们.length) {
+    上次序列跳过 = 跳过;
+    return null;
+  }
 
   const 步长表 = { quaternion: 4, vector: 3, number: 1 };
   const tracks = [];
@@ -359,7 +435,10 @@ async function 拼序列片段(词条数组) {
     if (!步长 || !t.times.length || t.values.length !== t.times.length * 步长) continue;
     tracks.push(t);
   }
-  if (!tracks.length) return null;
+  if (!tracks.length) {
+    上次序列跳过 = 跳过;
+    return null;
+  }
 
   const duration = +累计.toFixed(4);
   return {
@@ -371,22 +450,31 @@ async function 拼序列片段(词条数组) {
 }
 
 /** T3：句子/文本 → 词序列 → 播放；返回 true 表示已走 T3 链路（播放失败也算接管过） */
-async function 试播句子序列(text) {
+async function 试播句子序列(text, 我的请求 = ++处理序号) {
   await 加载真词库();
+  if (我的请求 !== 处理序号) return true;
   if (!真词索引 || !真词索引.size) return false;
   const 序列 = 句子转序列(text);
-  if (!序列.length) return false;
-  const 我的请求 = ++句子词序请求;
+  if (!序列.length) {
+    if (上次未匹配字符.length) console.warn('[T5] 这些字没有手语：' + 上次未匹配字符.join(''));
+    return false;
+  }
   const 结果 = await 拼序列片段(序列);
-  if (我的请求 !== 句子词序请求) return true;   // 更新的输入已经接管，别把它的动作顶掉
-  if (!结果) return false;
+  if (我的请求 !== 处理序号) return true;   // 更新的输入已经接管，别把它的动作顶掉
+  if (!结果) {
+    if (上次序列跳过.length && 我的请求 === 处理序号) {
+      toast('暂无 3D 动作：' + 上次序列跳过.slice(0, 4).join('、'));
+    }
+    return false;
+  }
   if (!(await 等舞台())) {
     console.warn('[T3] 舞台未就绪，暂不播序列');
     return false;
   }
+  if (我的请求 !== 处理序号) return true;
   console.log('[T3] words=' + 结果.段们.map((s) => s.词).join(',') + ' duration=' + 结果.duration.toFixed(2));
   console.log('[T3] 段落 ' + 结果.段们.map((s) => s.词 + '=' + s.时长.toFixed(2)).join(' ') + (结果.跳过.length ? ' 跳过=' + 结果.跳过.join(',') : ''));
-  if (!播放(结果.clip, 结果.duration)) {
+  if (!播放(结果.clip, 结果.duration, 结果.段们.map((s) => s.词).join(''))) {
     console.warn('[T3] playClip 失败（可能骨骼不匹配）', 结果.clip.name);
     return false;
   }
@@ -394,6 +482,9 @@ async function 试播句子序列(text) {
   $('#stage').classList.remove('grayed');
   $('#explain').hidden = true;
   window.__上次片段 = 结果.clip;
+  // T5：整句照常播，但把没手语的字/词明确告诉用户，避免「输入了却没反应」的错觉
+  const 漏 = 结果.跳过.concat(上次未匹配字符);
+  if (漏.length) toast('部分内容暂无 3D 动作：' + 漏.slice(0, 5).join('、'));
   return true;
 }
 
@@ -494,7 +585,7 @@ function 渲染自选词(组们) {
     自选.appendChild(组);
   }
   自选.onchange = () => {
-    if (自选.value) 自选词播放(自选.value);
+    if (自选.value) 自选词播放(自选.value).catch((e) => 记错误('自选词播放', e, { word: 自选.value }));
   };
   return { options: 自选.querySelectorAll('option').length, groups: 自选.querySelectorAll('optgroup').length };
 }
@@ -520,22 +611,24 @@ function 回退填充自选词() {
     自选.appendChild(o);
   }
   自选.onchange = () => {
-    if (自选.value) 自选词播放(自选.value);
+    if (自选.value) 自选词播放(自选.value).catch((e) => 记错误('自选词播放', e, { word: 自选.value }));
   };
   return { options: 自选.querySelectorAll('option').length, groups: 自选.querySelectorAll('optgroup').length };
 }
 
 /** 选中自选词：字幕先同步，再走 T1 的真实片段；没有 3D 就提示，不抛错 */
 async function 自选词播放(词) {
+  const 我的请求 = ++处理序号;   // T5：快速连续选词时只播最后一次
   const 字幕 = document.getElementById('subtitle');
   if (字幕) 字幕.textContent = 词;
   let 已播 = false;
   try {
-    已播 = await 试播真实词(词);
+    已播 = await 试播真实词(词, 我的请求);
   } catch (e) {
+    记错误('自选词播放', e);
     console.warn('[T2] 自选词播放失败', e?.message || e);
   }
-  if (!已播) toast('「' + 词 + '」暂时没有可用的手语片段');
+  if (!已播 && 我的请求 === 处理序号) toast('「' + 词 + '」暂无 3D 动作');
   return 已播;
 }
 
@@ -562,12 +655,12 @@ async function 读数据() {
     const r = await fetch('../../句库/句子表.json', { cache: 'no-store' });
     const doc = await r.json();
     句子 = doc.sentences || doc.句子 || [];
-  } catch { 句子 = []; }
+  } catch (e) { 记错误('句子表加载', e); 句子 = []; }
   // 词库（自选词要用）
   try {
     const d = await (await fetch('../../api/动作块列表', { cache: 'no-store' })).json();
     词库 = (d['块'] || []).filter((b) => (b['分类'] || '') === '词');
-  } catch (e) { 词库 = []; }
+  } catch (e) { 记错误('动作块列表加载', e); 词库 = []; }
 
   // 自选词改到 T2 的 填充自选词()：用真实词库按分类分组填充（这里不再动下拉）
 }
@@ -607,15 +700,27 @@ let 播放时长 = 0;
 let 播放中 = false;
 let 倍速 = 1;
 
-function 播放(片段, 时长 = 0) {
+function 播放(片段, 时长 = 0, 词 = '') {
   if (!片段 || !舞台) return false;
-  const r = 舞台.playClip(片段);
+  let r = null;
+  try {
+    r = 舞台.playClip(片段);
+  } catch (e) {
+    记错误('playClip 异常', e, { clip: 片段.name });
+    return false;
+  }
   if (!r || !r.ok) return false;
   播放时长 = Math.max(0.1, Number(时长) || Number(片段.duration) || 1);
   播放起点 = performance.now();
   播放中 = true;
   $('#playBtn').textContent = '❚❚';
   tick();
+  // 验收用记录：最后一条就是「最终播的词/片段」，连切时只应出现最后那个词
+  window.__播放记录 = Array.isArray(window.__播放记录) ? window.__播放记录 : [];
+  window.__播放记录.push({ 词: String(词 || ''), clip: String(片段.name || ''), at: Date.now() });
+  if (window.__播放记录.length > 50) window.__播放记录.shift();
+  // T6：每次播放后输出一次缓存统计
+  console.log('[T6] clipRequests=' + 片段请求数 + ' cacheHits=' + 片段缓存命中数);
   return true;
 }
 
@@ -699,19 +804,34 @@ async function 切词播放(text) {
 }
 
 async function 处理(text) {
+  const 我的请求 = ++处理序号;   // T5：连续快速输入时，只有最后一次的结果允许上屏
+  上次真实词缺片段 = '';
   $('#subtitle').textContent = text;
   // T1：先试真实词库（整句精确匹配），命中就播真实 3D 片段；不中再回退旧链路
   try {
-    if (await 试播真实词(text)) return;
+    if (await 试播真实词(text, 我的请求)) return;
   } catch (e) {
+    记错误('真实词链路', e, { text });
     console.warn('[T1] 新链路出错，回退旧链路', e?.message || e);
+  }
+  if (我的请求 !== 处理序号) return;
+  // T5：词库里有这个词但没有 3D → 明确提示，不白屏
+  const 无3D = 查无3D词(text);
+  if (无3D) {
+    $('#noSign').hidden = false;
+    $('#stage').classList.add('grayed');
+    $('#explain').hidden = true;
+    toast('「' + 无3D + '」暂无 3D 动作，只显示字幕');
+    return;
   }
   // T3：整词没命中 → 按句子表 keywords / 词库最长匹配拆成词序列，拼一段多轨 clip 播
   try {
-    if (await 试播句子序列(text)) return;
+    if (await 试播句子序列(text, 我的请求)) return;
   } catch (e) {
+    记错误('序列链路', e, { text });
     console.warn('[T3] 序列链路出错，回退旧链路', e?.message || e);
   }
+  if (我的请求 !== 处理序号) return;
   const 命中 = 匹配句子(text);
   let 片段 = null;
 
@@ -722,6 +842,7 @@ async function 处理(text) {
     } catch { /* 没有整句动作就往下走 */ }
   }
   if (!片段) 片段 = await 切词播放(text);
+  if (我的请求 !== 处理序号) return;
 
   if (片段) {
     $('#noSign').hidden = true;
@@ -731,12 +852,16 @@ async function 处理(text) {
       $('#explain').hidden = false;
       $('#explain').textContent = 命中.card;
     }
-    播放(片段);
+    播放(片段, 0, (命中 && 命中.text) || text);
   } else {
     $('#noSign').hidden = false;
     $('#stage').classList.add('grayed');
     $('#explain').hidden = true;
-    toast('这句还没有收录手语，只显示字幕');
+    toast(
+      上次真实词缺片段
+        ? '「' + 上次真实词缺片段 + '」暂无 3D 动作，只显示字幕'
+        : '这句还没有收录手语，只显示字幕'
+    );
   }
 }
 
@@ -788,6 +913,8 @@ function 取景适配() {
 window.addEventListener('resize', () => setTimeout(取景适配, 120));
 
 async function 启动() {
+  window.__播放记录 = [];
+  window.__词库请求数 = 0;
   const 主 = localStorage.getItem('惊蛰-主题');
   if (主) document.documentElement.dataset.theme = 主;
   const 号 = localStorage.getItem('惊蛰-字号');
@@ -823,7 +950,16 @@ async function 启动() {
 
 
   // 输入
-  $('#typed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = e.target.value.trim(); if (v) { 处理(v); e.target.value = ''; } } });
+  $('#typed').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const v = e.target.value.trim();
+    if (!v) return;
+    e.target.value = '';
+    处理(v).catch((err) => {
+      记错误('输入处理', err, { text: v });
+      toast('这句暂时处理不了，请换一句');
+    });
+  });
 
 
   // 试播手指动作
@@ -844,7 +980,10 @@ async function 启动() {
         rec = new SR();
         rec.lang = 'zh-CN';
         rec.interimResults = false;
-        rec.onresult = (e) => { const t = e.results[0][0].transcript; if (t) 处理(t); };
+        rec.onresult = (e) => {
+          const t = e.results[0][0].transcript;
+          if (t) 处理(t).catch((err) => 记错误('语音输入处理', err, { text: t }));
+        };
         rec.onend = () => { rec = null; talk.textContent = '按住说话'; };
         rec.onerror = () => toast('没听清，试试打字或自选词');
         rec.start();

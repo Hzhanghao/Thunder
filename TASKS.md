@@ -22,11 +22,11 @@
 - 做法：轮盘 items 改为词库真实词（按分类取样），选中即播 clip；播放状态/标题同步。
 - 验收：轮盘项都是真实词；切换「爱」→ 3D 播放；无 3D 的词给出提示。
 
-## T5 容错与边界
+## T5 ✅（2026-12-12 00:34 完成，已验证）容错与边界
 - 做法：词库文件缺失 / 词无 has3d / clip 404 / JSON 损坏 / 大文件 20 个连续播放。
 - 验收：每种情况都有 toast 提示、页面不白屏、控制台无未捕获异常。
 
-## T6 索引与性能
+## T6 ✅（2026-12-12 00:34 完成，已验证）索引与性能
 - 做法：词库 1419 条只在启动时解析一次并缓存（Map: word→{id,has3d,duration}）；clip 加载加内存缓存，切换不重复请求。
 - 验收：连续切 10 个词，网络面板无重复 clip 请求；切词响应 < 300ms（本机）。
 
@@ -43,4 +43,10 @@
 - T3 ✅ 00:16：[T3] words=你,好 duration=4.00；「你好」进度 0→4.0/4.0(100%)；无 3D 词自动跳过；证据 D:\NIGHT_ARTIFACTS\t3-verified.png；网页/站/demo.js +181 行。
 
 - T4 ✅ 00:20：轮盘 items=60（真实词，分类轮换）、__learnIndex.size=1358；切「爱」→ 当前词「爱」、提示「时长 2.1s」、[T4] clip sign_language_word_00000115 2.12；新增 网页/站/learn-data.js + 改 学习.html 内联脚本；证据 D:\NIGHT_ARTIFACTS\t4-verified.png。
+
+- T5 ✅ 00:34：新增 网页/站/请求.js（safeFetchJson 8s 超时 + window.__nightErrors + ?broken=1/parse 测试开关默认关闭）；demo.js/learn-data.js 接统一入口，缺 id/非法 id/has3d:false 跳过、clip 404/坏 JSON 提示「暂无 3D 动作」、连切序号丢弃旧结果。演示页「不存在的词啊啊」toast 提示且 errors=0；坏 JSON clip「在」提示「暂无 3D 动作」；学习页 clip 404/坏 tracks → hint「暂无 3D 动作」后仍可正常选「北」；20 连续播放 errors=0；证据 D:\NIGHT_ARTIFACTS\verify-t5-t6\。
+- T6 ✅ 00:34：clip 内存缓存命中（爱二次输入 requests=1/cacheHits=1，performance.getEntriesByName=1，network 仅 1 次）；词库两页各只请求 1 次，__词库索引.size=1613、__learnIndex.size=1358；demo.js 每次播放输出 [T6] clipRequests=1 cacheHits=1；证据 D:\NIGHT_ARTIFACTS\t5-t6.png。
+
+
+- T5/T6 ✅ 00:36：新增 网页/站/请求.js（safeFetchJson 8s 超时、window.__nightErrors、?broken=1 开关默认关）；demo.js/learn-data.js 加严格 id 校验、坏 tracks/404 处理、连切序号保护、[T6] clipRequests/cacheHits 统计。验证：重复播「爱」clip 请求 1 次；「不存在的词啊啊」提示且 errors=0 不白屏；?broken=1 演示页回退 options=3、学习页回退 items=10/词「你好」。
 
