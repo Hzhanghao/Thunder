@@ -230,44 +230,30 @@ export class 技术字 {
 
   画填充(字, 视图, 进度, 序号, 总数) {
     const ctx = this.ctx;
-    const lead = 总数 > 1 ? 序号 / (总数 - 1) : 0;
-    const art = 字.实心;
-    const left = Math.floor(art.left * this.dpr);
-    const top = Math.floor(art.top * this.dpr);
-    const w = art.img.width + 2;
-    const h = art.img.height + 2;
-    const fill = Math.min(1, Math.max(0, (进度 - 0.24 - 0.28 * lead) / 0.48));
-    const rects = [];
-    for (const band of 视图.bands) {
-      const t = Math.min(1, Math.max(0, (fill - 0.3 * band.order) / 0.4));
-      const amount = t * t * (3 - 2 * t);
-      if (amount <= 0) continue;
-      const span = (band.y1 - band.y0) * amount;
-      const y0 = Math.round((band.up ? band.y1 - span : band.y0) * this.dpr);
-      const y1 = Math.round((band.up ? band.y1 : band.y0 + span) * this.dpr);
-      if (y1 > y0) rects.push([y0, y1 - y0]);
-    }
-    const outline = Math.min(1, Math.max(0, (进度 - (0.08 + 0.2 * lead)) / (0.14))); 
-    if (outline > 0.001) {
+    const p = Math.min(1, Math.max(0, (进度 - 0.12) / 0.62));   // 0.12→0.74 之间完成横扫
+    const eased = p * p * (3 - 2 * p);
+    const 前沿 = 视图.left + (视图.right - 视图.left) * eased;
+    const 宽 = 字.盒.x2 - 字.盒.x1;
+    const 可见 = Math.min(宽, Math.max(0, 前沿 - 字.盒.x1));
+    const pad = 4;
+    const top = Math.round((字.盒.y1 - pad) * this.dpr);
+    const h = Math.round((字.盒.y2 - 字.盒.y1 + pad * 2) * this.dpr);
+    // 未填充部分：虚线轮廓
+    ctx.globalAlpha = 0.9;
+    ctx.drawImage(字.虚线.img, Math.round(字.虚线.left * this.dpr), Math.round(字.虚线.top * this.dpr));
+    // 已填充部分：从左往右裁剪实心字
+    if (可见 > 0.5) {
       ctx.save();
       ctx.beginPath();
-      ctx.rect(left - 2, top - 2, w + 2, h + 2);
-      for (const [y, span] of rects) ctx.rect(left - 2, y, w + 2, span);
-      ctx.clip('evenodd');
-      ctx.globalAlpha = outline;
-      ctx.drawImage(字.虚线.img, Math.round(字.虚线.left * this.dpr), Math.round(字.虚线.top * this.dpr));
-      ctx.restore();
-    }
-    if (rects.length) {
-      ctx.save();
-      ctx.beginPath();
-      for (const [y, span] of rects) ctx.rect(left - 2, y, w + 2, span);
+      ctx.rect(Math.round((字.盒.x1 - pad) * this.dpr), top, Math.round((可见 + pad * 2) * this.dpr), h);
       ctx.clip();
-      ctx.drawImage(art.img, Math.round(art.left * this.dpr), Math.round(art.top * this.dpr));
+      ctx.globalAlpha = 1;
+      ctx.drawImage(字.实心.img, Math.round(字.实心.left * this.dpr), Math.round(字.实心.top * this.dpr));
       ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
+
 
   画线性(字, base, 进度, 序号, 总数) {
     const ctx = this.ctx;
