@@ -24,6 +24,7 @@ function 切换主题(ev) {
   const 应用 = () => {
     document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
+    更新图标();
     if (液态 && !液态.已停) {
       if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
     }
@@ -307,6 +308,7 @@ function 启动() {
       document.getElementById('gateTitle').classList.add('tech-on');
     }
   } catch (e) { console.warn('技术字启动失败', e); }
+  更新图标();
   setTimeout(() => $('#gate').classList.add('ready'), 80);
 
   // 按钮绑定
@@ -403,6 +405,15 @@ function 播放黑幕过渡(回稳) {
     setTimeout(() => 幕.remove(), 1100);
     回稳 && 回稳();
   }, 1350);
+}
+
+
+/** 图标随主题切换：深色=黑底白条，浅色=反色 */
+function 更新图标() {
+  const link = document.getElementById('favicon');
+  if (!link) return;
+  const 暗 = document.documentElement.dataset.theme === 'dark';
+  link.href = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
 }
 
 function 进入站点() {

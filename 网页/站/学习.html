@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>手语学习 · 惊蛰</title>
 <meta name="description" content="惊蛰手语学习：左侧弧形轮盘选词，右侧三维手语演示。">
-<link rel="icon" href="assets/icon-light.png" sizes="512x512">
-<link rel="icon" href="assets/icon-dark.png" sizes="512x512" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="option-wheel.css">
 <script type="importmap">
@@ -18,6 +16,8 @@
   }
 }
 </script>
+  <link rel="icon" id="favicon" href="assets/icon-dark.png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/icon-dark.png">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
@@ -90,13 +90,22 @@ if (存字号) 根.dataset.size = 存字号;
 const 存语言 = localStorage.getItem('语言');
 if (存语言) 根.dataset.lang = 存语言;
 
+
+/** 图标随主题切换：深色=黑底白条，浅色=反色 */
+function 更新图标() {
+  const link = document.getElementById('favicon');
+  if (!link) return;
+  const 暗 = document.documentElement.dataset.theme === 'dark';
+  link.href = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
+}
+
 function 刷新按钮() {
   $('#sizeBtn').textContent = 根.dataset.size === 'large' ? 'A+' : 根.dataset.size === 'senior' ? 'A++' : 'A';
   $('#langBtn').textContent = 根.dataset.lang === 'en' ? '中' : 'EN';
 }
 function 切主题() {
   const 下一个 = 根.dataset.theme === 'dark' ? 'light' : 'dark';
-  const 切 = () => { 根.dataset.theme = 下一个; localStorage.setItem('主题', 下一个); 舞台?.背景色?.(); 轮盘?.设置主题?.(下一个 === 'dark'); };
+  const 切 = () => { 根.dataset.theme = 下一个; localStorage.setItem('主题', 下一个); 舞台?.背景色?.(); 轮盘?.设置主题?.(下一个 === 'dark'); 更新图标(); };
   if (document.startViewTransition) document.startViewTransition(切); else 切();
 }
 function 切字号() {
@@ -114,6 +123,7 @@ $('#themeBtn').onclick = 切主题;
 $('#sizeBtn').onclick = 切字号;
 $('#langBtn').onclick = 切语言;
 刷新按钮();
+更新图标();
 
 /* ---------- toast ---------- */
 let toastTimer = 0;
