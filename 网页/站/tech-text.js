@@ -57,6 +57,9 @@ export class 技术字 {
     this.入场时钟 = 0;
     this.入场开始 = performance.now();
     this.入场中 = this.设.intro !== 'none';
+    this.扫掠钟 = 0;
+    this.镜头 = { x: 0, y: 0 };
+    this.出现 = 0;   // 扫掠存在感 0→1
 
     this.绑定();
     this.调整();
@@ -88,6 +91,9 @@ export class 技术字 {
     this.入场时钟 = 0;
     this.入场开始 = performance.now();
     this.入场中 = this.设.intro !== 'none';
+    this.扫掠钟 = 0;
+    this.镜头 = { x: 0, y: 0 };
+    this.出现 = 0;   // 扫掠存在感 0→1
   }
 
   量字(size) {
@@ -378,13 +384,30 @@ export class 技术字 {
     const base = this.布局(ink);
     const ctx = this.ctx;
 
-    // 悬停判定 + 平滑过渡
+    // 悬停判定
     const 命中 = this.指针.在内 ? this.在字上(this.指针.x, this.指针.y) : -1;
     if (命中 !== this.停留) this.停留 = 命中;
-    this.停留过渡 = approach(this.停留过渡, 命中 >= 0 ? 1 : 0, dt, 0.1);
+
+    // 自动扫掠：鼠标不在文字上时，镜头从左到右巡回
+    const 自动 = this.设.sweep && 命中 < 0 && !this.入场中;
+    if (自动) this.扫掠钟 += dt * this.设.sweepSpeed;
+    this.出现 = approach(this.出现, 自动 ? 1 : 0, dt, 0.25);
+    if (自动) {
+      const t = 0.5 - 0.5 * Math.cos(this.扫掠钟 * Math.PI * 2 * 0.5);
+      this.镜头.x = base.left + (base.right - base.left) * t;
+      this.镜头.y = (base.baseline || 0);
+    }
 
     this.字们.forEach((g, i) => {
-      const 目标 = i === 命中 ? 1 : 0;
+      let 目标 = i === 命中 ? 1 : 0;
+      if (自动) {
+        // 镜头附近的字才变虚线，形成扫过的感觉
+        const cx = (g.盒.x1 + g.盒.x2) / 2;
+        const 距 = Math.abs(cx - this.镜头.x) / Math.max(80, this.设.reach);
+        // 镜头扫过时整字干净地变成虚线（而不是半透明混叠）
+        const t = Math.min(1, Math.max(0, (1.15 - 距) / 0.55));
+        目标 = Math.max(目标, t * t * (3 - 2 * t) * this.出现);
+      }
       g.轮廓 = approach(g.轮廓, 目标, dt, 0.09);
       if (Math.abs(g.轮廓 - 目标) < 0.002) g.轮廓 = 目标;
     });
@@ -403,6 +426,31 @@ export class 技术字 {
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, this.画布.width, this.画布.height);
+
+    // 扫掠时显示度量参考线
+    if (this.设.guides && this.出现 > 0.02 && !this.入场中) {
+      const a = this.出现 * 0.5;
+      const ctx0 = this.ctx;
+      ctx0.save();
+      ctx0.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      ctx0.strokeStyle = accent;
+      ctx0.fillStyle = accent;
+      ctx0.lineWidth = 1 / this.dpr;
+      ctx0.font = '10px ui-monospace, Menlo, Consolas, monospace';
+      ctx0.textBaseline = 'middle';
+      (base.lines || []).forEach((ln) => {
+        const y = Math.round(ln.y) + 0.5;
+        ctx0.globalAlpha = a * 0.35;
+        ctx0.beginPath();
+        ctx0.moveTo(base.left - 24, y);
+        ctx0.lineTo(base.right + 24, y);
+        ctx0.stroke();
+        ctx0.globalAlpha = a * 0.6;
+        ctx0.fillText(ln.label, base.right + 30, ln.y);
+      });
+      ctx0.globalAlpha = 1;
+      ctx0.restore();
+    }
 
     // 入场：默认线性（逐字从下方向上顶出）；也支持 assemble 像素拼装
     if (this.入场中) {
