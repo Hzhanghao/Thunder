@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#0F0F0F">
 <link rel="stylesheet" href="common.css">
 <link rel="stylesheet" href="demo.css">
+  <link rel="icon" href="assets/icon-light.png" sizes="512x512">
+  <link rel="icon" href="assets/icon-dark.png" sizes="512x512" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/icon-light.png">
 </head>
 <body class="demo-page">
 
@@ -51,13 +54,12 @@
     </div>
 
     <!-- 字幕 + 解释 -->
-    <div class="readout">
-      <p class="subtitle" id="subtitle">点一张话题卡，或者按下说话</p>
-      <div class="explain" id="explain" hidden></div>
     </div>
   </section>
 
   <section class="controls">
+    <p class="subtitle" id="subtitle">点一张话题卡，或者按下说话</p>
+    <div class="explain" id="explain" hidden></div>
     <div class="input-row">
       <input class="input" id="typed" type="text" placeholder="在这里输入一句话，回车确认" aria-label="输入一句话">
       <select class="input self-pick" id="自选词" aria-label="自选词"></select>

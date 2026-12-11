@@ -93,7 +93,6 @@
   padding:8px 0 10px !important; overflow:hidden !important}
 .stage-wrap{min-height:0 !important; height:100% !important; display:flex !important;
   flex-direction:column !important; gap:8px !important; margin:0 !important}
-.stage{flex:1 1 auto !important; height:auto !important; min-height:0 !important}
 .readout{flex:0 0 auto !important; margin-top:auto !important}
 .controls{display:flex !important; flex-direction:column !important; gap:8px !important; margin:0 !important}
 
@@ -101,7 +100,6 @@
 /* ===== 最终：三行 grid（舞台 / 字幕 / 输入），舞台占满剩余，输入紧贴 ===== */
 .demo-main{grid-template-rows:minmax(0,1fr) auto auto !important; row-gap:8px !important}
 .stage-wrap{display:contents !important}
-.stage{grid-row:1 !important; min-height:0 !important; height:100% !important}
 .readout{grid-row:2 !important; margin:0 !important}
 .controls{grid-row:3 !important; margin:0 !important}
 
@@ -109,3 +107,12 @@
 /* 让内容从固定导航下方开始（避免舞台顶到导航下） */
 .demo-main{height:calc(100vh - var(--nav-h)) !important; margin-top:var(--nav-h) !important;
   padding-top:8px !important; box-sizing:border-box}
+
+
+/* ===== 最终：两行（舞台 / 字幕+输入），中间无空白 ===== */
+.demo-main{display:grid !important; grid-template-rows:minmax(0,1fr) auto !important;
+  height:calc(100vh - var(--nav-h)) !important; margin-top:var(--nav-h) !important;
+  padding:8px 0 10px !important; gap:10px !important; overflow:hidden !important; box-sizing:border-box}
+.stage-wrap{display:block !important; min-height:0 !important; height:auto !important; margin:0 !important}
+.controls{display:flex !important; flex-direction:column !important; gap:8px !important; margin:0 !important}
+.subtitle{margin:0 !important}

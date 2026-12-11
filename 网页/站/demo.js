@@ -275,14 +275,19 @@ async function 处理(text) {
 
 /* ---------- 启动 ---------- */
 
-/** 一屏布局：把剩余高度全部给舞台，避免中间留白（模板里 flex 在某些浏览器不生效） */
+/** 一屏：舞台高度 = 主区高度 - 控件区高度 - 间距（显式设置，不依赖 CSS 弹性） */
 function 适配一屏() {
-  const 包 = document.querySelector('.stage-wrap');
+  const 主 = document.querySelector('.demo-main');
   const 台 = document.querySelector('.stage');
-  const 读 = document.querySelector('.readout');
-  if (!包 || !台 || !读) return;
-  const 可用 = 包.clientHeight - 读.offsetHeight - 8;
-  if (可用 > 160) 台.style.height = 可用 + 'px';
+  const 控 = document.querySelector('.controls');
+  if (!主 || !台 || !控) return;
+  const 高 = 主.clientHeight - 控.offsetHeight - 20;
+  if (高 > 180) 台.style.height = 高 + 'px';
+}
+window.addEventListener('resize', 适配一屏);
+if (window.ResizeObserver) {
+  const 控 = document.querySelector('.controls');
+  if (控) new ResizeObserver(适配一屏).observe(控);
 }
 window.addEventListener('resize', 适配一屏);
 
@@ -377,8 +382,7 @@ async function 启动() {
   await 读数据();
   await 启动舞台();
   适配一屏();
-  setTimeout(适配一屏, 300);
-  setTimeout(适配一屏, 1200);
+  [80, 300, 800, 1600].forEach((ms) => setTimeout(适配一屏, ms));
 }
 
 启动().catch((e) => {
