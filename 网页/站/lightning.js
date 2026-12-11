@@ -514,24 +514,14 @@ export class 闪电背景 {
   }
 
   设置主题(暗) {
-    this.设置.lightMode = !暗;
-    if (暗) {
-      // 深色：完全按用户给定的默认参数
-      this.设置.color = '#3f445f';
-      this.设置.size = 0.75;
-      this.设置.thickness = 1.35;
-      this.设置.glow = 1;
-      this.设置.intensity = 1;
-      this.设置.opacity = 1;
-    } else {
-      // 浅色：墨蓝 + 更高强度，白底上清晰
-      this.设置.color = '#2b3350';
-      this.设置.size = 0.42;
-      this.设置.thickness = 1.7;
-      this.设置.glow = 1.25;
-      this.设置.intensity = 2.2;
-      this.设置.opacity = 0.95;
-    }
+    // 开屏统一：不区分主题，固定使用深色那套粗亮参数
+    this.设置.lightMode = false;
+    this.设置.color = '#3f445f';
+    this.设置.size = 0.75;
+    this.设置.thickness = 1.35;
+    this.设置.glow = 1;
+    this.设置.intensity = 1;
+    this.设置.opacity = 1;
     this.画(performance.now());
     this.唤醒();
   }

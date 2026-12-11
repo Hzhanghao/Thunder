@@ -395,3 +395,10 @@ a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent
 .gate-title .tech-text,[data-tech] .tech-text{user-select:none}
 
 .logo-img{width:18px;height:18px;border-radius:5px;display:block}
+
+
+/* 开屏固定深色（不区分深浅色主题），保证雷的观感统一 */
+.gate{background:#08080A !important}
+.gate, .gate p, .gate h1, .gate span{color:#F2F2F2 !important}
+.gate .tbtn{border-color:rgba(255,255,255,.22) !important;color:#F2F2F2 !important;background:transparent !important}
+.gate .tbtn:hover{background:rgba(255,255,255,.12) !important}
