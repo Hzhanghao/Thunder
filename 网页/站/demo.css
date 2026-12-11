@@ -2,11 +2,10 @@
 .demo-page{--stage-bg:#15161A}
 [data-theme="light"] .demo-page{--stage-bg:#FFFFFF}
 .demo-page .nav{position:fixed}
-.demo-main{padding-top:calc(var(--nav-h) + 18px);min-height:100vh;display:flex;flex-direction:column;gap:clamp(14px,2vh,22px);display:flex;flex-direction:column;gap:8px;
-  width:min(1180px,calc(100% - 2*clamp(14px,3vw,36px)));margin-inline:auto;padding-bottom:clamp(20px,4vh,44px)}
+.demo-main{padding-top:calc(var(--nav-h) + 8px);min-height:100vh;display:flex;flex-direction:column;gap:10px;display:flex;flex-direction:column;gap:8px;
+  width:min(1180px,calc(100% - 2*clamp(14px,3vw,36px)));margin-inline:auto;padding-bottom:10px}
 
 .stage-wrap{display:block;margin-bottom:10px}
-.stage{height:clamp(340px,56vh,620px)}
 /* 人物背景与主题相反 */
 .stage canvas{width:100%;height:100%}
 
@@ -72,8 +71,7 @@
 
 @media (max-width:760px){
   .demo-main{padding-top:calc(var(--nav-h) + 12px)}
-  .stage{height:clamp(300px,46vh,460px)}
-  .player{gap:6px;padding:6px 10px}
+    .player{gap:6px;padding:6px 10px}
   .ptime{display:none}
 }
 
@@ -81,10 +79,28 @@
 
 
 /* ===== 新输入区：文本框 + 自选词 ===== */
-.controls{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
+.controls{display:flex;flex-direction:column;gap:8px}
 .input-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .input-row .input{flex:1;min-width:240px}
 .self-pick{min-width:220px;max-width:320px}
 
 /* 舞台恢复原本正常高度 */
-.stage{height:clamp(340px,56vh,620px) !important}
+
+
+/* ===== 一屏布局（grid：舞台吃掉剩余高度，输入框紧贴其下）===== */
+.demo-main{display:grid !important; grid-template-rows:minmax(0,1fr) auto !important;
+  height:calc(100vh - var(--nav-h)) !important; gap:10px !important;
+  padding:8px 0 10px !important; overflow:hidden !important}
+.stage-wrap{min-height:0 !important; height:100% !important; display:flex !important;
+  flex-direction:column !important; gap:8px !important; margin:0 !important}
+.stage{flex:1 1 auto !important; height:auto !important; min-height:0 !important}
+.readout{flex:0 0 auto !important; margin-top:auto !important}
+.controls{display:flex !important; flex-direction:column !important; gap:8px !important; margin:0 !important}
+
+
+/* ===== 最终：三行 grid（舞台 / 字幕 / 输入），舞台占满剩余，输入紧贴 ===== */
+.demo-main{grid-template-rows:minmax(0,1fr) auto auto !important; row-gap:8px !important}
+.stage-wrap{display:contents !important}
+.stage{grid-row:1 !important; min-height:0 !important; height:100% !important}
+.readout{grid-row:2 !important; margin:0 !important}
+.controls{grid-row:3 !important; margin:0 !important}
