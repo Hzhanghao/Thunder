@@ -97,36 +97,24 @@ async function 读数据() {
     const doc = await r.json();
     句子 = doc.sentences || doc.句子 || [];
   } catch { 句子 = []; }
-  卡组 = [];
-  句子.slice(0, 6).forEach((s, i) => 卡组.push({ id: s.id, text: s.text, group: s.group || '' }));
-
-  // 话题卡
-  const chips = $('#chips');
-  chips.innerHTML = '';
-  const 分组 = new Map();
-  句子.forEach((s) => { if (!分组.has(s.group)) 分组.set(s.group, []); 分组.get(s.group).push(s); });
-  [...分组.keys()].slice(0, 6).forEach((g, i) => {
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.textContent = `${i + 1}　${g}`;
-    b.onclick = () => { $$('.chip').forEach((c) => c.classList.remove('on')); b.classList.add('on'); 播组(g); };
-    chips.appendChild(b);
-  });
-
-  // 手动选句
-  const sel = $('#manual');
-  句子.forEach((s) => {
-    const o = document.createElement('option');
-    o.value = s.text;
-    o.textContent = `${s.id} ${s.text}`;
-    sel.appendChild(o);
-  });
-  sel.onchange = () => { if (sel.value) 处理(sel.value); };
-
+  // 词库（自选词要用）
   try {
     const d = await (await fetch('../../api/动作块列表', { cache: 'no-store' })).json();
     词库 = (d['块'] || []).filter((b) => (b['分类'] || '') === '词');
-  } catch { 词库 = []; }
+  } catch (e) { 词库 = []; }
+
+  // 自选词：优先词库，没有就用句子表
+  const 自选 = document.getElementById('自选词');
+  if (自选) {
+    自选.innerHTML = '<option value="">自选词（选一个直接播）</option>';
+    const 列表 = 词库.length ? 词库.map((w) => w['名称']) : 句子.map((x) => x.text);
+    列表.forEach((名) => {
+      const o = document.createElement('option');
+      o.value = 名; o.textContent = 名;
+      自选.appendChild(o);
+    });
+    自选.onchange = () => { if (自选.value) 处理(自选.value); };
+  }
 }
 
 function 播组(group) {
@@ -249,7 +237,6 @@ async function 切词播放(text) {
     const hit = 名.find((n) => text.startsWith(n, i));
     if (hit) { 序.push(hit); i += hit.length; } else i += 1;
   }
-  $('#echo').innerHTML = 序.length ? '切词：<b>' + 序.join(' / ') + '</b>' : '切词：没有匹配到已收录的词';
   if (!序.length) return null;
   const 数据 = await 取词数据(序);
   if (!数据) return null;
@@ -333,44 +320,12 @@ async function 启动() {
   };
   $('#replayBtn').onclick = () => { if (window.__上次片段) 播放(window.__上次片段); else toast('还没有可重播的内容'); };
 
-  // 说话按钮（浏览器语音识别）
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const talk = $('#talk');
-  if (SR) {
-    let rec = null;
-    talk.onclick = () => {
-      if (rec) { rec.stop(); rec = null; talk.classList.remove('rec'); talk.textContent = '按住说话'; return; }
-      rec = new SR();
-      rec.lang = 'zh-CN';
-      rec.interimResults = false;
-      rec.onresult = (e) => { const t = e.results[0][0].transcript; if (t) 处理(t); };
-      rec.onend = () => { rec = null; talk.classList.remove('rec'); talk.textContent = '按住说话'; };
-      rec.onerror = () => toast('没听清，试试点话题卡或输入文字');
-      rec.start();
-      talk.classList.add('rec');
-      talk.textContent = '正在听…点一下结束';
-    };
-  } else {
-    talk.onclick = () => toast('这个浏览器不支持语音识别，请用输入框');
-    talk.disabled = true;
-  }
 
   // 输入
   $('#typed').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = e.target.value.trim(); if (v) { 处理(v); e.target.value = ''; } } });
 
-  // 上报缺词
-  $('#report').onclick = () => {
-    const t = $('#subtitle').textContent.trim();
-    try {
-      const arr = JSON.parse(localStorage.getItem('missingReports') || '[]');
-      arr.push({ text: t, at: new Date().toISOString() });
-      localStorage.setItem('missingReports', JSON.stringify(arr));
-    } catch { /* 忽略 */ }
-    toast('已记录：' + t);
-  };
 
   // 试播手指动作
-  $('#testClip').onclick = () => { 舞台?.playTestClip(); toast('试播手指开合'); };
 
   // 对准手 / 跟随手
   $('#arrange').onclick = () => { 舞台?.对准左手?.(); toast('镜头对准左手'); };
