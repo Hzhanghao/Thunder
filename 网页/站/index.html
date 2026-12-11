@@ -31,12 +31,6 @@
     </div>
 
     <div class="gate-bottom">
-      <p class="gate-hint" data-g>拖动鼠标，雷电会跟着你走</p>
-      <button class="enter-btn" id="enterBtn" data-g>
-        <span class="enter-ring"></span>
-        <span class="enter-label">开始使用 / Enter</span>
-      </button>
-      <p class="gate-meta" data-g>手语翻译 · 手语学习 · 三维呈现</p>
     </div>
   </div>
 </div>
@@ -64,10 +58,28 @@
   <main id="top">
 
     <!-- 两个入口 -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow reveal">它是什么</p>
+        <h2 class="hero-title reveal">让声音<br><em>看得见</em></h2>
+        <p class="hero-sub reveal">实时字幕、三维手语与解释卡同步呈现。听不到的部分，用眼睛补上。</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-solid" href="#entries">开始使用</a>
+          <a class="btn btn-ghost" href="#about">关于惊蛰</a>
+          <a class="btn btn-ghost" href="#about-us">关于我们</a>
+        </div>
+      </div>
+      <div class="hero-marquee" aria-hidden="true">
+        <span>实时字幕</span><i>·</i><span>三维手语</span><i>·</i><span>缺词不臆造</span><i>·</i><span>指语拼写</span><i>·</i>
+        <span>实时字幕</span><i>·</i><span>三维手语</span><i>·</i><span>缺词不臆造</span><i>·</i><span>指语拼写</span><i>·</i>
+      </div>
+    </section>
+
+    <!-- 首屏 -->
     <section class="entries home-first" id="entries">
       <div class="wrap">
-        <p class="eyebrow reveal">惊蛰 · 手语辅助</p>
-        <h3 class="sec-title reveal home-title">选择你要去的地方</h3>
+        <p class="eyebrow reveal">开始使用</p>
+        <h3 class="sec-title reveal home-title">从这里开始</h3>
         <div class="entry-grid">
           <a class="entry-card reveal" href="演示.html" data-zoom>
             <div class="entry-num">01</div>
@@ -89,24 +101,8 @@
       </div>
     </section>
 
-    <!-- 首屏 -->
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow reveal">它是什么</p>
-        <h2 class="hero-title reveal">让声音<br><em>看得见</em></h2>
-        <p class="hero-sub reveal">实时字幕、三维手语与解释卡同步呈现。听不到的部分，用眼睛补上。</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-solid" href="#entries">看看它能做什么</a>
-          <a class="btn btn-ghost" href="#about">关于惊蛰</a>
-        </div>
-      </div>
-      <div class="hero-marquee" aria-hidden="true">
-        <span>实时字幕</span><i>·</i><span>三维手语</span><i>·</i><span>缺词不臆造</span><i>·</i><span>指语拼写</span><i>·</i>
-        <span>实时字幕</span><i>·</i><span>三维手语</span><i>·</i><span>缺词不臆造</span><i>·</i><span>指语拼写</span><i>·</i>
-      </div>
-    </section>
-
     <!-- 三块能力 -->
+    <!-- 暂按用户要求隐藏，恢复时去掉注释即可
     <section class="abilities">
       <div class="wrap">
         <p class="eyebrow reveal">它做什么</p>
@@ -130,6 +126,7 @@
         </div>
       </div>
     </section>
+    -->
 
     <!-- 关于：文字逐渐浮起 -->
     <section class="about" id="about">
@@ -147,6 +144,7 @@
     </section>
 
     <!-- 数据带 -->
+    <!-- 暂按用户要求隐藏，恢复时去掉注释即可
     <section class="stats">
       <div class="wrap">
         <div class="stat-grid">
@@ -157,13 +155,15 @@
         </div>
       </div>
     </section>
+    -->
 
     <!-- 页脚 / 联系 -->
-    <footer class="footer" id="contact">
+    <footer class="footer" id="about-us">
       <div class="wrap">
         <div class="foot-top">
           <div>
-            <p class="foot-brand">惊蛰</p>
+            <h3 class="sec-title" style="margin:0 0 8px">关于我们</h3>
+          <p class="foot-brand">惊蛰</p>
             <p class="foot-en">Thunder in the Night</p>
           </div>
           <div class="foot-cols">

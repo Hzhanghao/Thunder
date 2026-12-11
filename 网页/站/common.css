@@ -203,7 +203,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 .gate.ready [data-g]{animation:gateIn .9s var(--ease) both}
 .gate.ready [data-g]:nth-child(1){animation-delay:.05s}
 @keyframes gateIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.reveal{opacity:.04;transform:translateY(30px);filter:blur(18px);transition:opacity 1.12s var(--ease),transform 1.12s var(--ease),filter 1.12s var(--ease);transition-delay:calc(var(--d,0) * 120ms)}
+.reveal{opacity:.04;transform:translateY(45px);filter:blur(18px);transition:opacity 1.12s var(--ease),transform 1.12s var(--ease),filter 1.12s var(--ease);transition-delay:calc(var(--d,0) * 120ms)}
 .reveal.in{opacity:1;transform:none;filter:blur(0)}
 
 @media (max-width:900px){
@@ -340,3 +340,23 @@ section{padding:clamp(72px,11vh,140px) 0}
 
 /* 开屏：纯黑底，闪电完全交给组件着色器 */
 .gate{background:#000}
+
+
+/* 进站黑幕：1.35s 纯黑 → 2s 淡出 */
+.curtain{position:fixed;inset:0;z-index:70;background:#000;opacity:1;pointer-events:none;
+  transition:opacity 2s linear}
+.curtain--out{opacity:0}
+
+/* 两张入口卡：默认小、悬停放大 2.2 倍 */
+.entry-grid{align-items:center}
+.entry-card{transform:scale(.86);transform-origin:center;transition:transform .45s var(--ease),background .3s,box-shadow .3s;
+  position:relative;z-index:1}
+.entry-card:hover{transform:scale(2.2);z-index:30;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.entry-grid{min-height:clamp(260px,38vh,420px)}
+
+
+/* 卡片默认更紧凑（hover 时再放大 2.2 倍） */
+.entries.home-first .entry-grid{max-width:900px;margin-inline:auto}
+.entry-card{min-height:clamp(170px,24vh,240px) !important;padding:clamp(16px,2vw,26px)}
+.entry-card .entry-body h4{font-size:clamp(22px,2.6vw,34px)}
+.entry-card .entry-body p{font-size:calc(13px*var(--fs))}

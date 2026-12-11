@@ -310,7 +310,6 @@ function 启动() {
 
   // 进入站点：整屏可点 + 键盘 Enter（绑定前置，避免其他报错影响）
   const 进站 = () => 进入站点();
-  document.getElementById('enterBtn').addEventListener('click', 进站);
   addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !document.getElementById('gate').dataset.enter) 进站();
   });
@@ -384,6 +383,19 @@ function 启动() {
   });
 }
 
+
+/** 黑幕：先纯黑 1.35 秒，再用 2 秒淡入「让声音看得见」 */
+function 播放黑幕过渡(回稳) {
+  const 幕 = document.createElement('div');
+  幕.className = 'curtain';
+  document.body.appendChild(幕);
+  setTimeout(() => {
+    幕.classList.add('curtain--out');       // 2s 淡出
+    setTimeout(() => 幕.remove(), 2100);
+    回稳 && 回稳();
+  }, 1350);
+}
+
 function 进入站点() {
   window.__entered = (window.__entered || 0) + 1;
   const gate = $('#gate');
@@ -409,6 +421,7 @@ function 进入站点() {
     });
     window.__reveal?.检查?.();
   });
+  播放黑幕过渡(() => window.__reveal?.检查?.());
   toast('欢迎来到惊蛰');
   document.body.classList.add('page-ready');
   site.setAttribute('aria-hidden', 'false');
