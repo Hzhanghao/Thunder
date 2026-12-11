@@ -10,7 +10,7 @@
     '.foot-brand', '.learn-main h1', '.sec-h', '.gate-title',
   ].join(',').replace(',em', '');
 
-  const 最大 = 1.4;
+  const 最大 = 1.0;   // 按要求取消悬停放大
   const 过渡上 = 'transform .18s cubic-bezier(.22,.61,.36,1)';
   const 过渡回 = 'transform .3s cubic-bezier(.22,.61,.36,1)';
 

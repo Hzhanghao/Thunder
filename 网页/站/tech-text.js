@@ -171,7 +171,7 @@ export class 技术字 {
       const d = x < g.盒.x1 ? g.盒.x1 - x : x > g.盒.x2 ? x - g.盒.x2 : 0;
       if (d < bestD) { bestD = d; best = i; }
     });
-    return bestD < 20 ? best : -1;
+    return bestD < 32 ? best : -1;
   }
 
   画(now) {
