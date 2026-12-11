@@ -369,6 +369,7 @@ function 启动() {
 }
 
 function 进入站点() {
+  window.__entered = (window.__entered || 0) + 1;
   const gate = $('#gate');
   if (!gate) return;
   const site = $('#site');
@@ -418,4 +419,5 @@ try { 启动(); } catch (err) {
   if (g && g.dataset.enter !== '1') g.style.display = '';
 })();
 window.__ready = true;
+console.log('[gate] init done, entered=' + (window.__entered||0));
 window.__首页 = { 液态背景: () => 液态, toast };

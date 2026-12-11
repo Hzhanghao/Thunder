@@ -1,195 +1,531 @@
-/* 惊蛰 · 闪电开屏背景（原生 canvas 重写 React Bits "Lightning" 参数）
-   参数与 React Bits 配置一一对应：color/bolts/spread/branches/xOffset/angle/size/thickness/
-   glow/intensity/speed/flicker/mouseStrength/clickStrike/intro/fade/opacity/lightMode */
+/* 惊蛰 · 开屏闪电背景
+   移植自 React Bits「Lightning」（MIT + Commons Clause v1.0）
+   原组件 React + WebGL2；这里保留完全相同的 GLSL、uniform、指针弹簧与点击劈雷逻辑，
+   只把 React 包装换成原生类。 */
+
+const MAX_BOLTS = 4;
+const MAX_STRIKES = 4;
+const LEADER = 0.11;
+const LIFE = 1.3;
+
+const VERTEX = `#version 300 es
+in vec2 aPosition;
+void main() {
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}
+`;
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+
+uniform vec2 uResolution;
+uniform float uPhase;
+uniform vec3 uColor;
+uniform float uIntensity;
+uniform float uSize;
+uniform float uThickness;
+uniform float uGlow;
+uniform float uFlicker;
+uniform float uBranches;
+uniform float uXOffset;
+uniform float uAngle;
+uniform float uSpread;
+uniform int uBolts;
+uniform vec4 uPointer;
+uniform vec4 uStrikes[${MAX_STRIKES}];
+uniform vec4 uStrikeInfo[${MAX_STRIKES}];
+uniform float uFlash;
+uniform float uIntro;
+uniform float uLight;
+uniform float uFade;
+uniform float uOpacity;
+
+out vec4 outColor;
+
+const float TAU = 6.28318530718;
+const float PERIOD = 8.0;
+const float WARP = 2.1;
+
+vec2 hash22(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy) * 2.0 - 1.0;
+}
+
+float hash11(float p) {
+  p = fract(p * 0.1031);
+  p *= p + 33.33;
+  p *= p + p;
+  return fract(p);
+}
+
+float gnoise(vec2 p, float period) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  float a = dot(hash22(mod(i, period)), f);
+  float b = dot(hash22(mod(i + vec2(1.0, 0.0), period)), f - vec2(1.0, 0.0));
+  float c = dot(hash22(mod(i + vec2(0.0, 1.0), period)), f - vec2(0.0, 1.0));
+  float d = dot(hash22(mod(i + vec2(1.0, 1.0), period)), f - vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(vec2 p, int octaves) {
+  float value = 0.0;
+  float amplitude = 0.5;
+  float period = PERIOD;
+  for (int i = 0; i < 8; i++) {
+    if (i >= octaves) break;
+    value += amplitude * gnoise(p, period);
+    p = p * 2.0 + vec2(17.0, 31.0);
+    period *= 2.0;
+    amplitude *= 0.5;
+  }
+  return value;
+}
+
+float warpField(vec2 q, float base, float reach, int octaves) {
+  float value = 0.0;
+  float amplitude = 0.5;
+  float period = PERIOD;
+  for (int i = 0; i < 8; i++) {
+    if (i >= octaves) break;
+    float weight = 1.0;
+    if (i >= 3) {
+      float estimate = abs(base + value * WARP);
+      weight = 1.0 - smoothstep(reach * 0.6, reach, estimate);
+      if (weight <= 0.0) break;
+      reach *= 0.62;
+    }
+    value += amplitude * gnoise(q, period) * weight;
+    q = q * 2.0 + vec2(17.0, 31.0);
+    period *= 2.0;
+    amplitude *= 0.5;
+  }
+  return value * WARP;
+}
+
+float flicker(float seed) {
+  float steady = 0.82 + 0.18 * sin(TAU * (uPhase * 13.0 + seed)) * sin(TAU * (uPhase * 7.0 + seed * 1.7));
+  float burst = 0.0;
+  for (int j = 0; j < 3; j++) {
+    float at = hash11(seed * 17.0 + float(j) * 5.3);
+    float since = fract(uPhase - at) * 10.0;
+    burst += exp(-since * 7.0) * (0.75 + 0.45 * sin(since * 70.0));
+  }
+  return mix(1.0, steady + burst * 0.9, uFlicker);
+}
+
+float glow(float d, float width) {
+  float reach = d / (width * 3.5);
+  return width / (d + width * 0.08) / (1.0 + reach * reach);
+}
+
+vec2 gDrift;
+float gWidth;
+float gCore;
+float gPixel;
+
+vec3 bolt(
+  vec2 p,
+  vec2 offset,
+  float seed,
+  float pinned,
+  float front,
+  float strength,
+  float branches,
+  float blink,
+  float branchGain,
+  vec2 range,
+  float heat,
+  int octaves
+) {
+  vec2 q = p * uSize + gDrift + offset;
+  float pin = pinned > 0.5 ? fbm(gDrift + offset, octaves) * WARP : 0.0;
+  float warp = warpField(q, pin.x == pin.x ? p.x - pin : p.x, 1.3 * max(1.0, uGlow), octaves) - pin;
+  float crackle = heat > 0.001 ? heat * 0.012 * gnoise(q * 9.0 + vec2(41.0, 7.0), PERIOD * 9.0) : 0.0;
+  float x = p.x + warp + crackle;
+  float d = length(vec2(x, max(front - p.y, 0.0)));
+  float energy = glow(d, gWidth * (1.0 + heat * 0.6)) * strength;
+  float core = (1.0 - smoothstep(gCore - gPixel, gCore + gPixel, d)) * min(strength, 1.6);
+  float line = glow(d, gWidth * 0.55) * strength;
+
+  for (int k = 0; k < 6; k++) {
+    float order = float(k) + 0.5;
+    if (order > branches + heat * 2.0) break;
+    float h = seed * 31.0 + float(k) * 13.7;
+    float start = mix(range.x, range.y, hash11(h));
+    float span = mix(0.22, 0.7, hash11(h + 3.0));
+    if (pinned > 0.5) span = min(span, max(start - 0.04, 0.06));
+    float along = (start - p.y) / span;
+    if (along <= 0.0 || along >= 1.0) continue;
+    float side = hash11(h + 1.0) > 0.5 ? 1.0 : -1.0;
+    float slope = mix(0.35, 1.15, hash11(h + 2.0));
+    float boff = x - side * slope * (start - p.y);
+    if (abs(boff) - 0.12 * along > gWidth * 13.0) continue;
+    float gain = branchGain;
+    if (blink > 0.5) {
+      float window = fract(uPhase * 3.0 + hash11(h + 4.0));
+      float shown = smoothstep(0.0, 0.03, window) * (1.0 - smoothstep(0.3, 0.42, window));
+      gain *= max(shown, heat * 0.8);
+      if (gain <= 0.001) continue;
+      gain *= flicker(seed + order);
+    }
+    if (gain <= 0.001) continue;
+    vec2 jq = q * 3.0 + vec2(order * 11.0, order * 5.0);
+    float jag = (gnoise(jq, PERIOD * 3.0) * 0.12 + gnoise(jq * 3.0 + vec2(5.0, 9.0), PERIOD * 9.0) * 0.035) * along;
+    float bd = abs(boff - jag);
+    float taper = pow(1.0 - along, 1.6) * smoothstep(0.0, 0.2, along) * smoothstep(front, front + 0.08, p.y);
+    energy += glow(bd, gWidth * 0.4) * taper * gain;
+    line += glow(bd, gWidth * 0.2) * taper * gain;
+    core += (1.0 - smoothstep(gCore * 0.6 - gPixel, gCore * 0.6 + gPixel, bd)) * taper * min(gain, 1.0) * 0.8;
+  }
+  return vec3(energy, core, line);
+}
+
+void main() {
+  vec2 uv = (2.0 * gl_FragCoord.xy - uResolution) / uResolution.y;
+  gPixel = 2.0 / uResolution.y;
+  gDrift = vec2(PERIOD) * uPhase;
+  gWidth = 0.07 * uGlow;
+  gCore = 0.0032 * uThickness;
+  float ca = cos(uAngle);
+  float sa = sin(uAngle);
+  mat2 turn = mat2(ca, -sa, sa, ca);
+  vec2 local = turn * uv;
+  vec2 pointer = turn * uPointer.xy;
+  vec2 toPointer = uv - uPointer.xy;
+  float heat = uPointer.z * exp(-dot(toPointer, toPointer) / 0.09);
+  int octaves = uResolution.y > 1400.0 ? 8 : 7;
+
+  float energy = 0.0;
+  float core = 0.0;
+  float line = 0.0;
+
+  for (int b = 0; b < ${MAX_BOLTS}; b++) {
+    if (b >= uBolts) break;
+    float seed = float(b) * 7.13 + 0.37;
+    float lane = uXOffset + (float(b) - 0.5 * float(uBolts - 1)) * uSpread;
+    vec2 p = local - vec2(lane, 0.0);
+    float near = exp(-pow(pointer.x - lane, 2.0) / 0.5);
+    float lean = uPointer.z * uPointer.w * near * exp(-pow(p.y - pointer.y, 2.0) / 0.14);
+    p.x -= lean * clamp(pointer.x - lane, -0.45, 0.45) * 0.55;
+    float reveal = uIntro >= 1.0 ? 1.0 : smoothstep(0.0, 0.08, uv.y - (1.1 - 2.4 * uIntro));
+    float strength = flicker(seed) * reveal * (1.0 + heat * 1.4) * (1.0 + uFlash);
+    vec3 hit = bolt(
+      p,
+      vec2(float(b) * 3.0, float(b) * 5.0),
+      seed,
+      0.0,
+      -1000.0,
+      strength,
+      uBranches * 6.0,
+      1.0,
+      reveal,
+      vec2(-0.75, 0.9),
+      heat,
+      octaves
+    );
+    energy += hit.x;
+    core += hit.y;
+    line += hit.z;
+  }
+
+  for (int j = 0; j < ${MAX_STRIKES}; j++) {
+    vec4 strike = uStrikes[j];
+    if (strike.w <= 0.001) continue;
+    vec4 info = uStrikeInfo[j];
+    vec2 p = local - turn * strike.xy;
+    if (p.y < strike.z - 1.6) continue;
+    vec3 hit = bolt(
+      p,
+      vec2(info.x * 0.731, info.x * 1.377),
+      info.x,
+      1.0,
+      strike.z,
+      strike.w,
+      uBranches * 6.0,
+      0.0,
+      strike.w,
+      vec2(0.12, info.y),
+      heat,
+      octaves
+    );
+    energy += hit.x + info.z * strike.w * glow(length(p), gWidth * 0.5) * 0.12;
+    core += hit.y;
+    line += hit.z;
+  }
+
+  float e = energy * uIntensity * 0.6;
+  float hot = clamp(core + smoothstep(6.0, 20.0, e) * 0.55, 0.0, 1.0);
+  vec2 edge = min(gl_FragCoord.xy, uResolution - gl_FragCoord.xy) / (uResolution.y * max(uFade, 0.0001) * 0.5);
+  float fade = uFade > 0.0 ? smoothstep(0.0, 1.0, edge.x) * smoothstep(0.0, 1.0, edge.y) : 1.0;
+
+  vec3 rgb;
+  float alpha;
+  if (uLight > 0.5) {
+    float stroke = smoothstep(1.0, 3.6, line * uIntensity);
+    float halo = 1.0 - exp(-e * 0.35);
+    vec3 ink = uColor * 0.82;
+    alpha = clamp(stroke + halo * 0.15, 0.0, 1.0);
+    rgb = mix(ink, vec3(1.0), hot * 0.85) * alpha;
+  } else {
+    vec3 lit = 1.0 - exp(-uColor * e * 0.9);
+    rgb = mix(lit, vec3(1.0), hot);
+    alpha = clamp(max(rgb.r, max(rgb.g, rgb.b)), 0.0, 1.0);
+  }
+  float keep = fade * uOpacity;
+  outColor = vec4(rgb * keep, alpha * keep);
+}
+`;
+
+const toRgb = (color) => {
+  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color).trim());
+  if (!match) return [0.5, 0.6, 1];
+  const hex = match[1].length === 3 ? match[1].replace(/./g, (d) => d + d) : match[1];
+  return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+};
+const smootherstep = (t) => {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+};
+
+const UNIFORMS = ['uResolution','uPhase','uColor','uIntensity','uSize','uThickness','uGlow','uFlicker','uBranches','uXOffset','uAngle','uSpread','uBolts','uPointer','uStrikes','uStrikeInfo','uFlash','uIntro','uLight','uFade','uOpacity'];
+
 export class 闪电背景 {
-  constructor(canvas, 覆盖 = {}) {
+  constructor(canvas, 选项 = {}) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
-    this.参数 = Object.assign({
-      color: '#3f445f',
-      bolts: 1,
-      spread: 1.35,
-      branches: 0.5,
-      xOffset: 0.05,
-      angle: -29,
-      size: 0.4,
-      thickness: 1.1,
-      glow: 1.6,
-      intensity: 1.35,
-      speed: 0.3,
-      flicker: 1,
-      mouseInteraction: true,
-      mouseStrength: 1.85,
-      clickStrike: true,
-      intro: true,
-      fade: 0,
-      opacity: 1,
-      lightMode: false,
-    }, 覆盖);
-
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.mouse = { x: 0.5, y: 0.5, 按下: false };
-    this.闪电 = [];
-    this.时间 = 0;
-    this.初始进度 = this.参数.intro ? 0 : 1;
+    this.设置 = Object.assign({
+      color: '#3f445f', bolts: 1, spread: 0.6, branches: 0.5, xOffset: 0, angle: 0,
+      size: 1, thickness: 1, glow: 1, intensity: 1, speed: 1, flicker: 0.6,
+      mouseInteraction: true, mouseStrength: 1, clickStrike: true, intro: true,
+      fade: 0, opacity: 1, lightMode: false, paused: false, dpr: undefined,
+    }, 选项);
+    this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!this.gl) throw new Error('WebGL2 不可用');
     this.已停 = false;
-
-    this.绑定();
-    this.缩放();
-    this.重生成();
-    this.循环();
+    this.初始化();
   }
 
-  绑定() {
-    addEventListener('resize', () => { this.缩放(); this.重生成(); });
-    if (this.参数.mouseInteraction) {
-      addEventListener('pointermove', (e) => {
-        this.mouse.x = e.clientX / innerWidth;
-        this.mouse.y = e.clientY / innerHeight;
-      }, { passive: true });
-      addEventListener('pointerdown', () => { if (this.参数.clickStrike) this.点击(); });
+  编译(type, source) {
+    const gl = this.gl;
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, source);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      console.error('[闪电] 着色器编译失败', gl.getShaderInfoLog(sh));
     }
+    return sh;
   }
 
-  缩放() {
-    const w = innerWidth, h = innerHeight;
-    this.canvas.width = Math.floor(w * this.dpr);
-    this.canvas.height = Math.floor(h * this.dpr);
-    this.canvas.style.width = w + 'px';
-    this.canvas.style.height = h + 'px';
-    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    this.宽 = w; this.高 = h;
-  }
-
-  /** 生成一道闪电：主杆 + 分叉 */
-  生成一道(起始x, 强度 = 1) {
-    const p = this.参数;
-    const 点们 = [];
-    const 段数 = 14;
-    const 顶 = -30;
-    const 底 = this.高 + 30;
-    let x = 起始x;
-    const 倾角 = Math.tan((p.angle * Math.PI) / 180);
-    for (let i = 0; i <= 段数; i++) {
-      const t = i / 段数;
-      const y = 顶 + (底 - 顶) * t;
-      const 抖 = (Math.random() - 0.5) * this.宽 * 0.055 * p.spread;
-      x += 抖 + 倾角 * (底 - 顶) / 段数;
-      点们.push({ x, y });
+  初始化() {
+    const gl = this.gl;
+    const program = gl.createProgram();
+    gl.attachShader(program, this.编译(gl.VERTEX_SHADER, VERTEX));
+    gl.attachShader(program, this.编译(gl.FRAGMENT_SHADER, FRAGMENT));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error('[闪电] 链接失败', gl.getProgramInfoLog(program));
+      throw new Error('着色器链接失败');
     }
-    const 闪电 = { 点们, 分叉: [], 寿命: 1, 衰减: 0.012 + Math.random() * 0.012, 强度 };
+    this.program = program;
+    this.u = {};
+    UNIFORMS.forEach((n) => { this.u[n] = gl.getUniformLocation(program, n); });
+    this.buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    this.位置 = gl.getAttribLocation(program, 'aPosition');
 
-    // 分叉
-    const 分叉数 = Math.round(p.branches * 7);
-    for (let b = 0; b < 分叉数; b++) {
-      const 起点 = 点们[4 + Math.floor(Math.random() * (点们.length - 6))];
-      const 方向 = Math.random() < 0.5 ? -1 : 1;
-      const 叉点 = [{ x: 起点.x, y: 起点.y }];
-      const 叉段 = 6;
-      for (let i = 1; i <= 叉段; i++) {
-        const t = i / 叉段;
-        叉点.push({
-          x: 起点.x + 方向 * this.宽 * 0.09 * p.spread * t + (Math.random() - 0.5) * 26,
-          y: 起点.y + this.高 * 0.16 * t,
-        });
-      }
-      闪电.分叉.push(叉点);
-    }
-    return 闪电;
+    this.减动效 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.视图 = { width: 1, height: 1 };
+    this.指针 = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, presence: 0, inside: false };
+    this.劈雷 = Array.from({ length: MAX_STRIKES }, () => ({ x: 0, y: 0, born: -1, seed: 0, reach: 2 }));
+    this.劈雷数据 = new Float32Array(MAX_STRIKES * 4);
+    this.劈雷信息 = new Float32Array(MAX_STRIKES * 4);
+    this.下一个 = 0;
+    this.相位 = 0.21;
+    this.introStart = this.设置.intro && !this.减动效 ? -1 : null;
+    this.可见 = true;
+    this.raf = 0;
+    this.上次 = 0;
+
+    this.绑定事件();
+    this.调整尺寸();
+    this.画(performance.now());
+    this.唤醒();
   }
 
-  重生成() {
-    const p = this.参数;
-    this.闪电 = [];
-    const 数量 = Math.max(1, Math.round(p.bolts));
-    for (let i = 0; i < 数量; i++) {
-      const 基准 = this.宽 * (0.5 + (i - (数量 - 1) / 2) * p.spread * 0.22);
-      this.闪电.push(this.生成一道(基准 + this.宽 * p.xOffset));
-    }
-  }
-
-  点击() {
-    const p = this.参数;
-    for (let i = 0; i < Math.max(1, Math.round(p.bolts)); i++) {
-      const x = this.mouse.x * this.宽 + (Math.random() - 0.5) * this.宽 * 0.18;
-      this.闪电.push(this.生成一道(x, 1.5));
-    }
-    if (this.闪电.length > 8) this.闪电.splice(0, this.闪电.length - 8);
-  }
-
-  画一条(点们, alpha, 线宽) {
-    const ctx = this.ctx;
-    const p = this.参数;
-    if (alpha <= 0.01) return;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    const 描 = (宽度, 颜色, 模糊, 透明度) => {
-      ctx.beginPath();
-      点们.forEach((pt, i) => (i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)));
-      ctx.strokeStyle = 颜色;
-      ctx.globalAlpha = Math.min(1, 透明度);
-      ctx.lineWidth = 宽度;
-      ctx.shadowBlur = 模糊;
-      ctx.shadowColor = 颜色;
-      ctx.stroke();
+  绑定事件() {
+    const 定位 = (e) => {
+      const r = this.canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      return [x, y, x >= 0 && y >= 0 && x <= r.width && y <= r.height];
     };
-
-    // ① 云雾扩散（大面积柔光，营造参考图的烟云感）
-    描(线宽 * 10, p.color, 46 * p.glow, alpha * 0.07 * p.intensity);
-    描(线宽 * 4.2, p.color, 26 * p.glow, alpha * 0.16 * p.intensity);
-    // ② 光晕层
-    描(线宽 * 1.8, p.color, 16 * p.glow, alpha * 0.5 * p.intensity);
-    // ③ 白色芯线（最亮）
-    描(Math.max(0.9, 线宽 * 0.45), 'rgba(235,240,255,0.62)', 6 * p.glow, alpha * 0.75);
-
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = 1;
+    addEventListener('pointermove', (e) => {
+      const [x, y, inside] = 定位(e);
+      const p = this.指针;
+      if (inside && !p.inside && p.presence < 0.02) { p.x = x; p.y = y; p.vx = p.vy = 0; }
+      p.tx = x; p.ty = y; p.inside = inside;
+      if (this.设置.mouseInteraction) this.唤醒();
+    }, { passive: true });
+    addEventListener('pointerdown', (e) => {
+      if (!this.设置.clickStrike || this.减动效) return;
+      const [x, y, inside] = 定位(e);
+      if (!inside) return;
+      const [ux, uy] = this.转Uv(x, y);
+      const 弧度 = (this.设置.angle * Math.PI) / 180;
+      const sa = Math.sin(弧度), ca = Math.cos(弧度);
+      const top = (this.视图.width / this.视图.height) * Math.abs(sa) + Math.abs(ca);
+      const st = this.劈雷[this.下一个];
+      this.下一个 = (this.下一个 + 1) % MAX_STRIKES;
+      st.x = ux; st.y = uy;
+      st.reach = top - (-sa * ux + ca * uy) + 0.2;
+      st.born = performance.now();
+      st.seed = Math.random() * 100;
+      this.唤醒();
+    }, { passive: true });
+    addEventListener('resize', () => { this.调整尺寸(); this.画(performance.now()); this.唤醒(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.唤醒(); });
   }
 
+  调整尺寸() {
+    const r = this.canvas.getBoundingClientRect();
+    const ratio = Math.min(this.设置.dpr ?? window.devicePixelRatio ?? 1, 2);
+    // 画布没有 CSS 尺寸时退回窗口尺寸，避免 300x150 被拉伸变糊
+    const vw = r.width > 20 ? r.width : innerWidth;
+    const vh = r.height > 20 ? r.height : innerHeight;
+    this.视图.width = Math.max(1, vw);
+    this.视图.height = Math.max(1, vh);
+    const w = Math.max(1, Math.round(vw * ratio));
+    const h = Math.max(1, Math.round(vh * ratio));
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+  }
 
-  循环() {
-    if (this.已停) return;
-    const p = this.参数;
-    const ctx = this.ctx;
-    this.时间 += 1 / 60;
-    if (this.初始进度 < 1) this.初始进度 = Math.min(1, this.初始进度 + 0.045);
+  转Uv(x, y) {
+    const { width, height } = this.视图;
+    return [(2 * x - width) / height, (height - 2 * y) / height];
+  }
 
-    ctx.clearRect(0, 0, this.宽, this.高);
-
-    const 闪烁 = p.flicker * (0.55 + 0.45 * Math.sin(this.时间 * 7.3)) + (1 - p.flicker);
-    const 鼠标偏移 = p.mouseInteraction ? (this.mouse.x - 0.5) * this.宽 * 0.12 * p.mouseStrength : 0;
-
-    this.闪电.forEach((l, i) => {
-      l.寿命 -= l.衰减 * (0.6 + p.speed);
-      if (l.寿命 <= 0) {
-        // 重生：保持数量稳定
-        const 新 = this.生成一道(this.宽 * (0.5 + (Math.random() - 0.5) * p.spread) + this.宽 * p.xOffset);
-        this.闪电[i] = 新;
-        return;
+  画(now) {
+    const gl = this.gl, s = this.设置;
+    const rgb = toRgb(s.color);
+    let flash = 0;
+    for (let j = 0; j < MAX_STRIKES; j++) {
+      const st = this.劈雷[j];
+      const age = st.born < 0 ? -1 : (now - st.born) / 1000;
+      const base = j * 4;
+      if (age < 0 || age > LIFE) {
+        this.劈雷数据.fill(0, base, base + 4);
+        this.劈雷信息.fill(0, base, base + 4);
+        continue;
       }
-      const 基础 = Math.max(0, Math.min(1, l.寿命 * 1.25));
-      const alpha = 基础 * p.opacity * this.初始进度 * (0.92 + 0.08 * 闪烁) * (1 - p.fade * 0.5);
-      const 线宽 = Math.max(1.1, p.thickness * 2.4 * (0.8 + p.size));
-      const 位移 = 鼠标偏移 * (0.4 + 基础 * 0.6);
-      const 移动后 = l.点们.map((pt) => ({ x: pt.x + 位移, y: pt.y }));
-      this.画一条(移动后, alpha, 线宽);
-      l.分叉.forEach((叉) => this.画一条(叉.map((pt) => ({ x: pt.x + 位移, y: pt.y })), alpha * 0.55, 线宽 * 0.55));
-    });
+      const progress = Math.min(1, age / LEADER);
+      const since = age - LEADER;
+      let env = 0.45 + 0.35 * progress;
+      if (since >= 0) {
+        env = 1.8 * Math.exp(-since * 5.5) * (0.85 + 0.2 * Math.sin(since * 70));
+        if (since > 0.17) env += Math.exp(-(since - 0.17) * 9);
+        if (since > 0.33) env += 0.7 * Math.exp(-(since - 0.33) * 10);
+        flash += 0.5 * Math.exp(-since * 9);
+        if (since > 0.17) flash += 0.25 * Math.exp(-(since - 0.17) * 12);
+      }
+      env *= 1 - smootherstep((age - (LIFE - 0.4)) / 0.4);
+      this.劈雷数据[base] = st.x;
+      this.劈雷数据[base + 1] = st.y;
+      this.劈雷数据[base + 2] = st.reach * (1 - progress ** 1.6);
+      this.劈雷数据[base + 3] = env;
+      this.劈雷信息[base] = st.seed;
+      this.劈雷信息[base + 1] = st.reach;
+      this.劈雷信息[base + 2] = since >= 0 ? 1 : 0;
+      this.劈雷信息[base + 3] = 0;
+    }
+    const introAmount = this.introStart === null ? 1 : this.introStart < 0 ? 0 : Math.min(1, (now - this.introStart) / 420);
+    const [px, py] = this.转Uv(this.指针.x, this.指针.y);
+    gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(this.program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+    gl.enableVertexAttribArray(this.位置);
+    gl.vertexAttribPointer(this.位置, 2, gl.FLOAT, false, 0, 0);
+    const u = this.u;
+    gl.uniform2f(u.uResolution, this.canvas.width, this.canvas.height);
+    gl.uniform1f(u.uPhase, this.相位);
+    gl.uniform3f(u.uColor, rgb[0], rgb[1], rgb[2]);
+    gl.uniform1f(u.uIntensity, Math.max(0, s.intensity));
+    gl.uniform1f(u.uSize, Math.max(0.05, s.size));
+    gl.uniform1f(u.uThickness, Math.max(0, s.thickness));
+    gl.uniform1f(u.uGlow, Math.max(0.01, s.glow));
+    gl.uniform1f(u.uFlicker, this.减动效 ? 0 : Math.min(1, Math.max(0, s.flicker)));
+    gl.uniform1f(u.uBranches, Math.min(1, Math.max(0, s.branches)));
+    gl.uniform1f(u.uXOffset, s.xOffset);
+    gl.uniform1f(u.uAngle, (s.angle * Math.PI) / 180);
+    gl.uniform1f(u.uSpread, s.spread);
+    gl.uniform1i(u.uBolts, Math.min(MAX_BOLTS, Math.max(1, Math.round(s.bolts))));
+    gl.uniform4f(u.uPointer, px, py, this.指针.presence, Math.max(0, s.mouseStrength));
+    gl.uniform4fv(u.uStrikes, this.劈雷数据);
+    gl.uniform4fv(u.uStrikeInfo, this.劈雷信息);
+    gl.uniform1f(u.uFlash, Math.min(1, flash));
+    gl.uniform1f(u.uIntro, introAmount);
+    gl.uniform1f(u.uLight, s.lightMode ? 1 : 0);
+    gl.uniform1f(u.uFade, Math.min(1, Math.max(0, s.fade)));
+    gl.uniform1f(u.uOpacity, Math.min(1, Math.max(0, s.opacity)));
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
 
-    this.raf = requestAnimationFrame(() => this.循环());
+  帧(now) {
+    this.raf = 0;
+    if (this.已停 || !this.可见 || document.hidden) return;
+    const s = this.设置;
+    const dt = Math.min(0.05, (now - this.上次) / 1000 || 0);
+    this.上次 = now;
+    if (this.introStart !== null && this.introStart < 0) this.introStart = now;
+    if (!s.paused && !this.减动效) this.相位 = (this.相位 + (dt * Math.max(0, s.speed)) / 10) % 1;
+    const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
+    const h = dt / steps;
+    const p = this.指针;
+    for (let n = 0; n < steps; n++) {
+      p.vx += (120 * (p.tx - p.x) - 19 * p.vx) * h;
+      p.vy += (120 * (p.ty - p.y) - 19 * p.vy) * h;
+      p.x += p.vx * h;
+      p.y += p.vy * h;
+    }
+    const goal = s.mouseInteraction && p.inside && !this.减动效 ? 1 : 0;
+    p.presence += (goal - p.presence) * (1 - Math.exp(-dt / (goal > p.presence ? 0.3 : 0.55)));
+    this.画(now);
+    const striking = this.劈雷.some((x) => x.born >= 0 && now - x.born < LIFE * 1000 + 50);
+    const introducing = this.introStart !== null && now - this.introStart < 450;
+    const moving = !s.paused && !this.减动效 && s.speed > 0;
+    const settling = Math.abs(goal - p.presence) > 0.002 || Math.abs(p.vx) + Math.abs(p.vy) > 0.5;
+    if (moving || striking || introducing || settling) this.raf = requestAnimationFrame((t) => this.帧(t));
+  }
+
+  唤醒() {
+    if (this.raf || this.已停 || !this.可见 || document.hidden) return;
+    this.上次 = performance.now();
+    this.raf = requestAnimationFrame((t) => this.帧(t));
   }
 
   设置主题(暗) {
-    // 暗色：冷灰蓝闪电；浅色：深蓝灰闪电
-    this.参数.lightMode = !暗;
-    this.参数.color = 暗 ? '#3f445f' : '#5b6178';
+    this.设置.lightMode = !暗;
+    this.画(performance.now());
+    this.唤醒();
   }
 
   停止() {
     if (this.已停) return;
     this.已停 = true;
     cancelAnimationFrame(this.raf);
+    try {
+      const gl = this.gl;
+      gl.deleteBuffer(this.buffer);
+      gl.deleteProgram(this.program);
+      const ext = gl.getExtension('WEBGL_lose_context');
+      ext && ext.loseContext();
+    } catch (e) { /* 忽略 */ }
     this.canvas.style.display = 'none';
   }
 }
