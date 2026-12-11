@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { 闪电背景 } from './lightning.js';
 import { 技术字 } from './tech-text.js';
+import { 挂标题技效 } from './tech-titles.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -25,6 +26,7 @@ function 切换主题(ev) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
     更新图标();
+  setTimeout(() => 挂标题技效(), 400);
     if (液态 && !液态.已停) {
       if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
     }
@@ -310,6 +312,7 @@ function 启动() {
   } catch (e) { console.warn('技术字启动失败', e); }
   更新图标();
   setTimeout(() => $('#gate').classList.add('ready'), 80);
+  setTimeout(() => 挂标题技效(), 500);
 
   // 按钮绑定
   $('#gateTheme').onclick = 切换主题;
@@ -413,7 +416,7 @@ function 更新图标() {
   const link = document.getElementById('favicon');
   if (!link) return;
   const 暗 = document.documentElement.dataset.theme === 'dark';
-  link.href = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
+  link.href = (暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png') + '?v=' + Date.now();
 }
 
 function 进入站点() {

@@ -367,3 +367,22 @@ section{padding:clamp(72px,11vh,140px) 0}
 .gate-title.tech-on .gate-fallback{opacity:0}
 .gate-title .tech-text{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 .gate-title .tech-text canvas{display:block;width:100%;height:100%}
+
+
+/* 按钮：谁悬浮谁反色 */
+a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent !important;color:var(--ink) !important;border-color:var(--ink) !important}
+[data-theme="light"] a.btn-solid:hover,button.btn-solid:hover,.btn-solid:hover{background:transparent !important;color:var(--ink) !important;border-color:var(--ink) !important}
+.btn-ghost:hover{background:var(--ink) !important;color:var(--bg) !important;border-color:var(--ink) !important}
+.btn{transition:background .22s ease,color .22s ease,border-color .22s ease}
+
+
+/* 标题技术感悬停：画布盖在文字上，文字隐藏（画布自己绘制） */
+[data-tech]{position:relative}
+[data-tech] .tech-base{display:inline-block}
+[data-tech].tech-on .tech-base{opacity:0}
+[data-tech] .tech-text{position:absolute;inset:0;display:block;cursor:crosshair;overflow:visible}
+[data-tech] .tech-text canvas{display:block;width:100%;height:100%}
+
+
+/* 开屏技术字必须能接收鼠标（[data-g] 曾设为 none） */
+.gate-title .tech-text{pointer-events:auto !important}
