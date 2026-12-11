@@ -515,6 +515,10 @@ export class 闪电背景 {
 
   设置主题(暗) {
     this.设置.lightMode = !暗;
+    // 浅色：用更深的墨蓝 + 更高强度，保证白底上清晰；深色：冷灰蓝
+    this.设置.color = 暗 ? '#8a93b8' : '#2b3350';
+    this.设置.intensity = 暗 ? 1.6 : 2.2;
+    this.设置.opacity = 暗 ? 1 : 0.95;
     this.画(performance.now());
     this.唤醒();
   }

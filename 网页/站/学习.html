@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-size="normal">
+<html lang="zh-CN" data-theme="light" data-size="normal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -85,7 +85,7 @@ const 根 = document.documentElement;
 
 /* ---------- 主题 / 语言 / 字号 ---------- */
 const 存主题 = localStorage.getItem('主题');
-根.dataset.theme = 存主题 || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+根.dataset.theme = 存主题 || 'light';
 const 存字号 = localStorage.getItem('字号');
 if (存字号) 根.dataset.size = 存字号;
 const 存语言 = localStorage.getItem('语言');
