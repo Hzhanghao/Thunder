@@ -459,18 +459,23 @@ function 劈随机雷() {
   const 标题 = document.getElementById('gateTitle');
   if (!画布 || !标题) return;
   const 标题盒 = 标题.getBoundingClientRect();
-  const 宽 = 标题盒.width, 高 = 标题盒.height;
+  const W = innerWidth, H = innerHeight;
+  const 中心x = 标题盒.left + 标题盒.width / 2;
+  const 中心y = 标题盒.top + 标题盒.height / 2;
   const 左上 = Math.random() < 0.5;
-  let x, y;
-  if (左上) {
-    x = 标题盒.left - 宽 * (0.12 + Math.random() * 0.38);
-    y = 标题盒.top - 高 * (0.6 + Math.random() * 1.6);
-  } else {
-    x = 标题盒.right + 宽 * (0.08 + Math.random() * 0.34);
-    y = 标题盒.bottom + 高 * (0.35 + Math.random() * 1.2);
-  }
-  x = Math.max(10, Math.min(innerWidth - 10, x));
-  y = Math.max(10, Math.min(innerHeight - 10, y));
+  // 左上 / 右下 两块空区，按视口比例取点：始终在一屏内，且贴着标题两侧
+  const x0 = 左上 ? W * 0.10 : Math.max(中心x + W * 0.22, W * 0.55);
+  const x1 = 左上 ? Math.min(中心x - W * 0.22, W * 0.45) : W * 0.90;
+  const y0 = 左上 ? H * 0.12 : Math.min(中心y + H * 0.30, H * 0.55);
+  const y1 = 左上 ? Math.min(中心y - H * 0.15, H * 0.45) : H * 0.88;
+  let x = x0 + Math.random() * Math.max(10, x1 - x0);
+  let y = y0 + Math.random() * Math.max(10, y1 - y0);
+  x = Math.max(W * 0.10, Math.min(W * 0.90, x));
+  y = Math.max(H * 0.12, Math.min(H * 0.88, y));
+  if (!window.__雷点) window.__雷点 = [];
+  window.__雷点.push([Math.round(x), Math.round(y)]);
+  if (window.__雷点.length > 20) window.__雷点.shift();
+  if (window.__雷点.length > 20) window.__雷点.shift();
   const 盒 = 画布.getBoundingClientRect();
   液态.在像素劈雷(x - 盒.left, y - 盒.top);
 }
