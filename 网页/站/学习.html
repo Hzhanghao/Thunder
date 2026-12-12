@@ -76,7 +76,6 @@
 <script type="module">
 /* 皮是我们的：轮盘 + 舞台 + 字幕；骨是队友的：简单词手语.js（Stage/冰之女皇/初始姿势/简单词.json/playWord） */
 import { 选项轮盘 } from './option-wheel.js';
-import { 挂标题技效 } from './tech-titles.js';
 import { Stage, 初始姿势 } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 
@@ -185,7 +184,6 @@ async function 启动() {
   });
   window.__学习轮盘 = 轮盘;
   选词(0);
-  setTimeout(() => 挂标题技效(), 400);
 }
 
 async function 选词(i) {
