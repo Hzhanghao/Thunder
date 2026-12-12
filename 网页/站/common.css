@@ -401,3 +401,6 @@ section{padding:clamp(72px,11vh,140px) 0}
 .btn{border:1px solid var(--line);transition:background .22s ease,color .22s ease,border-color .22s ease}
 .hero-actions .btn-solid,.hero-actions .btn-ghost{background:var(--surface-2) !important;color:var(--ink) !important;border-color:var(--line) !important}
 .hero-actions .btn-solid:hover,.hero-actions .btn-ghost:hover{background:var(--ink) !important;color:var(--bg) !important;border-color:var(--ink) !important}
+
+/* 开屏标题加粗 */
+.gate-title{font-weight:900 !important}

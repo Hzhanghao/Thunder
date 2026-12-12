@@ -304,7 +304,7 @@ function 启动() {
   try {
     const 字容器 = document.getElementById('gateTech');
     if (字容器) {
-      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 500, intro: 'metrics', introDuration: 1.7, sweep: false, guides: false, lineStyle: 'solid', strokeWidth: 0.5, letterSpacing: -0.06, dashLength: 2, dashGap: 2, sweepSpeed: 0.9, 监听: document.getElementById('gateTitle') });
+      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 900, intro: 'metrics', introDuration: 1.7, sweep: false, guides: false, lineStyle: 'solid', strokeWidth: 0.5, letterSpacing: -0.06, dashLength: 2, dashGap: 2, sweepSpeed: 0.9, 监听: document.getElementById('gateTitle') });
       document.getElementById('gateTitle').classList.add('tech-on');
     }
   } catch (e) { console.warn('技术字启动失败', e); window.__err = '技术字: ' + ((e && (e.stack || e.message)) || e); }
