@@ -417,3 +417,14 @@ section{padding:clamp(72px,11vh,140px) 0}
   padding-left:clamp(12px,1.4vw,18px) !important;
   padding-right:clamp(12px,1.4vw,18px) !important;
 }
+
+
+/* 入口卡：文字水平居中且不因换行跳动 */
+.entries .entry-card .entry-body{text-align:center;align-items:center;justify-content:flex-end;min-height:0}
+.entries .entry-card .entry-body h4{white-space:nowrap;transition:none;text-align:center}
+.entries .entry-card .entry-body p{
+  text-align:center;margin-left:auto;margin-right:auto;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:calc(1.6em * 2);
+}
+.entries .entry-card .entry-num{text-align:left}
