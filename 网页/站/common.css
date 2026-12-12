@@ -409,38 +409,3 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 大标题逐字悬停：描边出现、渐变保留 */
 .hz-ch{display:inline-block;transition:-webkit-text-stroke-color .18s ease}
 .hz-ch:hover,.hz-ch.is-hover{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-
-
-/* ===== 入口卡：悬停时只压缩「另一张」，鼠标所在那张宽度不变 ===== */
-.entries .entry-grid{display:flex !important;justify-content:center !important;align-items:stretch !important;
-  gap:clamp(18px,2.2vw,30px) !important;min-height:clamp(240px,32vh,340px)}
-.entries .entry-card{
-  width:min(46vw, 560px); flex:0 0 auto; min-width:0;
-  transition:width .5s var(--ease), background .3s, box-shadow .3s;
-  overflow:hidden;
-}
-
-
-
-/* ===== 入口卡：另一张窄多少，悬停那张就宽多少（总宽不变，左右对称） ===== */
-.entries .entry-grid{display:flex !important;justify-content:center !important;align-items:stretch !important;
-  gap:clamp(18px,2.2vw,30px) !important;min-height:clamp(240px,32vh,340px)}
-.entries .entry-card{
-  --卡宽: min(46vw, 560px);
-  --增减: clamp(70px, 9vw, 130px);
-  width: var(--卡宽);
-  flex: 0 0 auto; min-width:0;
-  transition: width .5s var(--ease), background .3s, box-shadow .3s;
-  overflow:hidden;
-}
-.entries .entry-card.is-wide{width:calc(var(--卡宽) + var(--增减))}
-.entries .entry-card.is-narrow{width:calc(var(--卡宽) - var(--增减))}
-
-
-/* 变窄的那张：小字淡出，内容不溢出（避免文字被裁） */
-.entries .entry-card .entry-body p{transition:opacity .25s ease}
-.entries .entry-card.is-narrow .entry-body p{opacity:0}
-.entries .entry-card.is-narrow{padding-left:clamp(14px,1.8vw,22px) !important;padding-right:clamp(14px,1.8vw,22px) !important}
-.entries .entry-card.is-narrow .entry-body h4{font-size:clamp(20px,2.1vw,30px)}
-.entries .entry-card .entry-body h4{transition:font-size .4s var(--ease)}
-.entries .entry-card .entry-body{overflow:hidden}
