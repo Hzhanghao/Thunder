@@ -279,8 +279,8 @@ function 启动() {
     // 开屏背景：闪电（惊蛰=春雷）。想换回液态，把下面这行改成 new 液态背景(...)
     液态 = new 闪电背景($('#liquid'), {
       color: '#3f445f',
-        bolts: 2,
-        spread: 2.4,
+      bolts: 1,
+      spread: 1.5,
       branches: 0.5,
       xOffset: -0.1,
       angle: -44,
