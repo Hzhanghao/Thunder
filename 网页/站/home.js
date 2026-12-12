@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { 闪电背景 } from './lightning.js';
 import { 技术字 } from './tech-text.js';
+import { 挂标题技效 } from './tech-titles.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -25,6 +26,8 @@ function 切换主题(ev) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
     更新图标();
+  setTimeout(() => 挂标题技效(), 600);
+  setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 500);
     if (液态 && !液态.已停) {
       if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
     }
@@ -310,6 +313,8 @@ function 启动() {
   } catch (e) { console.warn('技术字启动失败', e); window.__err = '技术字: ' + ((e && (e.stack || e.message)) || e); }
   更新图标();
   setTimeout(() => $('#gate').classList.add('ready'), 80);
+  setTimeout(() => { try { 挂标题技效(); } catch (e) { console.warn('标题技效挂载失败', e); } }, 700);
+  setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 600);
 
   // 按钮绑定
   $('#gateTheme').onclick = 切换主题;
@@ -417,6 +422,31 @@ function 更新图标() {
   link.href = 路径 + '?v=' + Date.now();
   const 品牌 = document.getElementById('brandIcon');
   if (品牌) 品牌.src = 路径;
+}
+
+
+/** 逐字悬停：给含渐变 <em> 的大标题用（CSS 描边，不破坏渐变） */
+function 逐字悬停(el) {
+  if (!el || el.dataset.hz) return;
+  el.dataset.hz = '1';
+  const 走 = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const 片 = document.createDocumentFragment();
+        [...n.nodeValue].forEach((c) => {
+          if (!c.trim()) { 片.appendChild(document.createTextNode(c)); return; }
+          const s = document.createElement('span');
+          s.className = 'hz-ch';
+          s.textContent = c;
+          片.appendChild(s);
+        });
+        n.replaceWith(片);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+        走(n);
+      }
+    });
+  };
+  走(el);
 }
 
 function 进入站点() {

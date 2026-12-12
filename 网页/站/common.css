@@ -404,3 +404,8 @@ section{padding:clamp(72px,11vh,140px) 0}
 
 /* 开屏标题加粗 */
 .gate-title{font-weight:900 !important}
+
+
+/* 大标题逐字悬停：描边出现、渐变保留 */
+.hz-ch{display:inline-block;transition:-webkit-text-stroke-color .18s ease}
+.hz-ch:hover,.hz-ch.is-hover{color:transparent;-webkit-text-stroke:1.5px var(--ink)}

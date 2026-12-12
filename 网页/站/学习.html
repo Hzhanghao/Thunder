@@ -78,6 +78,7 @@ import * as THREE from 'three';
 import { Stage } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { 选项轮盘 } from './option-wheel.js';
+import { 挂标题技效 } from './tech-titles.js';
 import { 加载轮盘数据, 取真实片段, 回退词, 片段统计 } from './learn-data.js';
 import { 记错误 } from './请求.js';
 
@@ -319,6 +320,7 @@ async function 启动轮盘() {
   });
   轮盘.设置主题?.(根.dataset.theme === 'dark');
   window.__轮盘 = 轮盘;
+  setTimeout(() => 挂标题技效(), 400);
   window.__learnWheel = 轮盘;
   console.log('[T4] 轮盘就绪 items=' + 词们.length + ' index=' + 索引.size + ' 来源=' + 来源);
 
