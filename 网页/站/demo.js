@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Stage } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { safeFetchJson, 记错误, 取测试坏词库 } from './请求.js';
+import { buildWordLib, segmentText, segmentLabel } from '../js/词库分词.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -157,6 +158,13 @@ function 加载真词库() {
         window.__词库请求数 = 词库请求次数;
         文档 = await safeFetchJson(词库地址);
       }
+      window.__词库原始 = 文档;
+      // 队友的分词表：用原始词库建（含别名/最长词长）
+      try {
+        window.__词库分词表 = buildWordLib(文档);
+        console.log('[分词] 表就绪', window.__词库分词表.byWord.size, '词 / 最长', window.__词库分词表.maxLen);
+      } catch (e) { console.warn('[分词] 建表失败', e); }
+
       const 列表 = Array.isArray(文档) ? 文档 : (文档 && (文档.words || 文档['词']));
       if (!Array.isArray(列表) || !列表.length) {
         console.warn('[T5] 词库格式异常（words 不是数组），回退旧链路');
@@ -822,7 +830,34 @@ async function 切词播放(text) {
   return 合成词序列(序, 数据);
 }
 
+
+/** 用队友的分词（segmentText）把一句话切成词，再拼成 3D 序列播放 */
+async function 分词播放(text, 我的请求 = ++处理序号) {
+  const lib = window.__词库分词表;
+  if (!lib) return false;
+  const seg = segmentText(text, lib);
+  const 标签 = segmentLabel(seg);
+  window.__分词结果 = { text, 标签, tokens: seg.tokens.map((t) => ({ kind: t.kind, text: t.text, word: t.word, id: t.entry?.id })), coverage: seg.coverage, matched: seg.matched };
+  console.log('[分词]', text, '→', 标签);
+  const 词条 = seg.tokens
+    .filter((t) => t.kind === 'word' && t.entry && t.entry.has3d !== false && t.entry.id)
+    .map((t) => ({ id: String(t.entry.id).replace(/[^0-9].*$/, '').padStart(8, '0'), duration: t.entry.duration || 2, word: t.word, has3d: true }));
+  if (!词条.length) return false;
+  if (我的请求 !== 处理序号) return true;
+  const 片段 = await 拼序列片段(词条);
+  if (我的请求 !== 处理序号 || !片段) return true;
+  字幕(text);
+  播放(片段);
+  return true;
+}
+
 async function 处理(text) {
+  // 队友分词优先：一句多词时能正确切开（如「今天天气很好」→ 今天/天气/很/好）
+  if (window.__词库分词表 && text.trim().length > 1) {
+    const 走了 = await 分词播放(text).catch((e) => { console.warn('[分词] 播放失败', e); return false; });
+    if (走了) return;
+  }
+
   const 我的请求 = ++处理序号;   // T5：连续快速输入时，只有最后一次的结果允许上屏
   上次真实词缺片段 = '';
   $('#subtitle').textContent = text;
