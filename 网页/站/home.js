@@ -315,6 +315,8 @@ function 启动() {
   setTimeout(() => $('#gate').classList.add('ready'), 80);
   setTimeout(() => { try { 挂标题技效(); } catch (e) { console.warn('标题技效挂载失败', e); } }, 700);
   安排随机雷();
+  setTimeout(() => { 量卡片紧凑宽(); 绑定卡片压缩(); }, 800);
+  addEventListener('resize', () => setTimeout(量卡片紧凑宽, 300), { passive: true });
   setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 600);
 
   // 按钮绑定
@@ -484,11 +486,48 @@ function 安排随机雷() {
   随机雷定时 = setTimeout(() => {
     try { 劈随机雷(); } catch (e) { console.warn('随机雷失败', e); }
     安排随机雷();
+  setTimeout(() => { 量卡片紧凑宽(); 绑定卡片压缩(); }, 800);
+  addEventListener('resize', () => setTimeout(量卡片紧凑宽, 300), { passive: true });
   }, 1000 + Math.random() * 1000);
 }
 function 停止随机雷() {
   clearTimeout(随机雷定时);
   随机雷定时 = null;
+}
+
+
+/** 紧凑宽度：标题文字宽度 + 内边距（另一张卡被压缩时的宽度） */
+function 量卡片紧凑宽() {
+  document.querySelectorAll('.entries .entry-card').forEach((卡) => {
+    const 标题 = 卡.querySelector('.entry-body h4');
+    if (!标题) return;
+    const 样式 = getComputedStyle(标题);
+    const 画布 = document.createElement('canvas').getContext('2d');
+    画布.font = `${样式.fontWeight} ${parseFloat(样式.fontSize)}px ${样式.fontFamily}`;
+    const 文字宽 = 画布.measureText(标题.textContent.trim()).width;
+    const 内边 = 2 * (parseFloat(getComputedStyle(卡).paddingLeft) || 24);
+    卡.style.setProperty('--紧凑宽', Math.round(文字宽 + 内边 + 20) + 'px');
+  });
+}
+
+
+/** 悬停哪张：那张加宽 Δ，另一张减窄同样的 Δ（总宽不变，左右对称） */
+function 绑定卡片压缩() {
+  const 卡们 = [...document.querySelectorAll('.entries .entry-card')];
+  if (卡们.length < 2) return;
+  卡们.forEach((卡) => {
+    if (卡.dataset.压缩绑定) return;
+    卡.dataset.压缩绑定 = '1';
+    卡.addEventListener('mouseenter', () => {
+      卡们.forEach((x) => {
+         x.classList.toggle('is-wide', x === 卡);
+         x.classList.toggle('is-narrow', x !== 卡);
+       });
+    });
+    卡.addEventListener('mouseleave', () => {
+      卡们.forEach((x) => x.classList.remove('is-wide', 'is-narrow'));
+    });
+  });
 }
 
 function 进入站点() {
