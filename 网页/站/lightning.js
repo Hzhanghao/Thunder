@@ -392,6 +392,25 @@ export class 闪电背景 {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.唤醒(); });
   }
 
+
+  /** 外部触发一次劈雷（模拟点击），像素坐标相对画布 */
+  在像素劈雷(x, y) {
+    if (this.已停) return;
+    const [ux, uy] = this.转Uv(x, y);
+    const 弧度 = (this.设置.angle * Math.PI) / 180;
+    const sa = Math.sin(弧度);
+    const ca = Math.cos(弧度);
+    const top = (this.视图.width / this.视图.height) * Math.abs(sa) + Math.abs(ca);
+    const st = this.劈雷[this.下一个];
+    this.下一个 = (this.下一个 + 1) % MAX_STRIKES;
+    st.x = ux;
+    st.y = uy;
+    st.reach = top - (-sa * ux + ca * uy) + 0.2;
+    st.born = performance.now();
+    st.seed = Math.random() * 100;
+    this.唤醒();
+  }
+
   调整尺寸() {
     const r = this.canvas.getBoundingClientRect();
     const ratio = Math.min(this.设置.dpr ?? window.devicePixelRatio ?? 1, 2);

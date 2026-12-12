@@ -307,13 +307,14 @@ function 启动() {
   try {
     const 字容器 = document.getElementById('gateTech');
     if (字容器) {
-      window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 900, intro: 'metrics', introDuration: 1.7, sweep: false, guides: false, lineStyle: 'solid', strokeWidth: 0.5, letterSpacing: -0.06, dashLength: 2, dashGap: 2, sweepSpeed: 0.9, 监听: document.getElementById('gateTitle') });
+  window.__技术字 = new 技术字(字容器, { text: '惊蛰', fontWeight: 900, intro: 'metrics', introDuration: 1.7, sweep: true, guides: false, lineStyle: 'dashed', strokeWidth: 0.4, letterSpacing: -0.06, dashLength: 1.5, dashGap: 1.5, sweepSpeed: 0.9, 监听: document.getElementById('gateTitle') });
       document.getElementById('gateTitle').classList.add('tech-on');
     }
   } catch (e) { console.warn('技术字启动失败', e); window.__err = '技术字: ' + ((e && (e.stack || e.message)) || e); }
   更新图标();
   setTimeout(() => $('#gate').classList.add('ready'), 80);
   setTimeout(() => { try { 挂标题技效(); } catch (e) { console.warn('标题技效挂载失败', e); } }, 700);
+  安排随机雷();
   setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 600);
 
   // 按钮绑定
@@ -449,7 +450,44 @@ function 逐字悬停(el) {
   走(el);
 }
 
+
+/** 开屏随机雷：每 1~2 秒在标题左上方 / 右下方空区劈一道（模拟随机点击） */
+let 随机雷定时 = null;
+function 劈随机雷() {
+  if (!液态 || 液态.已停) return;
+  const 画布 = document.getElementById('liquid');
+  const 标题 = document.getElementById('gateTitle');
+  if (!画布 || !标题) return;
+  const 标题盒 = 标题.getBoundingClientRect();
+  const 宽 = 标题盒.width, 高 = 标题盒.height;
+  const 左上 = Math.random() < 0.5;
+  let x, y;
+  if (左上) {
+    x = 标题盒.left - 宽 * (0.12 + Math.random() * 0.38);
+    y = 标题盒.top - 高 * (0.6 + Math.random() * 1.6);
+  } else {
+    x = 标题盒.right + 宽 * (0.08 + Math.random() * 0.34);
+    y = 标题盒.bottom + 高 * (0.35 + Math.random() * 1.2);
+  }
+  x = Math.max(10, Math.min(innerWidth - 10, x));
+  y = Math.max(10, Math.min(innerHeight - 10, y));
+  const 盒 = 画布.getBoundingClientRect();
+  液态.在像素劈雷(x - 盒.left, y - 盒.top);
+}
+function 安排随机雷() {
+  clearTimeout(随机雷定时);
+  随机雷定时 = setTimeout(() => {
+    try { 劈随机雷(); } catch (e) { console.warn('随机雷失败', e); }
+    安排随机雷();
+  }, 1000 + Math.random() * 1000);
+}
+function 停止随机雷() {
+  clearTimeout(随机雷定时);
+  随机雷定时 = null;
+}
+
 function 进入站点() {
+  停止随机雷();
   window.__entered = (window.__entered || 0) + 1;
   const gate = $('#gate');
   if (!gate) return;
