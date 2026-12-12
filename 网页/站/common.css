@@ -354,7 +354,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 .entries .entry-grid{display:flex;gap:clamp(14px,2vw,22px);align-items:stretch;min-height:clamp(220px,34vh,360px)}
 .entries .entry-card{flex:1 1 0%;min-width:0;transition:flex-grow .55s var(--ease),background .3s,box-shadow .3s;
   transform:none !important}
-.entries .entry-card:hover,.entries .entry-card.is-hover{flex-grow:2.3;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.entries .entry-card:hover,.entries .entry-card.is-hover{flex-grow:3.6;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .entries .entry-card .entry-body h4{font-size:clamp(22px,2.4vw,34px);white-space:nowrap}
 .entries .entry-card .entry-body p{font-size:calc(13px*var(--fs))}
 
@@ -409,3 +409,11 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 大标题逐字悬停：描边出现、渐变保留 */
 .hz-ch{display:inline-block;transition:-webkit-text-stroke-color .18s ease}
 .hz-ch:hover,.hz-ch.is-hover{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+
+
+/* 被挤窄的那张：内边距收紧，左侧留白不再多余（标题贴边留一点点） */
+.entries .entry-grid:has(.entry-card:hover) .entry-card:not(:hover),
+.entries .entry-grid:has(.entry-card.is-hover) .entry-card:not(.is-hover){
+  padding-left:clamp(12px,1.4vw,18px) !important;
+  padding-right:clamp(12px,1.4vw,18px) !important;
+}
