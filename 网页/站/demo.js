@@ -64,6 +64,24 @@ class 演示舞台 extends Stage {
   }
 }
 
+
+/** 套用队友的「基础姿势」：否则模型停在模型自带崩坏姿势（手往后张） */
+async function 应用基础姿势到舞台(stage) {
+  try {
+    const 基础 = await (window.safeFetchJson
+      ? window.safeFetchJson('../../句库/基础姿势.json')
+      : (await fetch('../../句库/基础姿势.json', { cache: 'no-store' })).json());
+    if (!基础) return false;
+    stage._applyPoseObject?.(基础);
+    stage._setCurrentAsRestPose?.();
+    console.log('[姿势] 基础姿势已应用:', Object.keys(基础).length, '根骨骼');
+    return true;
+  } catch (e) {
+    console.warn('[姿势] 基础姿势应用失败', e);
+    return false;
+  }
+}
+
 async function 启动舞台() {
   const pane = $('#stage');
   const stage = new 演示舞台(pane, 'avatar');
@@ -82,6 +100,7 @@ async function 启动舞台() {
     } catch (e) { console.warn('模型加载失败', url, e?.message || e); }
   }
   舞台 = stage;
+  await 应用基础姿势到舞台(stage);
   // 相机微调：留出脚部空间
   try {
     const 目标 = stage.controls?.target?.clone?.() || new THREE.Vector3(0, 1, 0);

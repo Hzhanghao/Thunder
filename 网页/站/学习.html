@@ -163,6 +163,13 @@ async function 启动舞台() {
     catch (e) { console.warn('模型加载失败', url, e?.message || e); }
   }
   舞台 = stage;
+  // 套用队友基础姿势（两手抱身前），否则会有手往后张的崩坏姿态
+  try {
+    const 基础 = await fetch('../../句库/基础姿势.json', { cache: 'no-store' }).then((r) => r.json());
+    stage._applyPoseObject?.(基础);
+    stage._setCurrentAsRestPose?.();
+    console.log('[姿势] 基础姿势已应用:', Object.keys(基础).length);
+  } catch (e) { console.warn('[姿势] 基础姿势应用失败', e); }
   // 取景：相机稍微拉远，保证人物完整（右栏是竖长比例，默认取景会偏大）
   try {
     const 目标 = stage.controls?.target?.clone?.() || new THREE.Vector3(0, 1, 0);
