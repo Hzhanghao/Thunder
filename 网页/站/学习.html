@@ -74,45 +74,35 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import * as THREE from 'three';
-import { Stage } from '../js/三维舞台.js';
-import { CONFIG } from '../js/配置.js';
+/* 皮是我们的：轮盘 + 舞台 + 字幕；骨是队友的：简单词手语.js（Stage/冰之女皇/初始姿势/简单词.json/playWord） */
 import { 选项轮盘 } from './option-wheel.js';
 import { 挂标题技效 } from './tech-titles.js';
-import { 加载轮盘数据, 取真实片段, 回退词, 片段统计 } from './learn-data.js';
-import { 记错误 } from './请求.js';
+import { Stage, 初始姿势 } from '../js/三维舞台.js';
+import { CONFIG } from '../js/配置.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
 
-/* ---------- 主题 / 语言 / 字号 ---------- */
-const 存主题 = localStorage.getItem('主题');
-根.dataset.theme = 存主题 || 'light';
+根.dataset.theme = localStorage.getItem('主题') || 'light';
 const 存字号 = localStorage.getItem('字号');
 if (存字号) 根.dataset.size = 存字号;
-const 存语言 = localStorage.getItem('语言');
-if (存语言) 根.dataset.lang = 存语言;
 
-
-/** 图标随主题切换：深色=黑底白条，浅色=反色 */
 function 更新图标() {
   const link = document.getElementById('favicon');
-  if (!link) return;
-  const 暗 = document.documentElement.dataset.theme === 'dark';
+  const 暗 = 根.dataset.theme === 'dark';
   const 路径 = 暗 ? 'assets/icon-dark.png' : 'assets/icon-light.png';
-  link.href = 路径;
+  if (link) link.href = 路径 + '?v=' + Date.now();
   const 品牌 = document.getElementById('brandIcon');
   if (品牌) 品牌.src = 路径;
 }
-
 function 刷新按钮() {
   $('#sizeBtn').textContent = 根.dataset.size === 'large' ? 'A+' : 根.dataset.size === 'senior' ? 'A++' : 'A';
   $('#langBtn').textContent = 根.dataset.lang === 'en' ? '中' : 'EN';
 }
 function 切主题() {
-  const 下一个 = 根.dataset.theme === 'dark' ? 'light' : 'dark';
-  const 切 = () => { 根.dataset.theme = 下一个; localStorage.setItem('主题', 下一个); 舞台?.背景色?.(); 轮盘?.设置主题?.(下一个 === 'dark'); 更新图标(); };
-  if (document.startViewTransition) document.startViewTransition(切); else 切();
+  根.dataset.theme = 根.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('主题', 根.dataset.theme);
+  更新图标();
 }
 function 切字号() {
   const 序 = ['normal', 'large', 'senior'];
@@ -131,7 +121,6 @@ $('#langBtn').onclick = 切语言;
 刷新按钮();
 更新图标();
 
-/* ---------- toast ---------- */
 let toastTimer = 0;
 function toast(msg, ms = 1800) {
   const t = $('#toast');
@@ -141,242 +130,98 @@ function toast(msg, ms = 1800) {
   toastTimer = setTimeout(() => t.classList.remove('on'), ms);
 }
 
-/* ---------- 舞台 ---------- */
-class 学习舞台 extends Stage {
-  背景色() {
-    const dark = 根.dataset.theme === 'dark';
-    this.scene.background = new THREE.Color(dark ? 0x14151a : 0xf4f4f6);
-  }
-}
-let 舞台 = null;
+let 舞台 = null, 词表 = [], 当前 = null, 轮盘 = null;
 
-async function 启动舞台() {
-  const stage = new 学习舞台($('#stage'), 'avatar');
-  await stage.init();
-  stage.背景色();
-  const 候选 = [];
-  const 存 = localStorage.getItem('选中的人模');
-  if (存) 候选.push(存);
-  (CONFIG.avatarUrls || []).forEach((u) => 候选.push(u.startsWith('../') ? '../' + u : u));
-  for (const url of [...new Set(候选)]) {
-    try { await stage.loadModel(encodeURI(url)); break; }
-    catch (e) { console.warn('模型加载失败', url, e?.message || e); }
-  }
-  舞台 = stage;
-  // 套用队友基础姿势（两手抱身前），否则会有手往后张的崩坏姿态
+function 摊平词表(分类们) {
+  const 出 = [];
+  for (const 类 of 分类们) for (const w of 类.words || []) 出.push({ ...w, 分类: 类.name });
+  return 出;
+}
+
+const AVATAR = '../素材/数字人/冰之女皇/Model/Anastasya_Model.fbx';
+let 分类们 = [];
+
+async function 启动() {
   try {
-    const 基础 = await fetch('../../句库/基础姿势.json', { cache: 'no-store' }).then((r) => r.json());
-    stage._applyPoseObject?.(基础);
-    stage._setCurrentAsRestPose?.();
-    console.log('[姿势] 基础姿势已应用:', Object.keys(基础).length);
-  } catch (e) { console.warn('[姿势] 基础姿势应用失败', e); }
-  // 取景：相机稍微拉远，保证人物完整（右栏是竖长比例，默认取景会偏大）
-  try {
-    const 目标 = stage.controls?.target?.clone?.() || new THREE.Vector3(0, 1, 0);
-    stage.camera.position.sub(目标).multiplyScalar(1.2).add(目标);
-    stage.camera.updateProjectionMatrix?.();
-    stage.controls?.update?.();
-  } catch (e) { console.warn('取景调整失败', e); }
-  $('#skeleton')?.classList.add('off');
-  window.__stage = stage;
-  window.__ready = true;
-  // 模型加载期间用户已经选过词：补播一次
-  if (待播词) {
-    const 词 = 待播词;
-    待播词 = '';
-    选词(词).catch((e) => console.warn('[T4] 补播失败', e?.message || e));
-  }
-}
-
-/* ---------- 轮盘：真实词库（T4） ---------- */
-let 轮盘 = null;
-let 学习索引 = new Map();      // 词 → { id, word, duration, categories, pinyin }
-let 当前词名 = '';
-let 切词序号 = 0;              // 并发保护：快速切词时只播最后一次选择
-let 待播词 = '';               // 舞台没就绪时先记下，模型加载完补播
-
-window.__learnIndex = 学习索引;
-window.__learnWheel = null;
-window.__learnLastWord = '';      // T5/T6 验收：最后一个真正播出的词
-window.__learnLastClip = null;
-window.__learnClipStats = () => 片段统计();
-
-/** 字幕：#当前词 显示词，#词提示 显示状态/时长 */
-function 设置字幕(词, 提示) {
-  if (词 != null) $('#当前词').textContent = 词;
-  if (提示 != null) $('#词提示').textContent = 提示;
-}
-
-/** 等舞台/模型就绪（模型异步加载），最多等 最长 毫秒 */
-function 等舞台(最长 = 15000) {
-  if (舞台) return Promise.resolve(true);
-  return new Promise((resolve) => {
-    const 开始 = performance.now();
-    const 查 = () => {
-      if (舞台) return resolve(true);
-      if (performance.now() - 开始 > 最长) return resolve(false);
-      setTimeout(查, 100);
-    };
-    查();
-  });
-}
-
-/** 选词并播放：字幕同步 → clip（内存缓存）→ 舞台.playClip。
-    词没有 3D / clip 404 / 播放失败都只 toast 提示，不抛异常，页面保持可用。 */
-async function 选词(名) {
-  const 词 = String(名 || '').trim();
-  if (!词) return false;
-  当前词名 = 词;
-  设置字幕(词, '加载中…');
-  const 本次 = ++切词序号;
-
-  const 条 = 学习索引.get(词);
-  if (!条 || !条.id) {
-    设置字幕(词, '暂无 3D 动作');
-    toast('暂无 3D 动作');
-    return false;
-  }
-
-  const clip = await 取真实片段(条.id);
-  if (本次 !== 切词序号) return false;           // 已经切到别的词，丢弃这次结果
-  if (!clip) {
-    设置字幕(词, '暂无 3D 动作');
-    toast('暂无 3D 动作');
-    return false;
-  }
-
-  if (!(await 等舞台())) {
-    if (本次 === 切词序号) { 待播词 = 词; 设置字幕(词, '模型加载中…'); }
-    return false;
-  }
-  if (本次 !== 切词序号) return false;
-
-  let 结果 = null;
-  try { 结果 = 舞台?.playClip?.(clip) || null; } catch (e) {
-    记错误('学习页 playClip 异常', e, { word: 词 });
-    console.warn('[T4] playClip 异常', e?.message || e);
-  }
-  if (!结果 || !结果.ok) {
-    设置字幕(词, '3D 播放失败');
-    toast('3D 播放失败');
-    return false;
-  }
-
-  const 时长 = 条.duration > 0 ? 条.duration : Number(clip.duration) || 0;
-  设置字幕(词, '时长 ' + 时长.toFixed(1) + 's');
-  window.__上次片段 = clip;
-  window.__learnLastWord = 词;        // 验收：连切后这里应等于最后一个词
-  window.__learnLastClip = clip;
-  console.log('[T4] clip ' + (clip.name || ('sign_language_word_' + 条.id)) + ' ' + 时长.toFixed(2));
-  return true;
-}
-
-/** 旧链路（回退用）：/api/动作块列表 里「分类=词」的名称 */
-async function 取旧词() {
-  try {
-    const d = await (await fetch('../../api/动作块列表', { cache: 'no-store' })).json();
-    return (d['块'] || [])
-      .filter((b) => (b['分类'] || '') === '词')
-      .map((b) => String(b['名称'] || '').trim())
-      .filter(Boolean);
+    // 骨：队友的 Stage + 初始姿势 + 简单词.json
+    舞台 = new Stage($('#stage'), 'avatar');
+    await 舞台.init();
+    let 模型ok = false;
+    for (const u of [AVATAR, ...(CONFIG.avatarUrls || [])]) {
+      try {
+        const url = u.startsWith('../') ? '../' + u : u;
+        await 舞台.loadModel(encodeURI(url));
+        模型ok = true;
+        break;
+      } catch (e) { console.warn('[学习] 模型失败', u, e?.message || e); }
+    }
+    if (!模型ok) throw new Error('模型加载失败');
+    try {
+      const r = await fetch('../../句库/基础姿势.json', { cache: 'no-store' });
+      if (r.ok) { 初始姿势.写(await r.json()); 初始姿势.应用(舞台); }
+    } catch (e) { console.warn('[学习] 基础姿势失败', e); }
+    window.__stage = 舞台;
+    window.__ready = true;
+    $('#skeleton')?.classList.add('off');
   } catch (e) {
-    记错误('旧词表加载', e);
-    console.warn('[T4] 旧词表不可用', e?.message || e);
-    return [];
+    console.error('[学习] 舞台加载失败', e);
+    window.__err = '舞台: ' + ((e && e.message) || e);
+    $('#skeleton')?.classList.add('off');
+    toast('三维模型加载失败');
   }
-}
 
-/** 启动轮盘：真实词库 has3d 词（分类轮换 60 个）→ 失败回退旧词表 → 再失败内置 10 词 */
-async function 启动轮盘() {
-  let 词们 = [];
-  let 索引 = new Map();
-  let 来源 = '真实词库';
-  try {
-    const 数据 = await 加载轮盘数据();
-    索引 = 数据.索引;
-    词们 = 数据.词们;
-  } catch (e) {
-    记错误('学习页词库加载', e);
-    console.warn('[T4] 真实词库加载失败，回退旧词表', e?.message || e);
-  }
-  if (!词们.length) {
-    来源 = '回退旧词表';
-    词们 = [...new Set(await 取旧词())].filter(Boolean);
-    if (词们.length < 3) { 词们 = [...回退词]; 来源 = '内置词'; }
-    索引 = new Map(词们.map((词) => [词, { id: '', word: 词, duration: 0 }]));
-  }
-  学习索引 = 索引;
-  window.__learnIndex = 索引;
+  // 骨：队友的简单词.json（7 类日常词，含 clip/时长/文字说明）
+  const 清单 = await fetch('../../句库/词库/简单词.json', { cache: 'no-store' }).then((r) => r.json());
+  分类们 = 清单.categories || [];
+  词表 = 摊平词表(分类们);
+  window.__简单词表 = 词表;
+  console.log('[学习] 简单词', 词表.length, '个 /', 分类们.length, '类');
 
-  // 默认停在「爱」（有真实 3D 片段）；词表里没有就停第一个
-  const 默认位 = Math.max(0, 词们.indexOf('爱'));
   轮盘 = new 选项轮盘($('#wheel'), {
-    items: 词们,
-    defaultSelected: 默认位,
-    fontSize: 2.6,
-    spacing: 1.5,
-    curve: 1,
-    tilt: 7,
-    blur: 2,
-    fade: 0.3,
-    inset: 26,
-    dragArea: document.querySelector('.wheel-pane'),
-    onChange: (i, 词) => {
-      选词(词).catch((e) => console.warn('[T4] 选词失败', e?.message || e));
-    },
+    items: 词表.map((w) => w.word),
+    defaultSelected: 0,
+    fontSize: 2.6, spacing: 1.5, curve: 1, tilt: 7, blur: 2, fade: 0.3, inset: 26,
+    onChange: (i) => 选词(i),
   });
-  轮盘.设置主题?.(根.dataset.theme === 'dark');
-  window.__轮盘 = 轮盘;
+  window.__学习轮盘 = 轮盘;
+  选词(0);
   setTimeout(() => 挂标题技效(), 400);
-  window.__learnWheel = 轮盘;
-  console.log('[T4] 轮盘就绪 items=' + 词们.length + ' index=' + 索引.size + ' 来源=' + 来源);
+}
 
-  // 字幕和轮盘选中项对齐：有真实片段就顺手播一段，页面打开就有演示
-  const 默认词 = 词们[默认位];
-  设置字幕(默认词, '滚轮切换，右侧演示对应手语');
-  if (学习索引.get(默认词)?.id) {
-    选词(默认词).catch((e) => console.warn('[T4] 初始播放失败', e?.message || e));
-  } else {
-    设置字幕(默认词, '暂无 3D 动作');
+async function 选词(i) {
+  const 词 = 词表[i];
+  if (!词) return;
+  当前 = 词;
+  $('#当前词').textContent = 词.word;
+  $('#词提示').textContent = 词.分类 + ' · ' + (词.duration ? 词.duration.toFixed(1) + 's' : '') + (词.desc ? ' · ' + 词.desc : '');
+  window.__learnLastWord = 词.word;
+  if (!舞台) return;
+  try {
+    const clip = await fetch('../../句库/手语动作/clips/' + 词.clip, { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error('clip ' + r.status); return r.json(); });
+    const r = 舞台.playClip(clip);
+    window.__learnLastClip = 词.clip;
+    if (r && r.ok === false) toast('这个词暂时没有 3D 动作');
+  } catch (e) {
+    console.warn('[学习] 播放失败', 词.word, e);
+    toast('播放失败：' + 词.word);
   }
 }
 
-/** 验收/调试入口：按词选中并播放（轮盘同步移动；已在该词则直接重播） */
-window.__learnSelect = async (名) => {
-  const 词 = String(名 || '').trim();
-  if (!词) return false;
-  const i = 轮盘?.设置?.items?.indexOf?.(词) ?? -1;
-  if (轮盘 && i >= 0 && 轮盘.selected !== i) {
-    轮盘.应用目标(i, true);
-    return true;
-  }
-  return 选词(词);
-};
-/** 验收/调试入口：重播当前词 */
-window.__learnPlay = () => 选词(当前词名);
-
-$('#播放词').onclick = () => {
-  if (!当前词名) return;
-  选词(当前词名).catch((e) => console.warn('[T4] 重播失败', e?.message || e));
+$('#播放词').onclick = () => { if (当前) 选词(词表.indexOf(当前)); };
+window.__learnSelect = (名) => {
+  const i = 词表.findIndex((w) => w.word === 名);
+  if (i < 0) return false;
+  轮盘?.应用目标(i, true);
+  选词(i);
+  return true;
 };
 
-/* ---------- 返回顶部 ---------- */
 const 上 = $('#toTop');
 addEventListener('scroll', () => 上.classList.toggle('on', scrollY > innerHeight * 0.6), { passive: true });
 上.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
-/* ---------- 启动 ---------- */
-启动轮盘().catch((e) => {
-  记错误('轮盘启动', e);
-  console.error('轮盘启动失败', e);
-  window.__err = '轮盘: ' + ((e && e.message) || e);
-});
-启动舞台().catch((e) => {
-  记错误('学习页舞台启动', e);
-  console.error('舞台启动失败', e);
-  window.__err = '舞台: ' + ((e && (e.stack || e.message)) || e);
-  $('#skeleton')?.classList.add('off');
-});
+启动().catch((e) => { console.error(e); window.__err = '学习: ' + ((e && e.message) || e); $('#skeleton')?.classList.add('off'); });
 </script>
 </body>
 </html>
