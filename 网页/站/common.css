@@ -428,3 +428,11 @@ section{padding:clamp(72px,11vh,140px) 0}
   min-height:calc(1.6em * 2);
 }
 .entries .entry-card .entry-num{text-align:left}
+
+
+/* 编号 01/02：居中 + 彩虹渐变 */
+.entries .entry-card .entry-num{
+  text-align:center !important; width:100% !important; margin:0 auto !important;
+  background:var(--rainbow) !important;-webkit-background-clip:text !important;background-clip:text !important;
+  color:transparent !important; font-weight:600; letter-spacing:.3em;
+}
