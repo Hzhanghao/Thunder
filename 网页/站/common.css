@@ -409,3 +409,33 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 大标题逐字悬停：描边出现、渐变保留 */
 .hz-ch{display:inline-block;transition:-webkit-text-stroke-color .18s ease}
 .hz-ch:hover,.hz-ch.is-hover{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+
+
+/* ===== 入口两卡：悬停时两张一起压缩成对称方块，描述淡出 ===== */
+.entries .entry-grid{display:flex !important;justify-content:center !important;align-items:center !important;
+  gap:clamp(16px,2.2vw,28px) !important;min-height:clamp(300px,40vh,420px)}
+.entries .entry-card{
+  --卡宽: min(46vw, 560px);
+  width:var(--卡宽); min-width:0; flex:0 0 auto;
+  min-height:clamp(200px,26vh,260px) !important;
+  padding:clamp(20px,2.4vw,30px) !important;
+  display:flex; flex-direction:column; justify-content:space-between;
+  transform:none !important; position:relative; overflow:hidden;
+  transition:width .5s var(--ease), min-height .5s var(--ease), padding .5s var(--ease), background .3s;
+}
+/* 悬停：整组压缩（两张一起），宽度=标题宽+内边距，高度≈宽度 → 方块 */
+.entries .entry-grid:hover .entry-card,
+.entries .entry-grid.is-hover .entry-card{
+  width:var(--紧凑宽, 300px);
+  min-height:var(--紧凑宽, 300px) !important;
+  justify-content:center;
+}
+.entries .entry-card .entry-body p{
+  transition:opacity .28s ease, max-height .4s ease;
+  max-height:3em; overflow:hidden;
+}
+.entries .entry-grid:hover .entry-card .entry-body p,
+.entries .entry-grid.is-hover .entry-card .entry-body p{opacity:0;max-height:0}
+.entries .entry-grid:hover .entry-card .entry-num,
+.entries .entry-grid.is-hover .entry-card .entry-num{opacity:.5}
+.entries .entry-card .entry-num{transition:opacity .3s}
