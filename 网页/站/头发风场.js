@@ -99,9 +99,14 @@ function 帧(now) {
   if (阵风.开始 < 0 && 时钟 >= 阵风.下次) {
     阵风.开始 = 时钟;
     阵风.持续 = (参数.阵风最短持续 + Math.random() * (参数.阵风最长持续 - 参数.阵风最短持续)) / 1000;
-    // 每次阵风方向随机，但和上一次不要一模一样（转个 60° 以上）
+    // 阵风只吹"前半球"：左 / 前 / 右（-75° ~ +75°），不往后、不上下乱吹
     阵风.上一方向 = 阵风.方向;
-    阵风.方向 = 阵风.上一方向 + (Math.random() < 0.5 ? -1 : 1) * (Math.PI / 3 + Math.random() * Math.PI * 0.7);
+    const 扇区 = [-75, -45, -20, 0, 20, 45, 75];
+    let 选 = 扇区[Math.floor(Math.random() * 扇区.length)];
+    if (Math.abs(选 - 阵风.上一方向 * 180 / Math.PI) < 15) 选 = 选 > 0 ? 选 - 35 : 选 + 35;   // 别和上次太像
+    阵风.方向 = 选 * Math.PI / 180;
+    window.__上次阵风方向 = 选;   // 便于验收：应始终在 -75 ~ 75
+    window.__阵风方向记录 = (window.__阵风方向记录 || []).concat([选]);
     window.__阵风次数 = (window.__阵风次数 || 0) + 1;
     console.log('[风] 阵风', (阵风.持续 * 1000).toFixed(0) + 'ms', '方向', (阵风.方向 * 180 / Math.PI).toFixed(0) + '°');
   }
@@ -125,7 +130,7 @@ function 帧(now) {
 
   // 基础微风：幅度起伏 + 方向缓慢漂移（让"风有方向"）
   const 微风 = 0.6 + 0.4 * Math.sin(t * 0.75 + 0.4) * Math.sin(t * 0.31 + 1.7);
-  const 基础风向 = Math.sin(t * 0.23) * 0.9 + Math.sin(t * 0.11 + 1.2) * 0.5;   // 慢速左右漂
+  const 基础风向 = (Math.sin(t * 0.23) * 0.55 + Math.sin(t * 0.11 + 1.2) * 0.25);   // 只在左右 ±20° 内慢漂
   const 度 = Math.PI / 180;
   const 幅 = {
     hair:     参数.头发最大角 * 度 * 参数.幅度 * 风强,
@@ -162,8 +167,14 @@ function 帧(now) {
     const 阵A = dirX * 基准幅 * 层增益 * 1.25 * 到风;
     const 阵B = dirZ * 基准幅 * 层增益 * 1.25 * 到风;
 
+    const 上限表 = { hair: 24, earring: 30, ornament: 16, sleeve: 14, bow: 12 };
+    const 上限 = (上限表[g.类型] || 16) * Math.PI / 180;
+    let ax = 摆A + 偏A + 阵A;
+    let az = 摆B + 偏B + 阵B;
+    const 合 = Math.hypot(ax, az);
+    if (合 > 上限) { const k2 = 上限 / 合; ax *= k2; az *= k2; }   // 不违背物理：不无限折弯
     const q = g.base.clone();
-    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(摆A + 偏A + 阵A, 0, 摆B + 偏B + 阵B, 'XYZ'));
+    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(ax, 0, az, 'XYZ'));
     g.bone.quaternion.copy(q.multiply(dq));
   }
 
