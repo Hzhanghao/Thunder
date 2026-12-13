@@ -20,8 +20,8 @@ const 参数 = {
   发饰最大角: 2.6,      // 度：后面发饰 / 配件
   袖子最大角: 3.4,      // 度：袖子垂落（布料更软，摆幅更大但更慢）
   蝴蝶结最大角: 2.0,    // 度：蝴蝶结/飘带
-  阵风最小间隔: 3500,   // ms
-  阵风最大间隔: 8000,   // ms
+  阵风最小间隔: 6000,   // ms
+  阵风最大间隔: 12000,   // ms
   阵风最短持续: 700,    // ms
   阵风最长持续: 1400,   // ms
   阵风放大: 2.8,        // 阵风时幅度倍率
@@ -39,14 +39,18 @@ const 阵风 = {
   上一方向: 0,
 };
 
-/** 平滑包络：缓升 25% → 保持 → 缓降 45%（不再"一下子恢复"） */
+/** 阵风包络：缓升 → 保持 → 加速下落（像被风吹起后靠重力落下），末尾允许一点点回摆 */
 function 阵风包络(k) {
   if (k <= 0 || k >= 1) return 0;
-  const 升 = 0.35, 降开始 = 0.6;
+  const 升 = 0.28, 落开始 = 0.52;
   const smooth = (x) => x * x * (3 - 2 * x);
-  if (k < 升) return smooth(k / 升);
-  if (k < 降开始) return 1;
-  return smooth(Math.max(0, (1 - k) / (1 - 降开始)));
+  if (k < 升) return smooth(k / 升);            // 缓升（风渐强）
+  if (k < 落开始) return 1;                       // 保持（吹起来）
+  const u = (k - 落开始) / (1 - 落开始);
+  // 加速下落：先慢后快（1 - u^1.7），末尾叠一个很小的回摆
+  const 落 = 1 - Math.pow(u, 1.7);
+  const 回摆 = Math.sin(u * Math.PI * 2.2) * 0.06 * (u > 0.72 ? (u - 0.72) / 0.28 : 0);
+  return Math.max(0, 落 + 回摆);
 }
 
 let THREE = null;
@@ -167,15 +171,24 @@ function 帧(now) {
     const 阵A = dirX * 基准幅 * 层增益 * 1.25 * 到风;
     const 阵B = dirZ * 基准幅 * 层增益 * 1.25 * 到风;
 
+    // 物理化：把「风方向」转成每根骨骼的局部旋转轴，绕它倾倒（任何风向都正确）
     const 上限表 = { hair: 24, earring: 30, ornament: 16, sleeve: 14, bow: 12 };
     const 上限 = (上限表[g.类型] || 16) * Math.PI / 180;
     let ax = 摆A + 偏A + 阵A;
     let az = 摆B + 偏B + 阵B;
     const 合 = Math.hypot(ax, az);
-    if (合 > 上限) { const k2 = 上限 / 合; ax *= k2; az *= k2; }   // 不违背物理：不无限折弯
-    const q = g.base.clone();
-    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(ax, 0, az, 'XYZ'));
-    g.bone.quaternion.copy(q.multiply(dq));
+    if (合 > 上限) { const k2 = 上限 / 合; ax *= k2; az *= k2; }
+    const 倾角 = Math.hypot(ax, az);
+    if (倾角 < 1e-5) continue;
+
+    // 让骨骼朝 (ax, az) 这一侧的「风推方向」倒
+    const 风向世界 = new THREE.Vector3(ax, 0, az).normalize();
+    const 轴世界 = new THREE.Vector3(0, 1, 0).cross(风向世界).normalize();
+    const 父四元数 = new THREE.Quaternion();
+    (g.bone.parent || g.bone).getWorldQuaternion(父四元数);
+    const 轴局部 = 轴世界.clone().applyQuaternion(父四元数.clone().invert()).normalize();
+    const dq = new THREE.Quaternion().setFromAxisAngle(轴局部, 倾角);
+    g.bone.quaternion.copy(g.base).multiply(dq);
   }
 
   window.__阵风强度 = +(阵风.强度).toFixed(2);
