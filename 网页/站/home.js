@@ -486,9 +486,10 @@ function 进入站点() {
   const gate = $('#gate');
   if (!gate) return;
   const site = $('#site');
-  // 立刻生效，不等动画：先保证"能进去"
-  gate.style.display = 'none';
-  gate.dataset.enter = '1';
+    // 开屏 1.8s 淡出，站点同步淡入
+    gate.dataset.enter = '1';
+    gate.classList.add('is-out');
+    setTimeout(() => { gate.style.display = 'none'; }, 1850);
   if (site) {
     site.classList.add('is-on');
     site.setAttribute('aria-hidden', 'false');

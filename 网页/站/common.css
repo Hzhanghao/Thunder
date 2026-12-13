@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   background:var(--bg);box-shadow:0 0 60px rgba(0,0,0,.4)}
 
 /* ================= 站内 ================= */
-.site{opacity:0;transition:opacity .5s var(--ease)}
+.site{opacity:0;transition:opacity 1.8s var(--ease)}
 .site.is-on{opacity:1}
 .site.is-on .reveal,.site.is-on [data-g]{opacity:1}
 .site.is-on{opacity:1}
@@ -432,3 +432,7 @@ section{padding:clamp(72px,11vh,140px) 0}
   background:var(--rainbow) !important;-webkit-background-clip:text !important;background-clip:text !important;
   color:transparent !important; font-weight:600; letter-spacing:.3em;
 }
+
+/* 开屏淡出：1.8s */
+.gate{transition:opacity 1.8s var(--ease)}
+.gate.is-out{opacity:0;pointer-events:none}
