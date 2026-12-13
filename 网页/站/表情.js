@@ -41,6 +41,7 @@ export function 眨一次(种类 = 'A', 强度 = 1) {
   const 左 = `Eye_Wink${种类}_L`;
   const 右 = `Eye_Wink${种类}_R`;
   if (!有形态(左) && !有形态(右)) return false;
+  window.__眨眼次数 = (window.__眨眼次数 || 0) + 1;
   const 开始 = performance.now();
   const 闭 = 90, 开 = 130;
   const 步 = (now) => {
@@ -64,7 +65,7 @@ export function 眨一次(种类 = 'A', 强度 = 1) {
 }
 
 /** 随机眨眼：每 2.5~6.5 秒一次，偶尔连眨两下 */
-export function 启动眨眼(间隔最小 = 2500, 间隔最大 = 6500) {
+export function 启动眨眼(间隔最小 = 1100, 间隔最大 = 2800) {
   if (已启动) return;
   已启动 = true;
   const 排 = () => {
