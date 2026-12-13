@@ -1,17 +1,0 @@
-slides=10  size=13.33x7.50in
-[1] pics=1 charts=0 notes=98 :: 2026“无界杯”UESTC AI 挑战赛 · 深度学习赛道 | ✦ | 观行知意 | ACTION RECOGNITION | A题成果汇报 | 咕咕嘎嘎队
-[2] pics=1 charts=0 notes=152 :: ✦ | 结论 / RESULT | 结论先行：338 / 46672.53% 与 65.50% | 338 | / 466 | 公开验证集正确段数 · 466 段
-[3] pics=1 charts=0 notes=148 :: ✦ | 赛题与数据 / TASK | 赛题：四通道时序片段 → 40 类动作 | 同步视频4 通道 | Depth_Color 3ch | 深度伪彩
-[4] pics=1 charts=0 notes=127 :: ✦ | 方法 / SYSTEM | 三分支 + 条件融合把补充模块放在最可能出错的位置 | 同步视频4 通道 | 32 帧 / 128 × 128三尺度中心裁剪 | 16 帧 / 224 × 2244 个运动区域视图
-[5] pics=1 charts=0 notes=157 :: ✦ | 方法 / 三分支 | 三条分支：R34 主判断DINO 局部 · S3D 条件 | 整幅 | 中心 90% | 中心 80%
-[6] pics=1 charts=0 notes=147 :: ✦ | 方法 / FUSION | 几何融合，决定 S3D | 未剪枝：P_final = 0.8Q + 0.2P_S；剪枝：仍用 Q | 各支路职责 | R34
-[7] pics=1 charts=1 notes=142 :: ✦ | 实验 / PROGRESSION | 从 327 到 338：每一步补什么 | 读图 | 起点 327 段 | 历史 R34 soup 的最高配置
-[8] pics=2 charts=0 notes=186 :: ✦ | 分析与讨论 / PER CLASS | 动作幅度不同表现各异 | 每类 F1 的两端 | 最好 | Wash face · Lie down
-[9] pics=1 charts=0 notes=164 :: ✦ | 总结 / TAKEAWAY | 针对性模块补足 | 固定主分支 + 四个针对性模块，把公开验证从 327 推到 338 | 338 / 466　·　72.5322%　·　65.4950% | 先处理零 F1 类
-[10] pics=1 charts=0 notes=25 :: 谢谢 | 请批评指正 | THANK YOU | 咕咕嘎嘎队　王方俊　王涣森　朱文辰 | 2026“无界杯”UESTC AI 挑战赛 · 深度学习赛道 | ✦
-TOTAL pics=11 charts=1
-残留 '/ 20': False
-残留 '20 页': False
-残留 '十二分钟': False
-第1页 页脚: []
-第10页 页脚: []
