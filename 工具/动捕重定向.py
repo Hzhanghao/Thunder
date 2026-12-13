@@ -15,6 +15,7 @@ import glob
 import json
 import math
 import os
+import sys
 
 import numpy as np
 
@@ -251,8 +252,10 @@ def build_clip(rig, landmarks, name=None):
                 continue
             # 方向平滑（对抗关键点抖动）
             sm = smooth[side]
-            for key in ("upper", "fore", "hand"):
+            for key in ("upper", "fore", "hand", "palm"):
                 if tg.get(key) is None:
+                    if key == "palm":
+                        continue          # 手心法线缺失就跳过，别拿别的方向顶替
                     tg[key] = sm.get(key, rig.d_rest_world.get(up, X))
                 prev = sm.get(key)
                 sm[key] = norm(tg[key] if prev is None else (0.45 * prev + 0.55 * tg[key]))
@@ -340,6 +343,23 @@ def build_clip(rig, landmarks, name=None):
             "source": landmarks["video"]}
 
 
+def 后处理(clip, rig):
+    """统一走 工具/动作后处理.py：绕轴翻滚去翻转 + 自适应去抖。
+
+    重定向出来的片段**必须**过这一步 —— 掌心法线在深度方向不稳，会把手腕绕自身长轴
+    翻 120~180°，直接播放就是"手指不停颤抖 + 指尖扫出穿模"。
+    """
+    try:
+        sys.dont_write_bytecode = True      # 别在 工具/ 里留 __pycache__
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from 动作后处理 import process_clip, DEFAULTS     # noqa: PLC0415
+        changed, st = process_clip(clip, rig.raw, dict(DEFAULTS), dry_run=False)
+        return st
+    except Exception as e:                                  # noqa: BLE001
+        print("  ! 后处理失败（片段仍会写出，但抖动未清理）：", e)
+        return {}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rig", required=True)
@@ -358,10 +378,12 @@ def main():
     for f in files:
         lm = json.load(open(f, encoding="utf-8"))
         clip = build_clip(rig, lm)
+        st = 后处理(clip, rig)          # 必须：去翻滚 + 去抖（见函数注释）
         path = os.path.join(args.out, os.path.splitext(os.path.basename(f))[0] + ".json")
         with open(path, "w", encoding="utf-8") as fp:
             json.dump(clip, fp, ensure_ascii=False, separators=(",", ":"))
-        print("生成", path, "骨骼", len(clip["tracks"]), "时长", clip["duration"])
+        print("生成", path, "骨骼", len(clip["tracks"]), "时长", clip["duration"],
+              "| 去翻滚", st.get("rollFlips", 0), "帧")
 
 
 if __name__ == "__main__":

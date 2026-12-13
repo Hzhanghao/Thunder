@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>volume probe</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../网页/第三方/three/three.module.js",
+    "three/addons/": "../../网页/第三方/three/addons/",
+    "@pixiv/three-vrm": "../../网页/第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="bar">probing</div>
+<script type="module">
+import { Stage } from '../../网页/js/三维舞台.js?v=29';
+import * as THREE from 'three';
+
+const bar = document.getElementById('bar');
+const AVATAR = '../../素材/数字人/冰之女皇/Model/Anastasya_Model.fbx';
+const post = (name, obj) => fetch('/__write/' + name + '.json', { method: 'POST', body: JSON.stringify(obj) });
+
+function sortNum(a) { return a.sort((x, y) => x - y); }
+function pick(a, p) {
+  if (!a.length) return null;
+  sortNum(a);
+  return a[Math.min(a.length - 1, Math.floor(p * a.length))];
+}
+function r4(x) { return x == null ? null : Math.round(x * 10000) / 10000; }
+
+async function main() {
+  const pane = document.createElement('div');
+  pane.style.cssText = 'position:fixed;left:0;top:0;width:600px;height:600px;';
+  pane.innerHTML = '<canvas></canvas>';
+  document.body.appendChild(pane);
+
+  const stage = new Stage(pane, 'avatar');
+  await stage.init();
+  await stage.loadModel(encodeURI(AVATAR));
+  stage.mixer.update(0);
+  stage.model.updateMatrixWorld(true);
+
+  const wp = (n) => {
+    const b = stage.model.getObjectByName(n);
+    if (!b) return null;
+    const v = new THREE.Vector3();
+    b.updateWorldMatrix(true, false);
+    b.getWorldPosition(v);
+    return v;
+  };
+
+  // 1) 把身体+衣服的蒙皮顶点烘到世界坐标（扁平数组，避免大量对象）
+  const wanted = ['Body', 'Cloth01'];
+  const clouds = {};
+  const counts = {};
+  const tmp = new THREE.Vector3();
+  stage.model.traverse((o) => {
+    if (!o.isMesh && !o.isSkinnedMesh) return;
+    if (!o.visible || !o.geometry || !o.geometry.attributes.position) return;
+    if (wanted.indexOf(o.name) < 0) return;
+    const pos = o.geometry.attributes.position;
+    const n = pos.count;
+    const arr = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      tmp.fromBufferAttribute(pos, i);
+      if (o.isSkinnedMesh && o.applyBoneTransform) o.applyBoneTransform(i, tmp);
+      tmp.applyMatrix4(o.matrixWorld);
+      arr[i * 3] = tmp.x; arr[i * 3 + 1] = tmp.y; arr[i * 3 + 2] = tmp.z;
+    }
+    clouds[o.name] = arr;
+    counts[o.name] = n;
+  });
+
+  const out = { counts: counts, spine: {}, head: {}, arms: {}, hands: {} };
+
+  // 2) 躯干：沿 骨盆→颈 折线分桶，统计径向距离分位
+  const chainNames = ['Bip001_Pelvis', 'Bip001_Spine', 'Bip001_Spine1', 'Bip001_Spine2', 'Bip001_Neck'];
+  const jp = [];
+  for (let i = 0; i < chainNames.length; i++) {
+    const p = wp(chainNames[i]);
+    if (p) jp.push(p);
+  }
+  out.spine.worldPos = jp.map((p) => [r4(p.x), r4(p.y), r4(p.z)]);
+  const segs = [];
+  let totalLen = 0;
+  for (let i = 0; i < jp.length - 1; i++) {
+    const a = jp[i], b = jp[i + 1];
+    const L = a.distanceTo(b);
+    segs.push({ ax: a.x, ay: a.y, az: a.z, ex: b.x, ey: b.y, ez: b.z, L: L, s0: totalLen });
+    totalLen += L;
+  }
+  const yLo = Math.min.apply(null, jp.map((p) => p.y)) - 0.03;
+  const yHi = Math.max.apply(null, jp.map((p) => p.y)) + 0.03;
+  const BINS = 14;
+  const buckets = [];
+  for (let i = 0; i < BINS; i++) buckets.push([]);
+  for (const key in clouds) {
+    const arr = clouds[key];
+    for (let i = 0; i < arr.length; i += 3) {
+      const x = arr[i], y = arr[i + 1], z = arr[i + 2];
+      if (y < yLo || y > yHi) continue;
+      let bestD = 1e9, bestS = 0;
+      for (let g = 0; g < segs.length; g++) {
+        const s = segs[g];
+        const vx = x - s.ax, vy = y - s.ay, vz = z - s.az;
+        const dx = s.ex - s.ax, dy = s.ey - s.ay, dz = s.ez - s.az;
+        let t = (vx * dx + vy * dy + vz * dz) / (s.L * s.L || 1);
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        const qx = vx - dx * t, qy = vy - dy * t, qz = vz - dz * t;
+        const d = Math.sqrt(qx * qx + qy * qy + qz * qz);
+        if (d < bestD) { bestD = d; bestS = (s.s0 + t * s.L) / totalLen; }
+      }
+      if (bestD > 1e8) continue;
+      const bin = Math.min(BINS - 1, Math.max(0, Math.floor(bestS * BINS)));
+      buckets[bin].push(bestD);
+    }
+  }
+  out.spine.bins = buckets.map((b, i) => ({
+    s: Math.round(((i + 0.5) / BINS) * 1000) / 1000, n: b.length,
+    p50: r4(pick(b.slice(), 0.5)), p85: r4(pick(b.slice(), 0.85)),
+    p95: r4(pick(b.slice(), 0.95)), max: r4(pick(b.slice(), 1))
+  }));
+
+  // 3) 头：颈以上顶点的包围盒与半径
+  const neck = wp('Bip001_Neck');
+  const headPts = [];
+  for (const key in clouds) {
+    const arr = clouds[key];
+    for (let i = 0; i < arr.length; i += 3) {
+      if (arr[i + 1] > neck.y + 0.03) headPts.push([arr[i], arr[i + 1], arr[i + 2]]);
+    }
+  }
+  if (headPts.length) {
+    let mnx = 1e9, mny = 1e9, mnz = 1e9, mxx = -1e9, mxy = -1e9, mxz = -1e9;
+    for (let i = 0; i < headPts.length; i++) {
+      const p = headPts[i];
+      if (p[0] < mnx) mnx = p[0]; if (p[0] > mxx) mxx = p[0];
+      if (p[1] < mny) mny = p[1]; if (p[1] > mxy) mxy = p[1];
+      if (p[2] < mnz) mnz = p[2]; if (p[2] > mxz) mxz = p[2];
+    }
+    const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, cz = (mnz + mxz) / 2;
+    const ds = [];
+    for (let i = 0; i < headPts.length; i++) {
+      const p = headPts[i];
+      ds.push(Math.sqrt((p[0] - cx) * (p[0] - cx) + (p[1] - cy) * (p[1] - cy) + (p[2] - cz) * (p[2] - cz)));
+    }
+    out.head = {
+      center: [r4(cx), r4(cy), r4(cz)],
+      box: [[r4(mnx), r4(mny), r4(mnz)], [r4(mxx), r4(mxy), r4(mxz)]],
+      n: headPts.length, p50: r4(pick(ds.slice(), 0.5)),
+      p85: r4(pick(ds.slice(), 0.85)), p97: r4(pick(ds.slice(), 0.97))
+    };
+  }
+
+  // 4) 四肢粗细：轴线 20%~80% 区段的径向距离
+  function tube(aName, bName) {
+    const a = wp(aName), b = wp(bName);
+    if (!a || !b) return null;
+    const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+    const L = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    if (L < 1e-6) return null;
+    const ux = dx / L, uy = dy / L, uz = dz / L;
+    const ds = [];
+    for (const key in clouds) {
+      const arr = clouds[key];
+      for (let i = 0; i < arr.length; i += 3) {
+        const vx = arr[i] - a.x, vy = arr[i + 1] - a.y, vz = arr[i + 2] - a.z;
+        const t = vx * ux + vy * uy + vz * uz;
+        if (t < L * 0.2 || t > L * 0.8) continue;
+        const rx = vx - ux * t, ry = vy - uy * t, rz = vz - uz * t;
+        const rr = Math.sqrt(rx * rx + ry * ry + rz * rz);
+        if (rr > 0.14) continue;
+        ds.push(rr);
+      }
+    }
+    return { n: ds.length, p50: r4(pick(ds.slice(), 0.5)), p85: r4(pick(ds.slice(), 0.85)), p95: r4(pick(ds.slice(), 0.95)) };
+  }
+  for (let i = 0; i < 2; i++) {
+    const side = i === 0 ? 'L' : 'R';
+    out.arms[side + '_UpperArm'] = tube('Bip001_' + side + '_UpperArm', 'Bip001_' + side + '_Forearm');
+    out.arms[side + '_Forearm'] = tube('Bip001_' + side + '_Forearm', 'Bip001_' + side + '_Hand');
+    out.hands[side] = tube('Bip001_' + side + '_Hand', 'Bip001_' + side + '_Finger2');
+  }
+
+  await post('体积标定', out);
+  bar.textContent = 'done';
+}
+
+main().catch((e) => {
+  bar.textContent = 'error: ' + e;
+  post('标定错误', { error: String(e && e.stack || e) });
+});
+</script>
+</body>
+</html>

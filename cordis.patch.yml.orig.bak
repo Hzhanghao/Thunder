@@ -1,0 +1,57 @@
+# 原始文件备份（改动前，2026-12-13 23:44 读取）
+# 实际路径：C:\Users\seabot\.dsh\profiles\desktop\cordis.patch.yml
+# 唯一改动：给 deepseek-v4.1-flash-1017 增加了 input: [text, image]
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      cilai:
+        displayName: 词来
+        apiKeyEnv: CILAI_API_KEY
+        api: openai-completions
+        baseURL: https://token.iflink.tech/v1
+        models:
+          - id: MiniMax-H3
+            name: MiniMax-H3
+          - id: qwen3.8-flash
+            name: qwen3.8-flash
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+          - id: seedance-2.5
+            name: seedance-2.5
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
+    performanceUsage: detailed
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    usage: detailed
+    developerTools: true
+    purpose: null
+    process: standard
+    completion: api-key
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: cilai
+    model: deepseek-v4.1-flash-1017
+    reasoningEffort: medium

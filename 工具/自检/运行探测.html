@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>运行探测（开发自检用）</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../网页/第三方/three/three.module.js",
+    "three/addons/": "../../网页/第三方/three/addons/",
+    "@pixiv/three-vrm": "../../网页/第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="bar">probing</div>
+<script type="module">
+// 在真实浏览器里跑一遍：模型加载 → 播一段手语动作 → 看动作修正有没有真的介入。
+import { Stage, 初始姿势 } from '../../网页/js/三维舞台.js?v=30';
+
+const AVATAR = '../../素材/数字人/冰之女皇/Model/Anastasya_Model.fbx';
+const CLIP = '../../句库/手语动作/clips/sign_language_word_00000002.json';
+const bar = document.getElementById('bar');
+const out = { errors: [], frames: 0 };
+const post = (o) => fetch('/__write/运行探测.json', { method: 'POST', body: JSON.stringify(o) });
+
+window.addEventListener('error', (e) => out.errors.push(String(e.message)));
+window.addEventListener('unhandledrejection', (e) => out.errors.push('promise: ' + String(e.reason)));
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function main() {
+  const pane = document.createElement('div');
+  pane.style.cssText = 'position:fixed;left:0;top:0;width:640px;height:640px;';
+  pane.innerHTML = '<canvas></canvas><span class="pane-hint"></span>';
+  document.body.appendChild(pane);
+
+  const stage = new Stage(pane, 'avatar');
+  await stage.init();
+  await stage.loadModel(encodeURI(AVATAR));
+  out.loaded = true;
+  out.fixerOk = !!stage._修正?.ok;
+  out.smoothTargets = stage._修正?._smoothTargets?.length ?? 0;
+
+  try {
+    const r = await fetch('../句库/基础姿势.json', { cache: 'no-store' });
+    if (r.ok) { const p = await r.json(); 初始姿势.写(p); 初始姿势.应用(stage); }
+  } catch (e) { out.errors.push('基础姿势: ' + e); }
+
+  const clip = await fetch(CLIP, { cache: 'no-store' }).then((r) => r.json());
+  const played = stage.playClip(clip);
+  out.played = played;
+
+  // 采样若干帧，记录修正器状态
+  const samples = [];
+  const t0 = performance.now();
+  let last = -1;
+  while (performance.now() - t0 < 1600) {
+    await sleep(50);
+    const info = stage.motionFixInfo();
+    const a = stage._signAction;
+    const realT = a ? a.time : -1;
+    if (realT !== last) {
+      last = realT;
+      samples.push({
+        t: +realT.toFixed(3),
+        pushL: +(info?.推离?.L ?? 0).toFixed(4),
+        pushR: +(info?.推离?.R ?? 0).toFixed(4),
+        resid: +(info?.残余 ?? 0).toFixed(4),
+      });
+    }
+  }
+  out.frames = samples.length;
+  out.samples = samples.slice(0, 60);
+  out.advanced = samples.length > 3 && samples[samples.length - 1].t > samples[0].t;
+  out.maxPush = samples.reduce((m, s) => Math.max(m, s.pushL, s.pushR), 0);
+  out.maxResid = samples.reduce((m, s) => Math.max(m, s.resid), 0);
+  bar.textContent = 'done';
+  await post(out);
+}
+
+main().catch(async (e) => {
+  out.errors.push(String((e && e.stack) || e));
+  bar.textContent = 'error';
+  await post(out);
+});
+</script>
+</body>
+</html>

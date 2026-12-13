@@ -1,0 +1,889 @@
+====================================================================================================
+[Slide 1]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP cover-kicker] (0.66,0.92) 4.17x0.29
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.92) 4.17x0.29 sizes=[13.5] :: 2026“无界杯”UESTC AI 挑战赛 · 深度学习赛道
+  [GROUP cover-star] (12.15,0.68) 0.38x0.51
+    TEXT_BOX (17) 'TextBox 5' (12.15,0.68) 0.38x0.51 sizes=[24.0] :: ✦
+  [GROUP cover-title] (0.65,1.97) 6.50x2.34
+    TEXT_BOX (17) 'TextBox 7' (0.65,1.97) 3.75x1.33 sizes=[63.0] :: 观行知意
+    TEXT_BOX (17) 'TextBox 8' (0.65,3.17) 6.50x0.67 sizes=[31.5] :: ACTION RECOGNITION
+    TEXT_BOX (17) 'TextBox 9' (0.65,3.82) 1.87x0.48 sizes=[22.5] :: A题成果汇报
+  [GROUP cover-pill] (0.67,4.71) 2.74x0.46
+    AUTO_SHAPE (1) 'Rectangle 11' (0.67,4.71) 2.50x0.46 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 12' (1.41,4.83) 1.01x0.29 sizes=[13.5] :: 咕咕嘎嘎队
+    TEXT_BOX (17) 'TextBox 13' (3.41,4.83) 0.00x0.23 sizes=[] :: 
+  TEXT_BOX (17) 'TextBox 15' (0.66,5.78) 2.20x0.29 sizes=[13.5] :: 王方俊　王涣森　朱文辰
+  [GROUP cover-hero] (9.35,2.33) 2.18x3.07
+    TEXT_BOX (17) 'TextBox 18' (9.35,2.33) 2.14x1.90 sizes=[90.0] :: 338
+    TEXT_BOX (17) 'TextBox 19' (10.50,3.79) 1.03x0.67 sizes=[31.5] :: / 466
+    TEXT_BOX (17) 'TextBox 20' (9.37,4.49) 1.80x0.29 sizes=[13.5] :: 公开验证集正确段数
+    TEXT_BOX (17) 'TextBox 21' (9.37,4.82) 1.56x0.29 sizes=[13.5] :: Accuracy 72.53%
+    TEXT_BOX (17) 'TextBox 22' (9.37,5.11) 1.66x0.29 sizes=[13.5] :: Macro-F1 65.50%
+  [GROUP cover-repr] (9.38,5.83) 3.00x1.26
+    AUTO_SHAPE (1) 'Rectangle 24' (9.38,5.83) 0.92x0.92 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 25' (9.76,5.97) 0.15x0.15 sizes=[] :: 
+    FREEFORM (5) 'Freeform 26' (9.81,6.12) 0.02x0.25 sizes=[] :: 
+    FREEFORM (5) 'Freeform 27' (9.83,6.19) 0.19x0.23 sizes=[] :: 
+    FREEFORM (5) 'Freeform 28' (9.65,6.19) 0.17x0.21 sizes=[] :: 
+    FREEFORM (5) 'Freeform 29' (9.81,6.38) 0.12x0.31 sizes=[] :: 
+    FREEFORM (5) 'Freeform 30' (9.60,6.38) 0.21x0.29 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 31' (10.42,5.83) 0.92x0.92 sizes=[] :: 
+    FREEFORM (5) 'Freeform 32' (10.85,6.04) 0.02x0.33 sizes=[] :: 
+    FREEFORM (5) 'Freeform 33' (10.88,6.19) 0.19x0.23 sizes=[] :: 
+    FREEFORM (5) 'Freeform 34' (10.69,6.19) 0.17x0.21 sizes=[] :: 
+    FREEFORM (5) 'Freeform 35' (10.85,6.38) 0.12x0.31 sizes=[] :: 
+    FREEFORM (5) 'Freeform 36' (10.65,6.38) 0.21x0.29 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 37' (10.84,6.01) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 38' (10.84,6.16) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 39' (10.82,6.16) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 40' (10.97,6.28) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 41' (11.03,6.39) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 42' (10.70,6.26) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 43' (10.66,6.36) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 44' (10.82,6.34) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 45' (10.93,6.51) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 46' (10.95,6.66) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 47' (10.72,6.49) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 48' (10.61,6.64) 0.06x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 49' (11.46,5.83) 0.92x0.92 sizes=[] :: 
+    AUTO_SHAPE (1) 'Ellipse 50' (11.84,5.97) 0.15x0.15 sizes=[] :: 
+    FREEFORM (5) 'Freeform 51' (11.90,6.12) 0.02x0.25 sizes=[] :: 
+    FREEFORM (5) 'Freeform 52' (11.92,6.19) 0.19x0.23 sizes=[] :: 
+    FREEFORM (5) 'Freeform 53' (11.73,6.19) 0.17x0.21 sizes=[] :: 
+    FREEFORM (5) 'Freeform 54' (11.90,6.38) 0.12x0.31 sizes=[] :: 
+    FREEFORM (5) 'Freeform 55' (11.69,6.38) 0.21x0.29 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 56' (9.60,6.83) 0.46x0.26 sizes=[12.0] :: MASK
+    TEXT_BOX (17) 'TextBox 57' (10.64,6.83) 0.46x0.26 sizes=[12.0] :: POSE
+    TEXT_BOX (17) 'TextBox 58' (11.52,6.83) 0.79x0.26 sizes=[12.0] :: SALIENCY
+  [GROUP cover-strip] (0.67,6.73) 1.92x0.06
+    AUTO_SHAPE (1) 'Rectangle 60' (0.67,6.73) 0.58x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 61' (1.33,6.73) 0.58x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 62' (2.00,6.73) 0.58x0.06 sizes=[] :: 
+====================================================================================================
+[Slide 2]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP toc-title] (1.51,0.88) 10.31x1.90
+    TEXT_BOX (17) 'TextBox 3' (1.51,0.88) 10.31x1.90 sizes=[90.0] :: CONTENTS
+    TEXT_BOX (17) 'TextBox 4' (5.72,1.24) 1.90x1.33 sizes=[63.0] :: 目录
+    TEXT_BOX (17) 'TextBox 5' (5.91,2.40) 1.52x0.29 sizes=[13.5] :: 六个部分 · 20 页
+  [GROUP toc-panels] (1.00,2.81) 11.33x3.65
+    [GROUP toc-01] (1.00,3.44) 1.75x3.02
+      AUTO_SHAPE (1) 'Rectangle 7' (1.00,3.44) 1.75x3.02 sizes=[] :: 
+      [GROUP Group 13] (1.69,3.90) 0.37x0.37
+        FREEFORM (5) 'Freeform 8' (1.86,4.06) 0.04x0.04 sizes=[] :: 
+        FREEFORM (5) 'Freeform 9' (1.78,3.99) 0.19x0.19 sizes=[] :: 
+        FREEFORM (5) 'Freeform 10' (1.69,3.90) 0.37x0.37 sizes=[] :: 
+        FREEFORM (5) 'Freeform 11' (1.93,3.91) 0.11x0.11 sizes=[] :: 
+        FREEFORM (5) 'Freeform 12' (1.88,4.03) 0.06x0.06 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 14' (1.20,5.13) 0.23x0.29 sizes=[13.5] :: 01
+      TEXT_BOX (17) 'TextBox 15' (1.20,5.42) 1.23x0.35 sizes=[16.5] :: 结论与结果
+      TEXT_BOX (17) 'TextBox 16' (1.20,5.77) 0.63x0.26 sizes=[12.0] :: RESULT
+      TEXT_BOX (17) 'TextBox 17' (1.20,6.08) 0.20x0.26 sizes=[12.0] :: 03
+    [GROUP toc-02] (2.92,3.12) 1.75x3.33
+      AUTO_SHAPE (1) 'Rectangle 19' (2.92,3.12) 1.75x3.33 sizes=[] :: 
+      [GROUP Group 23] (3.64,3.60) 0.31x0.34
+        FREEFORM (5) 'Freeform 20' (3.64,3.60) 0.31x0.11 sizes=[] :: 
+        FREEFORM (5) 'Freeform 21' (3.64,3.66) 0.31x0.17 sizes=[] :: 
+        FREEFORM (5) 'Freeform 22' (3.64,3.77) 0.31x0.17 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 24' (3.12,5.13) 0.23x0.29 sizes=[13.5] :: 02
+      TEXT_BOX (17) 'TextBox 25' (3.12,5.42) 1.23x0.35 sizes=[16.5] :: 赛题与数据
+      TEXT_BOX (17) 'TextBox 26' (3.12,5.77) 1.05x0.26 sizes=[12.0] :: TASK & DATA
+      TEXT_BOX (17) 'TextBox 27' (3.12,6.08) 0.48x0.26 sizes=[12.0] :: 04–05
+    [GROUP toc-03] (4.83,2.81) 1.75x3.65
+      AUTO_SHAPE (1) 'Rectangle 29' (4.83,2.81) 1.75x3.65 sizes=[] :: 
+      [GROUP Group 32] (5.56,3.31) 0.31x0.31
+        FREEFORM (5) 'Freeform 30' (5.63,3.31) 0.23x0.23 sizes=[] :: 
+        FREEFORM (5) 'Freeform 31' (5.56,3.38) 0.23x0.23 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 33' (5.03,5.13) 0.23x0.29 sizes=[13.5] :: 03
+      TEXT_BOX (17) 'TextBox 34' (5.03,5.42) 1.23x0.35 sizes=[16.5] :: 方法与融合
+      TEXT_BOX (17) 'TextBox 35' (5.04,5.77) 0.70x0.26 sizes=[12.0] :: METHOD
+      TEXT_BOX (17) 'TextBox 36' (5.04,6.08) 0.48x0.26 sizes=[12.0] :: 06–11
+    [GROUP toc-04] (6.75,2.81) 1.75x3.65
+      AUTO_SHAPE (1) 'Rectangle 38' (6.75,2.81) 1.75x3.65 sizes=[] :: 
+      [GROUP Group 43] (7.45,3.31) 0.34x0.32
+        FREEFORM (5) 'Freeform 39' (7.45,3.46) 0.11x0.15 sizes=[] :: 
+        FREEFORM (5) 'Freeform 40' (7.68,3.38) 0.11x0.23 sizes=[] :: 
+        FREEFORM (5) 'Freeform 41' (7.57,3.31) 0.11x0.31 sizes=[] :: 
+        FREEFORM (5) 'Freeform 42' (7.47,3.61) 0.27x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 44' (6.95,5.13) 0.23x0.29 sizes=[13.5] :: 04
+      TEXT_BOX (17) 'TextBox 45' (6.95,5.42) 1.23x0.35 sizes=[16.5] :: 实验与结果
+      TEXT_BOX (17) 'TextBox 46' (6.95,5.77) 1.03x0.26 sizes=[12.0] :: EXPERIMENT
+      TEXT_BOX (17) 'TextBox 47' (6.95,6.08) 0.48x0.26 sizes=[12.0] :: 12–13
+    [GROUP toc-05] (8.67,3.12) 1.75x3.33
+      AUTO_SHAPE (1) 'Rectangle 49' (8.67,3.12) 1.75x3.33 sizes=[] :: 
+      [GROUP Group 54] (9.37,3.60) 0.34x0.34
+        FREEFORM (5) 'Freeform 50' (9.41,3.60) 0.15x0.15 sizes=[] :: 
+        FREEFORM (5) 'Freeform 51' (9.37,3.83) 0.23x0.11 sizes=[] :: 
+        FREEFORM (5) 'Freeform 52' (9.62,3.60) 0.06x0.15 sizes=[] :: 
+        FREEFORM (5) 'Freeform 53' (9.66,3.83) 0.06x0.11 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 55' (8.87,5.13) 0.23x0.29 sizes=[13.5] :: 05
+      TEXT_BOX (17) 'TextBox 56' (8.87,5.42) 1.23x0.35 sizes=[16.5] :: 分析与讨论
+      TEXT_BOX (17) 'TextBox 57' (8.87,5.77) 0.79x0.26 sizes=[12.0] :: ANALYSIS
+      TEXT_BOX (17) 'TextBox 58' (8.87,6.08) 0.48x0.26 sizes=[12.0] :: 14–17
+    [GROUP toc-06] (10.58,3.44) 1.75x3.02
+      AUTO_SHAPE (1) 'Rectangle 60' (10.58,3.44) 1.75x3.02 sizes=[] :: 
+      [GROUP Group 64] (11.29,3.91) 0.34x0.34
+        FREEFORM (5) 'Freeform 61' (11.29,4.18) 0.08x0.08 sizes=[] :: 
+        FREEFORM (5) 'Freeform 62' (11.55,3.91) 0.08x0.08 sizes=[] :: 
+        FREEFORM (5) 'Freeform 63' (11.32,3.95) 0.29x0.27 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 65' (10.78,5.13) 0.23x0.29 sizes=[13.5] :: 06
+      TEXT_BOX (17) 'TextBox 66' (10.78,5.42) 1.23x0.35 sizes=[16.5] :: 总结与团队
+      TEXT_BOX (17) 'TextBox 67' (10.79,5.77) 0.81x0.26 sizes=[12.0] :: SUMMARY
+      TEXT_BOX (17) 'TextBox 68' (10.79,6.08) 0.48x0.26 sizes=[12.0] :: 18–20
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 71' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 72' (0.66,7.00) 2.33x0.26 sizes=[12.0] :: 观行知意 · 338 方案技术报告
+    TEXT_BOX (17) 'TextBox 73' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 02 / 20
+====================================================================================================
+[Slide 3]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.44
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.35x0.29 sizes=[13.5] :: 结论 / RESULT
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.92) 3.88x1.15 sizes=[31.5] :: 结论先行：338 / 46672.53% 与 65.50%
+    FREEFORM (5) 'Line 6' (0.67,1.98) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.96) 0.75x0.03 sizes=[] :: 
+  [GROUP hero-result] (0.65,2.33) 4.47x3.24
+    TEXT_BOX (17) 'TextBox 9' (0.65,2.33) 2.14x1.90 sizes=[90.0] :: 338
+    TEXT_BOX (17) 'TextBox 10' (3.02,3.21) 1.03x0.67 sizes=[31.5] :: / 466
+    TEXT_BOX (17) 'TextBox 11' (0.66,3.94) 2.62x0.29 sizes=[13.5] :: 公开验证集正确段数 · 466 段
+    TEXT_BOX (17) 'TextBox 12' (0.66,4.53) 0.90x0.29 sizes=[13.5] :: Accuracy
+    TEXT_BOX (17) 'TextBox 13' (0.65,4.74) 2.01x0.83 sizes=[39.0] :: 72.53%
+    TEXT_BOX (17) 'TextBox 14' (3.12,4.53) 0.95x0.29 sizes=[13.5] :: Macro-F1
+    TEXT_BOX (17) 'TextBox 15' (3.10,4.74) 2.01x0.83 sizes=[39.0] :: 65.50%
+  [GROUP support-facts] (6.24,2.25) 6.43x3.09
+    [GROUP fact-params] (6.24,2.25) 3.14x1.32
+      FREEFORM (5) 'Line 17' (6.25,2.25) 3.12x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 18' (6.24,2.44) 0.81x0.29 sizes=[13.5] :: 参数总量
+      TEXT_BOX (17) 'TextBox 19' (6.24,2.86) 1.60x0.48 sizes=[22.5] :: 93,154,301
+      TEXT_BOX (17) 'TextBox 20' (6.24,3.31) 1.28x0.26 sizes=[12.0] :: 低于 100M 上限
+    [GROUP fact-time] (9.53,2.25) 3.14x1.32
+      FREEFORM (5) 'Line 22' (9.54,2.25) 3.12x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 23' (9.53,2.44) 1.82x0.29 sizes=[13.5] :: 初始化 + 466 段推理
+      TEXT_BOX (17) 'TextBox 24' (9.53,2.86) 1.39x0.48 sizes=[22.5] :: 113.918 s
+      TEXT_BOX (17) 'TextBox 25' (9.54,3.31) 0.99x0.26 sizes=[12.0] :: RTX 3080 Ti
+    [GROUP fact-latency] (6.24,4.02) 3.14x1.32
+      FREEFORM (5) 'Line 27' (6.25,4.02) 3.12x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 28' (6.24,4.22) 1.80x0.29 sizes=[13.5] :: 平均单段（除首段）
+      TEXT_BOX (17) 'TextBox 29' (6.24,4.63) 1.68x0.48 sizes=[22.5] :: 238.077 ms
+      TEXT_BOX (17) 'TextBox 30' (6.24,5.08) 0.75x0.26 sizes=[12.0] :: 毫秒 / 段
+    [GROUP fact-replay] (9.53,4.02) 3.14x1.32
+      FREEFORM (5) 'Line 32' (9.54,4.02) 3.12x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 33' (9.53,4.22) 1.62x0.29 sizes=[13.5] :: CPU 匿名输入复验
+      TEXT_BOX (17) 'TextBox 34' (9.53,4.63) 1.35x0.48 sizes=[22.5] :: 466 / 466
+      TEXT_BOX (17) 'TextBox 35' (9.54,5.08) 1.43x0.26 sizes=[12.0] :: 预测类别逐条一致
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 41' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 42' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 43' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 03 / 20
+====================================================================================================
+[Slide 4]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.71x0.29 sizes=[13.5] :: 赛题与数据 / TASK
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 7.41x0.67 sizes=[31.5] :: 赛题：四通道时序片段 → 40 类动作
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP input-diagram] (0.66,2.40) 6.42x3.08
+    AUTO_SHAPE (1) 'Rectangle 9' (0.67,3.54) 1.15x0.94 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 10' (0.86,3.73) 0.77x0.56 sizes=[13.5] :: 同步视频4 通道
+    AUTO_SHAPE (1) 'Line 11' (1.81,3.04) 0.27x0.83 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 12' (1.81,4.15) 0.27x0.75 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 13' (2.08,2.71) 1.67x0.65 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 14' (2.24,2.83) 1.35x0.26 sizes=[12.0] :: Depth_Color 3ch
+    TEXT_BOX (17) 'TextBox 15' (2.56,3.06) 0.72x0.26 sizes=[12.0] :: 深度伪彩
+    AUTO_SHAPE (1) 'Rectangle 16' (2.08,4.58) 1.67x0.65 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 17' (2.63,4.71) 0.57x0.26 sizes=[12.0] :: IR 1ch
+    TEXT_BOX (17) 'TextBox 18' (2.56,4.94) 0.72x0.26 sizes=[12.0] :: 红外灰度
+    TEXT_BOX (17) 'TextBox 19' (2.47,2.40) 0.90x0.26 sizes=[12.0] :: 按帧号对齐
+    AUTO_SHAPE (1) 'Line 20' (3.75,3.03) 0.42x0.82 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 21' (3.75,4.17) 0.42x0.74 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 22' (4.17,3.54) 1.56x0.94 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 23' (4.30,3.73) 1.30x0.56 sizes=[13.5] :: 4 通道时序片段≤ 32 帧
+    AUTO_SHAPE (1) 'Line 24' (5.73,4.01) 0.21x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 25' (5.94,3.54) 1.15x0.94 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 26' (6.22,3.73) 0.58x0.56 sizes=[13.5] :: 40 类分类头
+    TEXT_BOX (17) 'TextBox 27' (0.66,5.27) 0.00x0.20 sizes=[] :: 
+  [GROUP task-facts] (7.49,2.29) 5.18x4.30
+    [GROUP task-fact-size] (7.49,2.29) 5.18x1.05
+      FREEFORM (5) 'Line 29' (7.50,2.29) 5.17x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 30' (7.49,2.49) 1.83x0.29 sizes=[13.5] :: 单帧尺寸 / 样例上限
+      TEXT_BOX (17) 'TextBox 31' (7.49,2.86) 2.49x0.48 sizes=[22.5] :: 304 × 228 / 32 对
+    [GROUP task-fact-classes] (7.49,3.44) 5.18x1.05
+      FREEFORM (5) 'Line 33' (7.50,3.44) 5.17x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 34' (7.49,3.63) 0.81x0.29 sizes=[13.5] :: 类别空间
+      TEXT_BOX (17) 'TextBox 35' (7.49,4.01) 2.91x0.48 sizes=[22.5] :: 40 类（编号 0–39）
+    [GROUP task-fact-split] (7.49,4.58) 5.18x1.05
+      FREEFORM (5) 'Line 37' (7.50,4.58) 5.17x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 38' (7.49,4.78) 2.46x0.29 sizes=[13.5] :: 训练 / 公开验证 / 隐藏测试
+      TEXT_BOX (17) 'TextBox 39' (7.49,5.15) 2.41x0.48 sizes=[22.5] :: 1,995 / 466 / 470
+    [GROUP task-fact-budget] (7.49,5.73) 5.18x0.86
+      FREEFORM (5) 'Line 41' (7.50,5.73) 5.17x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 42' (7.49,5.90) 2.23x0.29 sizes=[13.5] :: 参数上限 · 无额外传感器
+      TEXT_BOX (17) 'TextBox 43' (7.49,6.11) 1.06x0.48 sizes=[22.5] :: 100M
+  [GROUP note] (0.66,6.06) 0.00x0.23
+    TEXT_BOX (17) 'TextBox 46' (0.66,6.06) 0.00x0.23 sizes=[] :: 
+  [GROUP footer] (0.67,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 48' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 50' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 04 / 20
+====================================================================================================
+[Slide 5]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.71x0.29 sizes=[13.5] :: 赛题与数据 / DATA
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 2.35x0.67 sizes=[31.5] :: 针对性调整
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP longtail-count] (0.66,2.37) 11.15x0.70
+    TEXT_BOX (17) 'TextBox 9' (0.66,2.37) 4.65x0.39 sizes=[18.0] :: 40 类验证样本：最少 3 段，最多 55 段
+    TEXT_BOX (17) 'TextBox 10' (0.66,2.78) 3.65x0.29 sizes=[13.5] :: 466 段公开验证中，23 / 40 类不足 10 段
+    AUTO_SHAPE (1) 'Rectangle 11' (5.00,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 12' (5.31,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 13' (5.62,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 14' (5.94,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 15' (6.25,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 16' (6.56,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 17' (6.88,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 18' (7.19,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 19' (7.50,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 20' (7.81,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 21' (8.12,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 22' (8.44,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 23' (8.75,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 24' (9.06,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 25' (9.38,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 26' (9.69,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 27' (10.00,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 28' (10.31,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 29' (10.62,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 30' (10.94,2.46) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 31' (5.00,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 32' (5.31,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 33' (5.62,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 34' (5.94,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 35' (6.25,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 36' (6.56,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 37' (6.88,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 38' (7.19,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 39' (7.50,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 40' (7.81,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 41' (8.12,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 42' (8.44,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 43' (8.75,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 44' (9.06,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 45' (9.38,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 46' (9.69,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 47' (10.00,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 48' (10.31,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 49' (10.62,2.77) 0.23x0.23 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 50' (10.94,2.77) 0.23x0.23 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 51' (11.37,2.48) 0.44x0.26 sizes=[12.0] :: 23 类
+    TEXT_BOX (17) 'TextBox 52' (11.37,2.79) 0.44x0.26 sizes=[12.0] :: 17 类
+  [GROUP difficulty-columns] (0.66,3.67) 10.46x1.69
+    [GROUP difficulty-longtail] (0.66,3.69) 2.43x1.67
+      [GROUP Group 58] (0.71,3.69) 0.28x0.26
+        FREEFORM (5) 'Freeform 54' (0.71,3.81) 0.09x0.12 sizes=[] :: 
+        FREEFORM (5) 'Freeform 55' (0.90,3.75) 0.09x0.19 sizes=[] :: 
+        FREEFORM (5) 'Freeform 56' (0.81,3.69) 0.09x0.25 sizes=[] :: 
+        FREEFORM (5) 'Freeform 57' (0.73,3.94) 0.22x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 59' (0.66,4.10) 1.08x0.39 sizes=[18.0] :: 长尾样本
+      TEXT_BOX (17) 'TextBox 60' (0.66,4.49) 2.42x0.87 sizes=[13.5] :: 最少类 3 段，最多类 55 段。尾部少答对或误报一两段，Macro-F1 就明显变化。
+    [GROUP difficulty-small] (4.82,3.72) 2.83x1.64
+      [GROUP Group 64] (4.88,3.72) 0.28x0.19
+        FREEFORM (5) 'Freeform 62' (5.07,3.74) 0.09x0.14 sizes=[] :: 
+        FREEFORM (5) 'Freeform 63' (4.88,3.72) 0.19x0.19 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 65' (4.82,4.10) 1.61x0.39 sizes=[18.0] :: 远距离小动作
+      TEXT_BOX (17) 'TextBox 66' (4.83,4.49) 2.83x0.87 sizes=[13.5] :: 手机、电视、游戏多在坐姿完成。镜头拉远后，手机与遥控器只剩少数像素。
+    [GROUP difficulty-sensor] (8.99,3.67) 2.13x1.69
+      [GROUP Group 71] (9.03,3.67) 0.32x0.27
+        FREEFORM (5) 'Freeform 68' (9.19,3.77) 0.01x0.06 sizes=[] :: 
+        FREEFORM (5) 'Freeform 69' (9.03,3.67) 0.32x0.27 sizes=[] :: 
+        FREEFORM (5) 'Freeform 70' (9.19,3.88) 0.01x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 72' (8.99,4.10) 1.34x0.39 sizes=[18.0] :: 深度与红外
+      TEXT_BOX (17) 'TextBox 73' (8.99,4.49) 2.12x0.87 sizes=[13.5] :: 深度图空洞与红外弱纹理进一步削弱手部细节；三类 F1 为 0，共 15 段。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 79' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 80' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 81' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 05 / 20
+====================================================================================================
+[Slide 6]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.44
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.39x0.29 sizes=[13.5] :: 方法 / SYSTEM
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.92) 6.60x1.15 sizes=[31.5] :: 三分支 + 条件融合把补充模块放在最可能出错的位置
+    FREEFORM (5) 'Line 6' (0.67,1.98) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.96) 0.75x0.03 sizes=[] :: 
+  [GROUP system-flow] (0.66,2.12) 11.81x4.12
+    AUTO_SHAPE (1) 'Rectangle 9' (0.67,3.44) 1.15x1.04 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 10' (0.86,3.65) 0.77x0.56 sizes=[13.5] :: 同步视频4 通道
+    AUTO_SHAPE (1) 'Line 11' (1.81,2.94) 0.38x0.92 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 12' (1.81,3.96) 0.38x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 13' (1.81,4.08) 0.38x0.90 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 14' (2.19,2.50) 1.77x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 15' (2.48,2.62) 1.20x0.51 sizes=[12.0] :: 32 帧 / 128 × 128三尺度中心裁剪
+    AUTO_SHAPE (1) 'Rectangle 16' (2.19,3.54) 1.77x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 17' (2.42,3.66) 1.30x0.51 sizes=[12.0] :: 16 帧 / 224 × 2244 个运动区域视图
+    AUTO_SHAPE (1) 'Rectangle 18' (2.19,4.58) 1.77x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 19' (2.46,4.70) 1.23x0.51 sizes=[12.0] :: 16 帧 / 224 × 224缩放到 160 × 160
+    AUTO_SHAPE (1) 'Line 20' (3.96,2.92) 0.31x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 21' (3.96,3.96) 0.31x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 22' (3.96,5.00) 0.31x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 23' (4.27,2.50) 1.77x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 24' (4.68,2.64) 0.94x0.54 sizes=[12.0, 13.5] :: R(2+1)D-34 / 主分支 P_R
+    AUTO_SHAPE (1) 'Rectangle 25' (4.27,3.54) 1.77x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 26' (4.65,3.68) 1.02x0.54 sizes=[12.0, 13.5] :: DINOv2-S / 区域分支 P_D
+    AUTO_SHAPE (1) 'Rectangle 27' (4.27,4.58) 1.77x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 28' (4.66,4.72) 0.99x0.54 sizes=[12.0, 13.5] :: S3D / 条件分支 P_S
+    AUTO_SHAPE (1) 'Line 29' (6.04,2.92) 0.62x0.62 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 30' (6.04,3.96) 0.62x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Line 31' (6.04,4.38) 0.62x0.62 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 32' (6.67,3.12) 1.88x1.25 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 33' (7.03,3.22) 1.14x1.06 sizes=[12.0, 13.5] :: 第一阶段融合 / P_R^0.75 / P_D^0.25 / P_L^0.5 → Q
+    TEXT_BOX (17) 'TextBox 34' (8.81,2.12) 1.97x0.26 sizes=[12.0] :: 仅当上界可能改变 top-1
+    AUTO_SHAPE (1) 'Line 35' (8.54,2.97) 0.42x0.78 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 36' (8.96,2.45) 1.67x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 37' (9.23,2.58) 1.13x0.54 sizes=[12.0, 13.5] :: S3D 条件执行 / 0.8Q + 0.2P_S
+    AUTO_SHAPE (1) 'Line 38' (9.79,3.28) 0.00x0.52 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 39' (8.96,3.80) 1.67x0.83 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 40' (9.20,3.93) 1.18x0.54 sizes=[12.0, 13.5] :: 29 / 35 复判 / 重分配两类质量
+    TEXT_BOX (17) 'TextBox 41' (10.74,4.10) 1.73x0.26 sizes=[12.0] :: 仅 top-1 为 29/35 时
+    AUTO_SHAPE (1) 'Line 42' (9.79,4.64) 0.00x0.62 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 43' (8.96,5.26) 1.67x0.62 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 44' (9.32,5.45) 0.95x0.29 sizes=[13.5] :: 输出 40 类
+    TEXT_BOX (17) 'TextBox 45' (0.66,6.04) 0.00x0.20 sizes=[] :: 
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 47' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 48' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 49' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 06 / 20
+====================================================================================================
+[Slide 7]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.44
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.53x0.29 sizes=[13.5] :: 方法 / BRANCH 1
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.92) 4.41x1.15 sizes=[31.5] :: 主分支 R(2+1)D-34固定 328 段权重当底座
+    FREEFORM (5) 'Line 6' (0.67,1.98) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.96) 0.75x0.03 sizes=[] :: 
+  [GROUP scale-diagram] (1.24,2.60) 3.50x3.19
+    AUTO_SHAPE (1) 'Rectangle 9' (1.25,2.60) 2.71x2.71 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 10' (1.39,2.74) 2.44x2.44 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 11' (1.52,2.88) 2.17x2.17 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 12' (2.40,3.30) 0.41x0.29 sizes=[13.5] :: 整幅
+    TEXT_BOX (17) 'TextBox 13' (2.18,3.69) 0.84x0.29 sizes=[13.5] :: 中心 90%
+    TEXT_BOX (17) 'TextBox 14' (2.18,4.09) 0.84x0.29 sizes=[13.5] :: 中心 80%
+    TEXT_BOX (17) 'TextBox 15' (2.03,4.66) 1.16x0.39 sizes=[18.0] :: 128 × 128
+    TEXT_BOX (17) 'TextBox 16' (1.24,5.51) 3.50x0.29 sizes=[13.5] :: 1.0 / 0.9 / 0.8 三尺度前向并平均概率
+  [GROUP branch-facts] (6.24,2.48) 4.37x3.34
+    [GROUP Group 21] (6.31,2.48) 0.25x0.25
+      FREEFORM (5) 'Freeform 18' (6.31,2.48) 0.25x0.12 sizes=[] :: 
+      FREEFORM (5) 'Freeform 19' (6.31,2.60) 0.25x0.06 sizes=[] :: 
+      FREEFORM (5) 'Freeform 20' (6.31,2.67) 0.25x0.06 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 22' (6.24,2.99) 1.21x0.29 sizes=[13.5] :: 输入与初始化
+    TEXT_BOX (17) 'TextBox 23' (6.24,3.24) 2.63x0.74 sizes=[18.0] :: 32 帧 · 128 × 128IG65M → Kinetics-400
+    TEXT_BOX (17) 'TextBox 24' (6.24,4.30) 0.81x0.29 sizes=[13.5] :: 结构修改
+    TEXT_BOX (17) 'TextBox 25' (6.24,4.60) 4.37x0.39 sizes=[18.0] :: stem 扩为四通道，替换 40 类分类头
+    TEXT_BOX (17) 'TextBox 26' (6.24,5.13) 1.21x0.29 sizes=[13.5] :: 正式权重状态
+    TEXT_BOX (17) 'TextBox 27' (6.24,5.43) 4.09x0.39 sizes=[18.0] :: 不再微调，固定为封存的 328 段版
+  [GROUP branch-metrics] (0.65,5.92) 12.02x0.55
+    FREEFORM (5) 'Line 29' (0.67,5.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 30' (0.65,5.99) 1.35x0.48 sizes=[22.5] :: 328 / 466
+    TEXT_BOX (17) 'TextBox 31' (2.60,6.11) 4.49x0.29 sizes=[13.5] :: 单独 Accuracy 70.3863% · Macro-F1 63.5274%
+    TEXT_BOX (17) 'TextBox 32' (12.67,6.11) 0.00x0.23 sizes=[] :: 
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 34' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 35' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 36' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 07 / 20
+====================================================================================================
+[Slide 8]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.53x0.29 sizes=[13.5] :: 方法 / BRANCH 2
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 7.27x0.67 sizes=[31.5] :: DINOv2-S：只在运动区域看局部
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP time-strip] (0.66,2.48) 5.11x3.05
+    [GROUP Group 11] (0.73,2.48) 0.25x0.25
+      FREEFORM (5) 'Freeform 9' (0.79,2.48) 0.19x0.19 sizes=[] :: 
+      FREEFORM (5) 'Freeform 10' (0.73,2.54) 0.19x0.19 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 12' (1.16,2.51) 2.57x0.29 sizes=[13.5] :: 从 16 帧缓存选 4 个时间位置
+    AUTO_SHAPE (1) 'Rectangle 13' (0.83,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 14' (1.15,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 15' (1.46,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 16' (1.77,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 17' (2.08,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 18' (2.40,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 19' (2.71,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 20' (3.02,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 21' (3.33,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 22' (3.65,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 23' (3.96,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 24' (4.27,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 25' (4.58,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 26' (4.90,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 27' (5.21,3.12) 0.25x0.31 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 28' (5.52,3.12) 0.25x0.31 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 29' (0.99,3.62) 0.57x0.26 sizes=[12.0] :: 第 2 帧
+    TEXT_BOX (17) 'TextBox 30' (2.24,3.62) 0.57x0.26 sizes=[12.0] :: 第 6 帧
+    TEXT_BOX (17) 'TextBox 31' (3.75,3.62) 0.67x0.26 sizes=[12.0] :: 第 11 帧
+    TEXT_BOX (17) 'TextBox 32' (5.00,3.62) 0.67x0.26 sizes=[12.0] :: 第 15 帧
+    TEXT_BOX (17) 'TextBox 33' (0.66,4.24) 3.19x0.29 sizes=[13.5] :: 先比较相邻帧，定位运动最密集区域
+    TEXT_BOX (17) 'TextBox 34' (0.66,4.59) 2.90x0.29 sizes=[13.5] :: 160 × 160 窗口放大到 224 × 224
+    TEXT_BOX (17) 'TextBox 35' (0.66,4.94) 3.25x0.29 sizes=[13.5] :: 红外 0.67 + 深度伪彩 0.33 → 三通道
+    TEXT_BOX (17) 'TextBox 36' (0.66,5.30) 0.00x0.23 sizes=[] :: 
+  [GROUP dino-facts] (6.23,2.51) 6.43x3.23
+    TEXT_BOX (17) 'TextBox 38' (6.24,2.51) 1.41x0.29 sizes=[13.5] :: 主干与训练范围
+    TEXT_BOX (17) 'TextBox 39' (6.24,2.81) 2.70x0.39 sizes=[18.0] :: ViT-S/14（DINOv2）
+    TEXT_BOX (17) 'TextBox 40' (6.24,3.26) 2.38x0.29 sizes=[13.5] :: 前部 Transformer 层冻结
+    TEXT_BOX (17) 'TextBox 41' (6.24,3.61) 3.20x0.29 sizes=[13.5] :: 只训练最后 4 个 Transformer 块、
+    TEXT_BOX (17) 'TextBox 42' (6.24,3.90) 2.94x0.29 sizes=[13.5] :: 末端归一化层与分类头，共 10 轮
+    FREEFORM (5) 'Line 43' (6.25,4.42) 6.42x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 44' (6.24,4.63) 1.01x0.29 sizes=[13.5] :: 单独准确率
+    TEXT_BOX (17) 'TextBox 45' (6.23,4.85) 2.12x0.67 sizes=[31.5] :: 52.1459%
+    TEXT_BOX (17) 'TextBox 46' (6.24,5.44) 2.48x0.29 sizes=[13.5] :: 错误分布与 R34 不完全重合
+  [GROUP takeaway] (0.67,5.92) 8.74x0.46
+    AUTO_SHAPE (1) 'Rectangle 48' (0.67,5.92) 0.06x0.44 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 49' (0.91,5.99) 8.50x0.39 sizes=[18.0] :: 单支只有一半准确率，但它看的是局部运动区域，因此保留为补充视角。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 51' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 52' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 53' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 08 / 20
+====================================================================================================
+[Slide 9]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.53x0.29 sizes=[13.5] :: 方法 / BRANCH 3
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 6.25x0.67 sizes=[31.5] :: S3D：短时序补充 + 上界剪枝
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP s3d-counts] (0.66,2.48) 4.80x2.98
+    FREEFORM (5) 'Freeform 9' (0.73,2.48) 0.25x0.27 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 10' (1.16,2.51) 2.19x0.29 sizes=[13.5] :: 466 段推理中的执行分布
+    AUTO_SHAPE (1) 'Rectangle 11' (0.67,3.02) 2.29x1.98 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 12' (0.81,2.86) 1.51x1.33 sizes=[63.0] :: 396
+    TEXT_BOX (17) 'TextBox 13' (0.83,3.97) 1.02x0.29 sizes=[13.5] :: 段跳过 S3D
+    TEXT_BOX (17) 'TextBox 14' (0.83,4.31) 1.61x0.26 sizes=[12.0] :: 上界不会改变 top-1
+    AUTO_SHAPE (1) 'Rectangle 15' (3.17,3.02) 2.29x1.98 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 16' (3.31,2.86) 1.02x1.33 sizes=[63.0] :: 70
+    TEXT_BOX (17) 'TextBox 17' (3.33,3.97) 1.02x0.29 sizes=[13.5] :: 段执行 S3D
+    TEXT_BOX (17) 'TextBox 18' (3.33,4.31) 1.67x0.26 sizes=[12.0] :: 另含 29/35 复判需要
+    TEXT_BOX (17) 'TextBox 19' (0.66,5.17) 3.64x0.29 sizes=[13.5] :: 先按 0.2 权重估计最高分类是否可能变化
+  [GROUP s3d-facts] (6.02,2.51) 6.64x3.33
+    TEXT_BOX (17) 'TextBox 21' (6.03,2.51) 1.01x0.29 sizes=[13.5] :: 模型与输入
+    TEXT_BOX (17) 'TextBox 22' (6.03,2.81) 3.80x0.39 sizes=[18.0] :: Kinetics-400（torchvision）
+    TEXT_BOX (17) 'TextBox 23' (6.03,3.26) 2.77x0.29 sizes=[13.5] :: 16 帧 · 160 × 160 · 训练 16 轮
+    FREEFORM (5) 'Line 24' (6.04,3.77) 6.62x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 25' (6.03,3.97) 1.01x0.29 sizes=[13.5] :: 单独准确率
+    TEXT_BOX (17) 'TextBox 26' (6.02,4.19) 2.12x0.67 sizes=[31.5] :: 49.5708%
+    TEXT_BOX (17) 'TextBox 27' (6.03,4.88) 3.21x0.29 sizes=[13.5] :: 第一名属于深蹲或弓步时仍执行 S3D
+    TEXT_BOX (17) 'TextBox 28' (6.03,5.19) 3.20x0.29 sizes=[13.5] :: CPU 匿名复验：466 个预测逐条一致
+    TEXT_BOX (17) 'TextBox 29' (6.04,5.58) 2.31x0.26 sizes=[12.0] :: 额外计算没有扩散到整批数据
+  [GROUP takeaway] (0.67,5.92) 7.95x0.46
+    AUTO_SHAPE (1) 'Rectangle 31' (0.67,5.92) 0.06x0.44 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 32' (0.91,5.99) 7.71x0.39 sizes=[18.0] :: S3D 只在可能改变 top-1 时执行，约 85% 的样本不进入这一支。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 34' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 35' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 36' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 09 / 20
+====================================================================================================
+[Slide 10]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.36
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.34x0.29 sizes=[13.5] :: 方法 / FUSION
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 4.49x0.67 sizes=[31.5] :: 几何融合，决定 S3D
+    FREEFORM (5) 'Line 6' (0.67,1.98) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.96) 0.75x0.03 sizes=[] :: 
+  [GROUP formula-note] (0.66,3.87) 6.07x0.39
+    TEXT_BOX (17) 'TextBox 11' (0.66,3.87) 6.07x0.39 sizes=[18.0] :: 未剪枝：P_final = 0.8Q + 0.2P_S；剪枝：仍用 Q
+  [GROUP branch-roles] (9.78,2.35) 2.41x3.01
+    [GROUP Group 18] (9.83,2.35) 0.25x0.25
+      FREEFORM (5) 'Freeform 13' (9.89,2.59) 0.14x0.01 sizes=[] :: 
+      FREEFORM (5) 'Freeform 14' (9.88,2.38) 0.17x0.01 sizes=[] :: 
+      FREEFORM (5) 'Freeform 15' (9.96,2.35) 0.01x0.24 sizes=[] :: 
+      FREEFORM (5) 'Freeform 16' (9.83,2.40) 0.08x0.12 sizes=[] :: 
+      FREEFORM (5) 'Freeform 17' (10.00,2.40) 0.08x0.12 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 19' (10.22,2.38) 1.01x0.29 sizes=[13.5] :: 各支路职责
+    TEXT_BOX (17) 'TextBox 20' (9.78,2.77) 0.51x0.39 sizes=[18.0] :: R34
+    TEXT_BOX (17) 'TextBox 21' (10.51,2.84) 0.61x0.29 sizes=[13.5] :: 主判断
+    TEXT_BOX (17) 'TextBox 22' (9.78,3.33) 0.65x0.39 sizes=[18.0] :: DINO
+    TEXT_BOX (17) 'TextBox 23' (10.66,3.40) 1.41x0.29 sizes=[13.5] :: 修局部运动区域
+    TEXT_BOX (17) 'TextBox 24' (9.78,3.91) 0.81x0.39 sizes=[18.0] :: 长度项
+    TEXT_BOX (17) 'TextBox 25' (10.78,3.97) 1.41x0.29 sizes=[13.5] :: 调持续时间候选
+    TEXT_BOX (17) 'TextBox 26' (9.78,4.46) 0.51x0.39 sizes=[18.0] :: S3D
+    TEXT_BOX (17) 'TextBox 27' (10.51,4.53) 1.21x0.29 sizes=[13.5] :: 未剪枝时写入
+    TEXT_BOX (17) 'TextBox 28' (9.79,5.10) 1.78x0.26 sizes=[12.0] :: 四者共用同一权重文件
+  [GROUP length-notes] (0.66,4.38) 8.72x1.58
+    FREEFORM (5) 'Line 30' (0.67,4.38) 8.71x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 31' (0.66,4.57) 1.01x0.29 sizes=[13.5] :: 长度项来源
+    TEXT_BOX (17) 'TextBox 32' (0.66,4.85) 2.44x0.83 sizes=[13.5] :: 32 帧相邻帧变化次数，按类累计为 40 × 32条件分布，核平滑带宽 3.0。
+    TEXT_BOX (17) 'TextBox 33' (3.43,4.57) 1.80x0.29 sizes=[13.5] :: 在这批数据上的含义
+    TEXT_BOX (17) 'TextBox 34' (3.43,4.85) 2.08x1.10 sizes=[13.5] :: 466 段逐条核对后，变化次数始终等于“发布帧数减一”；实际描述仍是片段长度。
+    TEXT_BOX (17) 'TextBox 35' (6.45,4.57) 2.20x0.29 sizes=[13.5] :: 去掉长度项（保留复判）
+    TEXT_BOX (17) 'TextBox 36' (6.45,4.84) 1.17x0.42 sizes=[19.5] :: 335 / 466
+    TEXT_BOX (17) 'TextBox 37' (6.45,5.25) 1.67x0.26 sizes=[12.0] :: Accuracy 71.8884%
+    TEXT_BOX (17) 'TextBox 38' (6.45,5.50) 1.72x0.26 sizes=[12.0] :: Macro-F1 64.7702%
+  [GROUP takeaway] (0.67,6.08) 6.62x0.38
+    AUTO_SHAPE (1) 'Rectangle 40' (0.67,6.08) 0.06x0.35 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 41' (0.91,6.17) 6.38x0.29 sizes=[13.5] :: 长度项在这批数据上实际描述片段长度，正式使用口径仍需赛事方确认。
+  [GROUP footer] (0.67,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 43' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 45' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 10 / 20
+====================================================================================================
+[Slide 11]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.35x0.29 sizes=[13.5] :: 方法 / EXPERT
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 7.77x0.67 sizes=[31.5] :: 29/35 复判：只改两类概率的小判别器
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP gain] (0.65,2.74) 1.62x2.43
+    TEXT_BOX (17) 'TextBox 9' (0.65,2.74) 1.60x0.48 sizes=[22.5] :: 335 → 338
+    TEXT_BOX (17) 'TextBox 10' (0.65,3.27) 1.54x1.90 sizes=[90.0] :: +3
+    TEXT_BOX (17) 'TextBox 11' (0.66,4.74) 1.60x0.29 sizes=[13.5] :: 段净增 · 0 段丢失
+  [GROUP expert-flow] (4.37,2.56) 4.80x2.67
+    [GROUP Group 18] (4.41,2.56) 0.30x0.30
+      FREEFORM (5) 'Freeform 13' (4.55,2.69) 0.03x0.03 sizes=[] :: 
+      FREEFORM (5) 'Freeform 14' (4.48,2.63) 0.16x0.16 sizes=[] :: 
+      FREEFORM (5) 'Freeform 15' (4.41,2.56) 0.30x0.30 sizes=[] :: 
+      FREEFORM (5) 'Freeform 16' (4.61,2.57) 0.09x0.09 sizes=[] :: 
+      FREEFORM (5) 'Freeform 17' (4.56,2.66) 0.05x0.05 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 19' (4.87,2.61) 1.21x0.29 sizes=[13.5] :: 局部修正流程
+    AUTO_SHAPE (1) 'Rectangle 20' (4.38,3.12) 1.15x0.73 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 21' (4.73,3.33) 0.44x0.39 sizes=[18.0] :: 335
+    AUTO_SHAPE (1) 'Line 22' (5.52,3.49) 0.31x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 23' (5.83,3.12) 1.88x0.73 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 24' (6.28,3.24) 0.98x0.54 sizes=[12.0, 13.5] :: 深蹲 / 弓步 / 二分类复判
+    AUTO_SHAPE (1) 'Line 25' (7.71,3.49) 0.31x0.00 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 26' (8.02,3.12) 1.15x0.73 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 27' (8.37,3.33) 0.44x0.39 sizes=[18.0] :: 338
+    TEXT_BOX (17) 'TextBox 28' (4.37,4.24) 3.57x0.29 sizes=[13.5] :: 固定 R34，取 layer3 / layer4 时序特征
+    TEXT_BOX (17) 'TextBox 29' (4.37,4.57) 4.07x0.29 sizes=[13.5] :: 44 段深蹲 + 12 段弓步；正则 0.1，温度 0.15
+    TEXT_BOX (17) 'TextBox 30' (4.37,4.94) 3.31x0.29 sizes=[13.5] :: 仅当融合第一名为 29 或 35 类时启动
+  [GROUP expert-scope] (10.20,2.50) 2.47x2.99
+    FREEFORM (5) 'Line 32' (10.21,2.50) 2.46x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 33' (10.20,2.76) 0.81x0.29 sizes=[13.5] :: 作用范围
+    TEXT_BOX (17) 'TextBox 34' (10.20,3.08) 1.96x0.56 sizes=[13.5] :: 只重分配 29/35 两类的概率质量
+    FREEFORM (5) 'Line 35' (10.21,3.98) 2.46x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 36' (10.20,4.19) 0.81x0.29 sizes=[13.5] :: 其余类别
+    TEXT_BOX (17) 'TextBox 37' (10.20,4.55) 1.49x0.29 sizes=[13.5] :: 38 类不进入复判
+    FREEFORM (5) 'Line 38' (10.21,5.02) 2.46x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 39' (10.20,5.23) 1.37x0.26 sizes=[12.0] :: 训练样本共 56 段
+  [GROUP takeaway] (0.67,6.08) 7.88x0.38
+    AUTO_SHAPE (1) 'Rectangle 41' (0.67,6.08) 0.06x0.35 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 42' (0.91,6.17) 7.64x0.29 sizes=[13.5] :: 复判器把 335 段版本中的 3 段弓步纠正为正确，其他正确答案不减少，总数升至 338。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 44' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 45' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 46' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 11 / 20
+====================================================================================================
+[Slide 12]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.36
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.96x0.29 sizes=[13.5] :: 实验 / PROGRESSION
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 2.35x0.67 sizes=[31.5] :: 进一步改进
+    FREEFORM (5) 'Line 6' (0.67,1.98) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.96) 0.75x0.03 sizes=[] :: 
+  CHART (3) 'evolution-line' (0.67,2.19) 9.12x4.06 sizes=[] :: 
+  [GROUP chart-note] (1.76,6.35) 0.00x0.20
+    TEXT_BOX (17) 'TextBox 10' (1.76,6.35) 0.00x0.20 sizes=[] :: 
+  [GROUP evolution-notes] (9.99,2.28) 2.67x3.67
+    [GROUP Group 14] (10.06,2.29) 0.22x0.19
+      FREEFORM (5) 'Freeform 12' (10.06,2.47) 0.22x0.01 sizes=[] :: 
+      FREEFORM (5) 'Freeform 13' (10.06,2.29) 0.22x0.12 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 15' (10.43,2.28) 0.41x0.29 sizes=[13.5] :: 读图
+    TEXT_BOX (17) 'TextBox 16' (9.99,2.80) 1.08x0.29 sizes=[13.5] :: 起点 327 段
+    TEXT_BOX (17) 'TextBox 17' (9.99,3.10) 2.10x0.26 sizes=[12.0] :: 历史 R34 soup 的最高配置
+    TEXT_BOX (17) 'TextBox 18' (9.99,3.63) 1.68x0.29 sizes=[13.5] :: 中间每步 +1～4 段
+    TEXT_BOX (17) 'TextBox 19' (9.99,3.94) 2.14x0.26 sizes=[12.0] :: DINO、融合、长度项、S3D
+    TEXT_BOX (17) 'TextBox 20' (9.99,4.47) 0.97x0.29 sizes=[13.5] :: 最后 +3 段
+    TEXT_BOX (17) 'TextBox 21' (9.99,4.77) 2.20x0.26 sizes=[12.0] :: 29/35 复判纠 3 段、丢 0 段
+    FREEFORM (5) 'Line 22' (10.00,5.29) 2.67x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 23' (9.99,5.46) 2.31x0.26 sizes=[12.0] :: 相邻差值不是严格单变量消融
+    TEXT_BOX (17) 'TextBox 24' (9.99,5.75) 0.00x0.20 sizes=[] :: 
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 26' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 27' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 28' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 12 / 20
+====================================================================================================
+[Slide 13]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.36
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.34x0.29 sizes=[13.5] :: 实验 / CONFIG
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 4.21x0.67 sizes=[31.5] :: 封存配置与运行成本
+    FREEFORM (5) 'Line 6' (0.67,1.98) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.96) 0.75x0.03 sizes=[] :: 
+  TABLE (19) 'final-config' (0.67,2.19) 8.33x4.17 sizes=[] :: 
+  [GROUP run-facts] (9.36,2.19) 3.31x4.34
+    FREEFORM (5) 'Line 10' (9.38,2.19) 3.29x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 11' (9.37,2.40) 0.81x0.29 sizes=[13.5] :: 参数总量
+    TEXT_BOX (17) 'TextBox 12' (9.36,2.69) 2.24x0.67 sizes=[31.5] :: 93,154,301
+    TEXT_BOX (17) 'TextBox 13' (9.37,3.23) 1.28x0.26 sizes=[12.0] :: 低于 100M 上限
+    FREEFORM (5) 'Line 14' (9.38,3.73) 3.29x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 15' (9.37,3.94) 1.82x0.29 sizes=[13.5] :: 初始化 + 466 段推理
+    TEXT_BOX (17) 'TextBox 16' (9.36,4.23) 1.94x0.67 sizes=[31.5] :: 113.918 s
+    TEXT_BOX (17) 'TextBox 17' (9.37,4.77) 0.99x0.26 sizes=[12.0] :: RTX 3080 Ti
+    FREEFORM (5) 'Line 18' (9.38,5.27) 3.29x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 19' (9.37,5.49) 2.00x0.29 sizes=[13.5] :: 排除首段后的平均单段
+    TEXT_BOX (17) 'TextBox 20' (9.36,5.77) 2.35x0.67 sizes=[31.5] :: 238.077 ms
+    TEXT_BOX (17) 'TextBox 21' (9.37,6.27) 0.75x0.26 sizes=[12.0] :: 毫秒 / 段
+  [GROUP table-note] (0.66,6.50) 0.00x0.20
+    TEXT_BOX (17) 'TextBox 23' (0.66,6.50) 0.00x0.20 sizes=[] :: 
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 25' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 26' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 27' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 13 / 20
+====================================================================================================
+[Slide 14]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 2.24x0.29 sizes=[13.5] :: 分析与讨论 / PER CLASS
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 4.67x0.67 sizes=[31.5] :: 动作幅度不同表现各异
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP class-findings] (0.65,2.27) 4.15x3.83
+    [GROUP Group 13] (0.71,2.27) 0.28x0.26
+      FREEFORM (5) 'Freeform 9' (0.71,2.40) 0.09x0.12 sizes=[] :: 
+      FREEFORM (5) 'Freeform 10' (0.90,2.33) 0.09x0.19 sizes=[] :: 
+      FREEFORM (5) 'Freeform 11' (0.81,2.27) 0.09x0.25 sizes=[] :: 
+      FREEFORM (5) 'Freeform 12' (0.73,2.52) 0.22x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 14' (1.16,2.30) 1.37x0.29 sizes=[13.5] :: 每类 F1 的两端
+    TEXT_BOX (17) 'TextBox 15' (0.66,2.92) 0.41x0.29 sizes=[13.5] :: 最好
+    TEXT_BOX (17) 'TextBox 16' (0.66,3.19) 2.87x0.39 sizes=[18.0] :: Wash face · Lie down
+    TEXT_BOX (17) 'TextBox 17' (0.65,3.45) 0.87x0.51 sizes=[24.0] :: 1.000
+    TEXT_BOX (17) 'TextBox 18' (0.66,4.13) 0.41x0.29 sizes=[13.5] :: 较好
+    TEXT_BOX (17) 'TextBox 19' (0.66,4.40) 1.49x0.39 sizes=[18.0] :: Walk 0.952
+    TEXT_BOX (17) 'TextBox 20' (0.66,4.73) 4.15x0.39 sizes=[18.0] :: Wipe windows and tables 0.947
+    TEXT_BOX (17) 'TextBox 21' (0.66,5.22) 0.41x0.29 sizes=[13.5] :: 短板
+    TEXT_BOX (17) 'TextBox 22' (0.66,5.55) 3.52x0.29 sizes=[13.5] :: 手机 · 电视 · 游戏 F1 = 0（共 15 段）
+    TEXT_BOX (17) 'TextBox 23' (0.66,5.90) 0.00x0.20 sizes=[] :: 
+  [GROUP class-figure] (5.20,2.10) 7.19x4.04
+    TEXT_BOX (17) 'TextBox 25' (5.20,2.10) 4.33x0.26 sizes=[12.0] :: 图 4-1　最低 15 类的 F1 与验证集支持数（报告原图）
+    AUTO_SHAPE (1) 'Rectangle 26' (5.21,2.40) 7.19x3.75 sizes=[] :: 
+    PICTURE (13) 'Image 27' (5.21,2.40) 7.19x3.74 sizes=[] :: 
+  [GROUP footer] (0.67,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 29' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 31' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 14 / 20
+====================================================================================================
+[Slide 15]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 2.32x0.29 sizes=[13.5] :: 分析与讨论 / CONFUSION
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 5.60x0.67 sizes=[31.5] :: 单一阈值调整纠错能力有限
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP confusion-figure] (1.19,2.10) 10.94x4.41
+    TEXT_BOX (17) 'TextBox 9' (1.19,2.10) 5.45x0.26 sizes=[12.0] :: 图 4-2　最常见的 10 个混淆方向（真实类别 → 预测类别，报告原图）
+    AUTO_SHAPE (1) 'Rectangle 10' (1.20,2.40) 10.94x4.11 sizes=[] :: 
+    PICTURE (13) 'Image 11' (1.20,2.40) 10.94x4.11 sizes=[] :: 
+  [GROUP confusion-takeaway] (0.66,6.58) 7.19x0.26
+    TEXT_BOX (17) 'TextBox 13' (0.66,6.58) 7.19x0.26 sizes=[12.0] :: Pour drinks → Stir drinks 4 次；其后五对均为 3 次；前三对合计仅占全部错误的 7.81%。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 15' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 16' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 17' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 15 / 20
+====================================================================================================
+[Slide 16]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 2.39x0.29 sizes=[13.5] :: 分析与讨论 / PER PERSON
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 5.14x0.67 sizes=[31.5] :: 换人差距比总体指标更大
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP person-values] (0.65,2.26) 4.39x3.86
+    [GROUP Group 13] (0.71,2.26) 0.28x0.28
+      FREEFORM (5) 'Freeform 9' (0.74,2.26) 0.12x0.12 sizes=[] :: 
+      FREEFORM (5) 'Freeform 10' (0.71,2.44) 0.19x0.09 sizes=[] :: 
+      FREEFORM (5) 'Freeform 11' (0.92,2.26) 0.05x0.12 sizes=[] :: 
+      FREEFORM (5) 'Freeform 12' (0.95,2.45) 0.05x0.09 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 14' (1.16,2.30) 3.51x0.29 sizes=[13.5] :: 整体 Accuracy / 共同 16 类宏平均召回
+    TEXT_BOX (17) 'TextBox 15' (0.66,2.94) 1.54x0.29 sizes=[13.5] :: user1　97 / 149
+    TEXT_BOX (17) 'TextBox 16' (0.65,3.22) 1.24x0.51 sizes=[24.0] :: 65.10%
+    TEXT_BOX (17) 'TextBox 17' (2.39,3.36) 1.17x0.29 sizes=[13.5] :: 召回 59.41%
+    FREEFORM (5) 'Line 18' (0.67,3.77) 4.38x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 19' (0.66,4.01) 1.75x0.29 sizes=[13.5] :: user16　150 / 186
+    TEXT_BOX (17) 'TextBox 20' (0.65,4.28) 1.24x0.51 sizes=[24.0] :: 80.65%
+    TEXT_BOX (17) 'TextBox 21' (2.39,4.42) 1.17x0.29 sizes=[13.5] :: 召回 74.45%
+    FREEFORM (5) 'Line 22' (0.67,4.83) 4.38x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 23' (0.66,5.07) 1.64x0.29 sizes=[13.5] :: user23　91 / 131
+    TEXT_BOX (17) 'TextBox 24' (0.65,5.35) 1.24x0.51 sizes=[24.0] :: 69.47%
+    TEXT_BOX (17) 'TextBox 25' (2.39,5.49) 1.17x0.29 sizes=[13.5] :: 召回 57.55%
+    TEXT_BOX (17) 'TextBox 26' (0.66,5.92) 0.00x0.20 sizes=[] :: 
+  [GROUP person-figure] (5.51,2.10) 6.88x3.95
+    TEXT_BOX (17) 'TextBox 28' (5.51,2.10) 5.83x0.26 sizes=[12.0] :: 图 4-3　三位验证人物的整体准确率与共同动作宏平均召回率（报告原图）
+    AUTO_SHAPE (1) 'Rectangle 29' (5.52,2.40) 6.88x3.66 sizes=[] :: 
+    PICTURE (13) 'Image 30' (5.53,2.40) 6.86x3.66 sizes=[] :: 
+  [GROUP person-takeaway] (0.66,6.36) 6.89x0.29
+    TEXT_BOX (17) 'TextBox 32' (0.66,6.36) 6.89x0.29 sizes=[13.5] :: user16 在整体与共同动作两项上都明显领先：人物差异没有被总体指标掩盖。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 34' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 35' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 36' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 16 / 20
+====================================================================================================
+[Slide 17]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.84x0.29 sizes=[13.5] :: 边界 / COMPLIANCE
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 2.35x0.67 sizes=[31.5] :: 合规性考量
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP compliance-facts] (0.66,2.26) 5.84x3.67
+    [GROUP Group 11] (0.69,2.26) 0.31x0.28
+      FREEFORM (5) 'Freeform 9' (0.69,2.26) 0.31x0.28 sizes=[] :: 
+      FREEFORM (5) 'Freeform 10' (0.90,2.47) 0.09x0.06 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 12' (1.16,2.30) 1.01x0.29 sizes=[13.5] :: 合规与复现
+    TEXT_BOX (17) 'TextBox 13' (0.66,2.88) 3.73x0.29 sizes=[13.5] :: 仅使用 Depth_Color 与 IR，无额外传感器
+    TEXT_BOX (17) 'TextBox 14' (0.66,3.34) 3.39x0.29 sizes=[13.5] :: 总参数 93,154,301，未超 100M 预算
+    TEXT_BOX (17) 'TextBox 15' (0.66,3.80) 3.99x0.29 sizes=[13.5] :: 初始权重、封存权重与预测文件均可哈希追溯
+    TEXT_BOX (17) 'TextBox 16' (0.66,4.26) 4.06x0.29 sizes=[13.5] :: 匿名输入版同权重在 CPU 上复跑，466 条一致
+    AUTO_SHAPE (1) 'Rectangle 17' (0.67,4.69) 5.83x1.04 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 18' (0.83,4.76) 3.77x0.76 sizes=[12.0] :: python predict.py --dataset /validation \--config config.json --weights model.pt \--output replay.csv
+    TEXT_BOX (17) 'TextBox 19' (0.66,5.67) 4.67x0.26 sizes=[12.0] :: 预测 CSV 与清单文件可直接计分，复现边界不随机器变化。
+  [GROUP limits] (6.88,2.25) 5.79x3.80
+    [GROUP Group 24] (6.90,2.25) 0.28x0.24
+      FREEFORM (5) 'Freeform 21' (7.04,2.33) 0.01x0.06 sizes=[] :: 
+      FREEFORM (5) 'Freeform 22' (6.90,2.25) 0.28x0.24 sizes=[] :: 
+      FREEFORM (5) 'Freeform 23' (7.04,2.43) 0.01x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 25' (7.30,2.28) 1.80x0.29 sizes=[13.5] :: 三条必须保留的边界
+    AUTO_SHAPE (1) 'Rectangle 26' (6.88,2.67) 5.79x1.04 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 27' (6.88,2.67) 0.04x1.04 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 28' (7.12,2.78) 2.71x0.39 sizes=[18.0] :: 01　历史训练日志缺失
+    TEXT_BOX (17) 'TextBox 29' (7.12,3.15) 4.78x0.29 sizes=[13.5] :: 逐轮日志未随交接包保存；328 段权重作为固定起点。
+    AUTO_SHAPE (1) 'Rectangle 30' (6.88,3.83) 5.79x1.04 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 31' (6.88,3.83) 0.04x1.04 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 32' (7.12,3.95) 2.71x0.39 sizes=[18.0] :: 02　长度项口径待确认
+    TEXT_BOX (17) 'TextBox 33' (7.12,4.32) 4.79x0.29 sizes=[13.5] :: 像素变化次数与片段长度等价；正式规则待赛事确认。
+    AUTO_SHAPE (1) 'Rectangle 34' (6.88,5.00) 5.79x1.04 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 35' (6.88,5.00) 0.04x1.04 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 36' (7.12,5.12) 3.07x0.39 sizes=[18.0] :: 03　替代候选最高 332 段
+    TEXT_BOX (17) 'TextBox 37' (7.12,5.49) 4.82x0.29 sizes=[13.5] :: 重训 DINO 与 S3D 后最高 332；338 只对应封存权重。
+  [GROUP takeaway] (0.67,6.08) 5.22x0.38
+    AUTO_SHAPE (1) 'Rectangle 39' (0.67,6.08) 0.06x0.35 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 40' (0.91,6.17) 4.97x0.29 sizes=[13.5] :: 338 确属封存参数对应的结果，不宜外推为普遍稳定值。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 42' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 43' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 44' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 17 / 20
+====================================================================================================
+[Slide 18]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.62x0.29 sizes=[13.5] :: 总结 / TAKEAWAY
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 3.28x0.67 sizes=[31.5] :: 针对性模块补足
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP summary-statement] (0.65,2.38) 8.67x0.89
+    TEXT_BOX (17) 'TextBox 9' (0.65,2.38) 8.67x0.48 sizes=[22.5] :: 固定主分支 + 四个针对性模块，把公开验证从 327 推到 338
+    TEXT_BOX (17) 'TextBox 10' (0.66,2.89) 4.70x0.39 sizes=[18.0] :: 338 / 466　·　72.5322%　·　65.4950%
+  [GROUP next-directions] (0.66,3.62) 10.79x1.67
+    [GROUP next-zero] (0.66,3.63) 2.64x1.67
+      [GROUP Group 15] (0.70,3.63) 0.32x0.27
+        FREEFORM (5) 'Freeform 12' (0.85,3.72) 0.01x0.06 sizes=[] :: 
+        FREEFORM (5) 'Freeform 13' (0.70,3.63) 0.32x0.27 sizes=[] :: 
+        FREEFORM (5) 'Freeform 14' (0.85,3.83) 0.01x0.01 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 16' (0.66,4.03) 1.84x0.39 sizes=[18.0] :: 先处理零 F1 类
+      TEXT_BOX (17) 'TextBox 17' (0.66,4.42) 2.64x0.87 sizes=[13.5] :: 手机、电视、游戏三类仍为 0。人物平衡采样与类间约束可试，但要同步观察 Accuracy。
+    [GROUP next-expert] (4.82,3.62) 2.70x1.67
+      [GROUP Group 24] (4.87,3.62) 0.30x0.30
+        FREEFORM (5) 'Freeform 19' (5.01,3.76) 0.03x0.03 sizes=[] :: 
+        FREEFORM (5) 'Freeform 20' (4.94,3.69) 0.16x0.16 sizes=[] :: 
+        FREEFORM (5) 'Freeform 21' (4.87,3.62) 0.30x0.30 sizes=[] :: 
+        FREEFORM (5) 'Freeform 22' (5.07,3.63) 0.09x0.09 sizes=[] :: 
+        FREEFORM (5) 'Freeform 23' (5.02,3.72) 0.05x0.05 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 25' (4.82,4.03) 1.88x0.39 sizes=[18.0] :: 复制局部判别器
+      TEXT_BOX (17) 'TextBox 26' (4.83,4.42) 2.70x0.87 sizes=[13.5] :: 倒饮料 / 搅拌饮料、阅读 / 翻页可沿用 29/35 的思路训练小判别器，前提仍是留人验证。
+    [GROUP next-deploy] (8.99,3.63) 2.46x1.67
+      [GROUP Group 38] (9.05,3.63) 0.28x0.28
+        FREEFORM (5) 'Freeform 28' (9.08,3.66) 0.22x0.22 sizes=[] :: 
+        FREEFORM (5) 'Freeform 29' (9.14,3.72) 0.09x0.09 sizes=[] :: 
+        FREEFORM (5) 'Freeform 30' (9.05,3.74) 0.03x0.01 sizes=[] :: 
+        FREEFORM (5) 'Freeform 31' (9.05,3.80) 0.03x0.01 sizes=[] :: 
+        FREEFORM (5) 'Freeform 32' (9.16,3.63) 0.01x0.03 sizes=[] :: 
+        FREEFORM (5) 'Freeform 33' (9.22,3.63) 0.01x0.03 sizes=[] :: 
+        FREEFORM (5) 'Freeform 34' (9.30,3.74) 0.03x0.01 sizes=[] :: 
+        FREEFORM (5) 'Freeform 35' (9.30,3.80) 0.03x0.01 sizes=[] :: 
+        FREEFORM (5) 'Freeform 36' (9.22,3.88) 0.01x0.03 sizes=[] :: 
+        FREEFORM (5) 'Freeform 37' (9.16,3.88) 0.01x0.03 sizes=[] :: 
+      TEXT_BOX (17) 'TextBox 39' (8.99,4.03) 1.61x0.39 sizes=[18.0] :: 先降部署开销
+      TEXT_BOX (17) 'TextBox 40' (8.99,4.42) 2.45x0.87 sizes=[13.5] :: 相比再加一个网络，低分辨率辅助分支或共享特征更直接；长尾与人物差异仍需跟踪。
+  TEXT_BOX (17) 'TextBox 44' (0.91,6.17) 0.19x0.23 sizes=[13.5] :: 。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 46' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 47' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 48' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 18 / 20
+====================================================================================================
+[Slide 19]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP header] (0.65,0.63) 12.02x1.00
+    TEXT_BOX (17) 'TextBox 3' (0.66,0.63) 0.21x0.29 sizes=[13.5] :: ✦
+    TEXT_BOX (17) 'TextBox 4' (0.95,0.63) 1.16x0.29 sizes=[13.5] :: 附录 / TEAM
+    TEXT_BOX (17) 'TextBox 5' (0.65,0.90) 1.89x0.67 sizes=[31.5] :: 团队分工
+    FREEFORM (5) 'Line 6' (0.67,1.62) 12.00x0.01 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 7' (0.67,1.60) 0.75x0.03 sizes=[] :: 
+  [GROUP shared-baseline] (0.71,2.15) 6.06x0.32
+    [GROUP Group 13] (0.71,2.15) 0.25x0.25
+      FREEFORM (5) 'Freeform 9' (0.74,2.15) 0.11x0.11 sizes=[] :: 
+      FREEFORM (5) 'Freeform 10' (0.71,2.31) 0.17x0.08 sizes=[] :: 
+      FREEFORM (5) 'Freeform 11' (0.89,2.15) 0.04x0.11 sizes=[] :: 
+      FREEFORM (5) 'Freeform 12' (0.92,2.31) 0.04x0.08 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 14' (1.12,2.17) 5.66x0.29 sizes=[13.5] :: 共同基线：三人共同承担 R34 训练与验证，完成早期数据积累。
+  [GROUP team-columns] (0.65,3.12) 11.08x2.92
+    [GROUP team-wangfangjun] (0.65,3.19) 3.02x2.46
+      TEXT_BOX (17) 'TextBox 16' (0.66,3.19) 0.23x0.29 sizes=[13.5] :: 01
+      TEXT_BOX (17) 'TextBox 17' (0.65,3.59) 1.02x0.48 sizes=[22.5] :: 王方俊
+      TEXT_BOX (17) 'TextBox 18' (0.66,4.07) 1.01x0.29 sizes=[13.5] :: 数据与工程
+      TEXT_BOX (17) 'TextBox 19' (0.66,4.49) 3.02x1.16 sizes=[13.5] :: 数据校验、缓存构建、提交包结构、ZIP 检查，以及运行与复现文档。后期完成 338 段参数对照实验与权重产出。
+    FREEFORM (5) 'Line 21' (4.62,3.12) 0.01x2.92 sizes=[] :: 
+    [GROUP team-wanghuansen] (4.95,3.19) 2.67x2.16
+      TEXT_BOX (17) 'TextBox 22' (4.95,3.19) 0.23x0.29 sizes=[13.5] :: 02
+      TEXT_BOX (17) 'TextBox 23' (4.95,3.59) 1.02x0.48 sizes=[22.5] :: 王涣森
+      TEXT_BOX (17) 'TextBox 24' (4.95,4.07) 1.01x0.29 sizes=[13.5] :: 模型与训练
+      TEXT_BOX (17) 'TextBox 25' (4.95,4.49) 2.67x0.87 sizes=[13.5] :: 负责 R(2+1)D-34、DINOv2-S、S3D 的实现，完成从 67.60%提升到 70.17% 的训练路径。
+    FREEFORM (5) 'Line 27' (8.96,3.12) 0.01x2.92 sizes=[] :: 
+    [GROUP team-zhuwenchen] (9.28,3.19) 2.46x2.16
+      TEXT_BOX (17) 'TextBox 28' (9.28,3.19) 0.23x0.29 sizes=[13.5] :: 03
+      TEXT_BOX (17) 'TextBox 29' (9.28,3.59) 1.02x0.48 sizes=[22.5] :: 朱文辰
+      TEXT_BOX (17) 'TextBox 30' (9.28,4.07) 1.01x0.29 sizes=[13.5] :: 评估与报告
+      TEXT_BOX (17) 'TextBox 31' (9.28,4.49) 2.45x0.87 sizes=[13.5] :: 独立复算 466 段指标，开展逐类、逐人与错例分析，完成报告统稿与答辩统筹。
+  [GROUP footer] (0.66,6.92) 12.01x0.34
+    FREEFORM (5) 'Line 34' (0.67,6.92) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 35' (0.66,7.00) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 36' (12.07,7.00) 0.61x0.26 sizes=[12.0] :: 19 / 20
+====================================================================================================
+[Slide 20]
+  PICTURE (13) 'bg-texture' (0.00,0.00) 13.33x7.50 sizes=[] :: 
+  [GROUP thanks-title] (0.65,2.23) 2.69x2.93
+    TEXT_BOX (17) 'TextBox 3' (0.65,2.23) 2.69x1.90 sizes=[90.0] :: 谢谢
+    TEXT_BOX (17) 'TextBox 4' (0.65,3.92) 2.35x0.67 sizes=[31.5] :: 请批评指正
+    TEXT_BOX (17) 'TextBox 5' (0.65,4.67) 2.54x0.48 sizes=[22.5] :: THANK YOU
+  [GROUP thanks-meta] (0.66,5.71) 7.30x0.76
+    FREEFORM (5) 'Line 7' (0.67,5.71) 7.29x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 8' (0.66,5.88) 3.39x0.29 sizes=[13.5] :: 咕咕嘎嘎队　王方俊　王涣森　朱文辰
+    TEXT_BOX (17) 'TextBox 9' (0.66,6.21) 3.71x0.26 sizes=[12.0] :: 2026“无界杯”UESTC AI 挑战赛 · 深度学习赛道
+  [GROUP thanks-mark] (10.66,1.93) 2.03x2.83
+    TEXT_BOX (17) 'TextBox 11' (10.66,1.93) 2.03x2.83 sizes=[135.0] :: ✦
+    TEXT_BOX (17) 'TextBox 12' (10.75,4.40) 1.92x0.29 sizes=[13.5] :: 观行知意 · 338 / 466
+  [GROUP thanks-strip] (0.67,6.69) 1.92x0.06
+    AUTO_SHAPE (1) 'Rectangle 14' (0.67,6.69) 0.58x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 15' (1.33,6.69) 0.58x0.06 sizes=[] :: 
+    AUTO_SHAPE (1) 'Rectangle 16' (2.00,6.69) 0.58x0.06 sizes=[] :: 
+  [GROUP footer] (0.66,7.04) 12.01x0.34
+    FREEFORM (5) 'Line 18' (0.67,7.04) 12.00x0.01 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 19' (0.66,7.12) 0.00x0.20 sizes=[] :: 
+    TEXT_BOX (17) 'TextBox 20' (12.07,7.12) 0.61x0.26 sizes=[12.0] :: 20 / 20
+====================================================================================================
+master: guanxingzhiyi_techreport — Master
+layouts: guanxingzhiyi_techreport — Blank

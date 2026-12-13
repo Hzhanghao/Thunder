@@ -1,0 +1,21 @@
+dk1 = 1A1A1A
+lt1 = FAF7F2
+dk2 = 1F497D
+lt2 = F0EAE1
+accent1 = 1F3A5F
+accent2 = E9A23B
+accent3 = 2A9D8F
+accent4 = 1F3A5F
+accent5 = B7791F
+accent6 = 6B645B
+theme fonts: Times New Roman, Arial
+--- slide 10 shapes xml tags ---
+pic name=bg-texture math=False len=681
+grpSp name=header math=False len=5089
+grpSp name=formula-note math=False len=2239
+grpSp name=branch-roles math=False len=17134
+grpSp name=length-notes math=False len=12903
+grpSp name=takeaway math=False len=2172
+grpSp name=footer math=False len=2513
+--- sample run formatting ---
+slide18 'TextBox 44' font=+mn-lt size=13.5 bold=None color=None :: '。'

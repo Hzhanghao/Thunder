@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>动作修正对照（开发自检用）</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../网页/第三方/three/three.module.js",
+    "three/addons/": "../../网页/第三方/three/addons/",
+    "@pixiv/three-vrm": "../../网页/第三方/three-vrm.module.min.js"
+  }
+}
+</script>
+<style>
+  html, body { margin:0; background:#101318; color:#e8ecf2; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+  #bar { padding:8px 12px; font-size:13px; color:#8b96a7; }
+  #wrap { display:flex; gap:6px; padding:6px; }
+  .pane { position:relative; flex:1 1 0; height:560px; background:#171b22; border:1px solid #262c36; border-radius:10px; overflow:hidden; }
+  .pane canvas { display:block; width:100%; height:100%; }
+  .tag { position:absolute; left:10px; top:8px; font-size:12px; letter-spacing:.05em; color:#9aa6b8; }
+  .tag b { color:#fff; }
+</style>
+</head>
+<body>
+<div id="bar">动作修正对照：左 = 原始片段，右 = 修正后片段（同一片段、同一时刻、同一相机）</div>
+<div id="wrap">
+  <div class="pane" id="pane-a"><canvas></canvas><span class="tag"><b>修正前</b> <span class="t"></span></span></div>
+  <div class="pane" id="pane-b"><canvas></canvas><span class="tag"><b>修正后</b> <span class="t"></span></span></div>
+</div>
+<script type="module">
+import { Stage } from '../../网页/js/三维舞台.js?v=29';
+
+const AVATAR = '../../素材/数字人/冰之女皇/Model/Anastasya_Model.fbx';
+const P = new URLSearchParams(location.search);
+const CLIP = P.get('clip') || 'sign_language_word_00000002.json';
+const T = parseFloat(P.get('t') || '0.8');
+const VIEW = P.get('view') || 'body';          // body | hand
+const DIRA = P.get('a') || '样本';
+const DIRB = P.get('b') || '../../句库/手语动作/clips';
+
+window.__ready = false;
+window.__error = null;
+
+function frameHand(stage) {
+  const hand = stage._findByNames(['RightHand', 'R_Hand']);
+  if (!hand) return;
+  const THREE = stage.THREE;
+  const p = new THREE.Vector3();
+  hand.updateWorldMatrix(true, false);
+  hand.getWorldPosition(p);
+  const box = new THREE.Box3().setFromObject(stage.model);
+  const scale = Math.max(box.getSize(new THREE.Vector3()).y, 1);
+  stage.camera.fov = 16;
+  stage.camera.updateProjectionMatrix();
+  stage.camera.position.set(p.x - scale * 0.12, p.y + scale * 0.02, p.z + scale * 0.34);
+  stage.camera.lookAt(p);
+  if (stage.controls) { stage.controls.target.copy(p); stage.controls.update(); }
+}
+
+async function boot(paneId, dir, label) {
+  const pane = document.querySelector(paneId);
+  pane.querySelector('.t').textContent = `${CLIP} @ ${T}s`;
+  const stage = new Stage(pane, 'avatar');
+  await stage.init();
+  await stage.loadModel(encodeURI(AVATAR));
+  const clip = await fetch(`${dir}/${CLIP}`, { cache: 'no-store' }).then((r) => r.json());
+  const r = stage.playClip(clip);
+  if (!r.ok) throw new Error('playClip ' + JSON.stringify(r));
+  // 让淡化走完，再冻结到指定时刻
+  stage.mixer.update(0.4);
+  const a = stage._signAction;
+  a.stopFading();
+  a.setEffectiveWeight(1);
+  a.paused = true;
+  a.time = Math.min(T, a.getClip().duration - 0.01);
+  stage.mixer.update(0);
+  stage.clock.running = false;
+  stage.clock.autoStart = false;
+  if (VIEW === 'hand') frameHand(stage);
+  pane.querySelector('.tag').innerHTML = `<b>${label}</b> <span class="t"></span>`;
+  return stage;
+}
+
+try {
+  const stages = await Promise.all([boot('#pane-a', DIRA, '修正前'), boot('#pane-b', DIRB, '修正后')]);
+  window.__ready = true;
+  document.getElementById('bar').textContent = 'OK 已定格 ' + CLIP + ' @ ' + T + 's';
+
+  // ?shot=1：把两个画布各渲染一帧、立刻取像素，POST 回服务器（无头截图用）
+  if (P.get('shot') === '1') {
+    const shots = stages.map((st) => {
+      st.renderer.render(st.scene, st.camera);
+      return st.renderer.domElement.toDataURL('image/png');
+    });
+    await fetch('/__write/对照截图.json', {
+      method: 'POST',
+      body: JSON.stringify({ clip: CLIP, t: T, view: VIEW, a: shots[0], b: shots[1] }),
+    });
+    document.getElementById('bar').textContent += ' · 已截图';
+  }
+} catch (e) {
+  window.__error = String(e && e.stack || e);
+  document.getElementById('bar').textContent = '失败：' + e;
+  console.error(e);
+}
+</script>
+</body>
+</html>
+
