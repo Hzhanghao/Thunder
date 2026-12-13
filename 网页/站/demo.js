@@ -8,6 +8,7 @@ import { Stage, 初始姿势 } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { buildWordLib, segmentText, segmentLabel } from '../js/词库分词.js';
 import { 采集基准, 限幅片段, 隐藏网格 } from './骨架适配.js';
+import { 采集形态, 启动眨眼 } from './表情.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
@@ -149,6 +150,8 @@ async function 启动舞台() {
   } catch (e) { console.warn('[舞台] 初始姿势失败', e); }
   // 皮：记住初始姿势下的骨骼四元数，用于给过冲动作限幅
   console.log('[适配] 基准骨骼', 采集基准(台), '隐藏网格', 隐藏网格(台).join(','));
+  采集形态(台);
+  启动眨眼();
   舞台 = 台;
   window.__stage = 台;
   window.__ready = true;
