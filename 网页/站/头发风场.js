@@ -1,100 +1,146 @@
-/* 惊蛰 · 头发风场（皮）
-   模型（冰之女皇）自带头发骨骼链：
-     Bone_HairA01/02_L/R、Bone_HairB01~04_L/R、Bone_HairC01、Bone_HairD01、Bone_HairSideA01_L/R
-   动作 clip 只驱动手臂/手指，不碰头发 → 这里接管头发骨骼，做持续的风吹摆动。
-   做法：以初始四元数为基准，叠加一个缓慢的正弦角偏移（越靠发梢幅度越大），
-        再用第二条低频正弦做"阵风"包络，避免机械感。 */
+/* 惊蛰 · 风场（皮）
+   模型（冰之女皇）自带：
+     头发骨骼 Bone_HairA/B/C/D/Side（16 根）
+     耳坠骨骼 Bone_EarringsA01_L / R
+   动作 clip 只驱动手臂/手指，不碰这些 → 这里接管，做持续微风 + 随机阵风。
+   阵风：每隔 3.5~8 秒来一次，持续 0.7~1.4 秒，幅度放大到 2.4~3.2 倍，
+        头发与耳坠一起被吹动（耳坠更轻，反应更明显）。 */
 
-let 头发 = [];         // [{bone, base: Quaternion, 层, 相位, 幅度}]
-let 风场状态 = { 运行: false, 时间: 0, 速度: 1.0, 幅度: 1.0 };
+let 骨组 = [];          // [{bone, base, 层, 相位, 幅度, 类型}]
+let 运行 = false;
 let raf = null;
 let 上次 = 0;
+let 时钟 = 0;
 
-const 默认 = { 速度: 1.0, 幅度: 1.0, 最大角度: 3.2 };
+const 参数 = {
+  速度: 1.0,
+  幅度: 1.0,
+  头发最大角: 3.0,      // 度：基础风
+  耳坠最大角: 3.5,      // 度：基础风（挂饰更轻，摆更大）
+  阵风最小间隔: 3500,   // ms
+  阵风最大间隔: 8000,   // ms
+  阵风最短持续: 700,    // ms
+  阵风最长持续: 1400,   // ms
+  阵风放大: 2.8,        // 阵风时幅度倍率
+};
 
-/** 扫描头发骨骼，记录基准姿态 */
-export function 采集头发(stage, 匹配 = /Bone_Hair/i) {
-  const THREE = stage?.THREE;
+/* 阵风状态 */
+const 阵风 = {
+  下次: 0,        // 下一次阵风的时间点（时钟秒）
+  开始: -1,       // 本次阵风开始时间
+  持续: 0,        // 持续秒
+  强度: 0,        // 0~1 包络
+};
+
+let THREE = null;
+
+export function 采集风场骨骼(stage) {
+  THREE = stage?.THREE;
   if (!THREE || !stage?.model) return 0;
-  头发 = [];
+  骨组 = [];
   stage.model.traverse((o) => {
-    if (!o.isBone || !匹配.test(o.name)) return;
-    // 层级：名字里的 01/02/03/04 越大越靠发梢
-    const m = 名字层级(o.name);
-    头发.push({
-      bone: o,
-      base: o.quaternion.clone(),
-      层: m,
-      相位: 相位Of(o.name),
-      幅度: 0.35 + m * 0.32,     // 发根 0.35，发梢 1.6
-    });
+    if (!o.isBone) return;
+    if (/Bone_Hair/i.test(o.name)) {
+      骨组.push({ bone: o, base: o.quaternion.clone(), 层: 层级(o.name), 相位: 相位(o.name), 类型: 'hair' });
+    } else if (/Bone_Earrings/i.test(o.name)) {
+      骨组.push({ bone: o, base: o.quaternion.clone(), 层: 3, 相位: 相位(o.name) + 1.1, 类型: 'earring' });
+    }
   });
-  window.__头发骨骼 = 头发.map((x) => x.bone.name);
-  console.log('[风] 头发骨骼', 头发.length, '根');
-  return 头发.length;
+  window.__风场骨骼 = 骨组.map((x) => x.bone.name);
+  console.log('[风] 骨骼', 骨组.length, '根（头发', 骨组.filter((x) => x.类型 === 'hair').length, '/ 耳坠', 骨组.filter((x) => x.类型 === 'earring').length, '）');
+  安排下一次阵风(0);
+  return 骨组.length;
 }
 
-function 名字层级(name) {
+function 层级(name) {
   const m = /(\d{2})/.exec(name);
   return m ? Math.min(4, Math.max(1, parseInt(m[1], 10))) : 2;
 }
-
-function 相位Of(name) {
-  // 用名字稳定生成相位，左右两侧错开
+function 相位(name) {
   let h = 0;
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 997;
-  const 左 = /_L\b|_L_/.test(name) ? 0 : Math.PI * 0.6;
-  return (h / 997) * Math.PI * 2 + 左;
+  return (h / 997) * Math.PI * 2 + (/_L\b|_L_/.test(name) ? 0 : Math.PI * 0.6);
 }
 
-const 轴 = { x: 0, y: 0, z: 0 };
+function 安排下一次阵风(now) {
+  const 间隔 = (参数.阵风最小间隔 + Math.random() * (参数.阵风最大间隔 - 参数.阵风最小间隔)) / 1000;
+  阵风.下次 = now + 间隔;
+  阵风.开始 = -1;
+  window.__下次阵风 = Math.round(间隔 * 10) / 10 + 's';
+}
 
-/** 每帧更新：叠加风偏 */
+/** 每帧：基础微风 + 阵风包络 */
 function 帧(now) {
-  if (!风场状态.运行) return;
+  if (!运行) return;
   const dt = Math.min(0.05, (now - 上次) / 1000 || 0.016);
   上次 = now;
-  风场状态.时间 += dt;
-  const t = 风场状态.时间 * 风场状态.速度;
-  const THREE = window.__舞台THREE;
-  // 阵风包络：0.12Hz 慢速起伏，让摆动有强弱
-  const 阵风 = 0.55 + 0.45 * Math.sin(t * 0.75 + 0.4) * Math.sin(t * 0.31 + 1.7);
-  const 最大 = 默认.最大角度 * Math.PI / 180 * 风场状态.幅度;
+  时钟 += dt;
+  const t = 时钟 * 参数.速度;
 
-  for (const h of 头发) {
-    const 摆 = Math.sin(t * 1.6 + h.相位) * 最大 * h.幅度 * 阵风;
-    const 摆2 = Math.cos(t * 1.13 + h.相位 * 0.7) * 最大 * 0.55 * h.幅度 * 阵风;
-    // 以基准姿态 × 小角度旋转（X 轴前后、Z 轴左右）
-    const q = h.base.clone();
-    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(摆, 0, 摆2, 'XYZ'));
-    h.bone.quaternion.copy(q.multiply(dq));
+  // 阵风触发
+  if (阵风.开始 < 0 && 时钟 >= 阵风.下次) {
+    阵风.开始 = 时钟;
+    阵风.持续 = (参数.阵风最短持续 + Math.random() * (参数.阵风最长持续 - 参数.阵风最短持续)) / 1000;
+    window.__阵风次数 = (window.__阵风次数 || 0) + 1;
+    console.log('[风] 阵风', (阵风.持续 * 1000).toFixed(0) + 'ms');
   }
-  // 让舞台的渲染循环继续跑（它自己会 tween），这里只负责更新骨骼
+  // 阵风包络：进快出慢的钟形
+  if (阵风.开始 >= 0) {
+    const k = (时钟 - 阵风.开始) / 阵风.持续;
+    if (k >= 1) { 阵风.开始 = -1; 阵风.强度 = 0; 安排下一次阵风(时钟); }
+    else {
+      const 钟形 = Math.sin(Math.PI * Math.min(1, Math.max(0, k)));
+      阵风.强度 = Math.pow(钟形, 0.7) * (参数.阵风放大 - 1);   // 0 ~ (放大-1)
+    }
+  }
+  const 风强 = 1 + 阵风.强度;
+
+  // 基础慢速起伏（始终存在的微风）
+  const 微风 = 0.6 + 0.4 * Math.sin(t * 0.75 + 0.4) * Math.sin(t * 0.31 + 1.7);
+  const 发角 = 参数.头发最大角 * Math.PI / 180 * 参数.幅度 * 风强;
+  const 耳角 = 参数.耳坠最大角 * Math.PI / 180 * 参数.幅度 * 风强;
+
+  for (const g of 骨组) {
+    const 基准幅 = g.类型 === 'earring' ? 耳角 : 发角;
+    const 层增益 = g.类型 === 'earring' ? 1.15 : (0.35 + 0.32 * g.层);
+    const 摆A = Math.sin(t * 1.6 + g.相位) * 基准幅 * 层增益 * (0.55 + 0.45 * 微风);
+    const 摆B = Math.cos(t * 1.13 + g.相位 * 0.7) * 基准幅 * 0.6 * 层增益 * (0.55 + 0.45 * 微风);
+    const q = g.base.clone();
+    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(摆A, 0, 摆B, 'XYZ'));
+    g.bone.quaternion.copy(q.multiply(dq));
+  }
+
+  window.__阵风强度 = +(阵风.强度).toFixed(2);
   raf = requestAnimationFrame(帧);
 }
 
 export function 启动风场(stage, 选项 = {}) {
   if (!stage?.THREE) return false;
-  window.__舞台THREE = stage.THREE;
-  Object.assign(默认, 选项);
-  if (!头发.length) 采集头发(stage);
-  if (!头发.length) return false;
-  if (风场状态.运行) return true;
-  风场状态.运行 = true;
+  Object.assign(参数, 选项);
+  if (!骨组.length && !采集风场骨骼(stage)) return false;
+  if (运行) return true;
+  THREE = stage.THREE;
+  运行 = true;
   上次 = performance.now();
   raf = requestAnimationFrame(帧);
   return true;
 }
 
 export function 停止风场() {
-  风场状态.运行 = false;
+  运行 = false;
   cancelAnimationFrame(raf);
   raf = null;
-  for (const h of 头发) h.bone.quaternion.copy(h.base);
+  for (const g of 骨组) g.bone.quaternion.copy(g.base);
 }
 
-/** 调风：强度/速度（1 = 默认） */
+/** 调风：速度 / 幅度 */
 export function 调风(速度 = 1, 幅度 = 1) {
-  风场状态.速度 = 速度;
-  风场状态.幅度 = 幅度;
+  参数.速度 = 速度;
+  参数.幅度 = 幅度;
+}
+
+/** 手动触发一次阵风（调试/演示用） */
+export function 触发阵风() {
+  阵风.开始 = 时钟;
+  阵风.持续 = (参数.阵风最短持续 + Math.random() * (参数.阵风最长持续 - 参数.阵风最短持续)) / 1000;
 }

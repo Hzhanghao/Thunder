@@ -65,7 +65,7 @@ export function 眨一次(种类 = 'A', 强度 = 1) {
 }
 
 /** 随机眨眼：每 2.5~6.5 秒一次，偶尔连眨两下 */
-export function 启动眨眼(间隔最小 = 1100, 间隔最大 = 2800) {
+export function 启动眨眼(间隔最小 = 1600, 间隔最大 = 3400) {
   if (已启动) return;
   已启动 = true;
   const 排 = () => {
