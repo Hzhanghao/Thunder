@@ -401,17 +401,6 @@ function 启动() {
 }
 
 
-/** 黑幕：先纯黑 1.35 秒，再用 2 秒淡入「让声音看得见」 */
-function 播放黑幕过渡(回稳) {
-  const 幕 = document.createElement('div');
-  幕.className = 'curtain';
-  document.body.appendChild(幕);
-  setTimeout(() => {
-    幕.classList.add('curtain--out');       // 0.6s 淡出
-    setTimeout(() => 幕.remove(), 500);
-    回稳 && 回稳();
-  }, 550);
-}
 
 
 /** 图标随主题切换：深色=黑底白条，浅色=反色 */
@@ -518,7 +507,8 @@ function 进入站点() {
     window.__reveal?.检查?.();
   });
   window.__reveal?.检查?.();
-  播放黑幕过渡(() => window.__reveal?.检查?.());
+  // 不要黑幕：直接进站
+  setTimeout(() => window.__reveal?.检查?.(), 60);
   toast('欢迎来到惊蛰');
   document.body.classList.add('page-ready');
   site.setAttribute('aria-hidden', 'false');

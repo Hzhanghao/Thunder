@@ -342,10 +342,6 @@ section{padding:clamp(72px,11vh,140px) 0}
 .gate{background:#000}
 
 
-/* 进站黑幕：1.35s 纯黑 → 2s 淡出 */
-.curtain{position:fixed;inset:0;z-index:70;background:#000;opacity:1;pointer-events:none;
-  transition:opacity .4s linear}
-.curtain--out{opacity:0}
 
 
 
