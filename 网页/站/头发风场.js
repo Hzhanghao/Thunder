@@ -17,6 +17,9 @@ const 参数 = {
   幅度: 1.0,
   头发最大角: 3.0,      // 度：基础风
   耳坠最大角: 3.5,      // 度：基础风（挂饰更轻，摆更大）
+  发饰最大角: 2.6,      // 度：后面发饰 / 配件
+  袖子最大角: 3.4,      // 度：袖子垂落（布料更软，摆幅更大但更慢）
+  蝴蝶结最大角: 2.0,    // 度：蝴蝶结/飘带
   阵风最小间隔: 3500,   // ms
   阵风最大间隔: 8000,   // ms
   阵风最短持续: 700,    // ms
@@ -54,14 +57,15 @@ export function 采集风场骨骼(stage) {
   骨组 = [];
   stage.model.traverse((o) => {
     if (!o.isBone) return;
-    if (/Bone_Hair/i.test(o.name)) {
-      骨组.push({ bone: o, base: o.quaternion.clone(), 层: 层级(o.name), 相位: 相位(o.name), 类型: 'hair' });
-    } else if (/Bone_Earrings/i.test(o.name)) {
-      骨组.push({ bone: o, base: o.quaternion.clone(), 层: 3, 相位: 相位(o.name) + 1.1, 类型: 'earring' });
-    }
+    const 基 = { bone: o, base: o.quaternion.clone(), 层: 层级(o.name), 相位: 相位(o.name) };
+    if (/Bone_Hair/i.test(o.name)) 骨组.push({ ...基, 类型: 'hair' });
+    else if (/Bone_Earrings/i.test(o.name)) 骨组.push({ ...基, 层: 3, 相位: 基.相位 + 1.1, 类型: 'earring' });
+    else if (/Bone_Accessories/i.test(o.name)) 骨组.push({ ...基, 类型: 'ornament' });   // 后面发饰 / 配件
+    else if (/Bone_Sleeve/i.test(o.name)) 骨组.push({ ...基, 类型: 'sleeve' });          // 袖子
+    else if (/Bone_Bowknot/i.test(o.name)) 骨组.push({ ...基, 类型: 'bow' });            // 蝴蝶结 / 飘带
   });
   window.__风场骨骼 = 骨组.map((x) => x.bone.name);
-  console.log('[风] 骨骼', 骨组.length, '根（头发', 骨组.filter((x) => x.类型 === 'hair').length, '/ 耳坠', 骨组.filter((x) => x.类型 === 'earring').length, '）');
+  console.log('[风] 骨骼', 骨组.length, '根：', ['hair','earring','ornament','sleeve','bow'].map((t)=>t+'='+骨组.filter((x)=>x.类型===t).length).join(' '));
   安排下一次阵风(0);
   return 骨组.length;
 }
@@ -122,22 +126,35 @@ function 帧(now) {
   // 基础微风：幅度起伏 + 方向缓慢漂移（让"风有方向"）
   const 微风 = 0.6 + 0.4 * Math.sin(t * 0.75 + 0.4) * Math.sin(t * 0.31 + 1.7);
   const 基础风向 = Math.sin(t * 0.23) * 0.9 + Math.sin(t * 0.11 + 1.2) * 0.5;   // 慢速左右漂
-  const 发角 = 参数.头发最大角 * Math.PI / 180 * 参数.幅度 * 风强;
-  const 耳角 = 参数.耳坠最大角 * Math.PI / 180 * 参数.幅度 * 风强;
+  const 度 = Math.PI / 180;
+  const 幅 = {
+    hair:     参数.头发最大角 * 度 * 参数.幅度 * 风强,
+    earring:  参数.耳坠最大角 * 度 * 参数.幅度 * 风强,
+    ornament: 参数.发饰最大角 * 度 * 参数.幅度 * 风强,
+    sleeve:   参数.袖子最大角 * 度 * 参数.幅度 * 风强,
+    bow:      参数.蝴蝶结最大角 * 度 * 参数.幅度 * 风强,
+  };
+  const 频 = { hair: 1.6, earring: 1.9, ornament: 1.35, sleeve: 0.85, bow: 1.1 };
+  const 延迟表 = { hair: 0.0, earring: 0.06, ornament: 0.07, sleeve: 0.10, bow: 0.05 };
   const dirX = Math.cos(阵风.实际方向), dirZ = Math.sin(阵风.实际方向);
   const 基X = Math.cos(基础风向), 基Z = Math.sin(基础风向);
   const 阵风量 = 阵风.强度;                 // 0 ~ (放大-1)
 
   for (const g of 骨组) {
-    const 基准幅 = g.类型 === 'earring' ? 耳角 : 发角;
-    const 层增益 = g.类型 === 'earring' ? 1.2 : (0.35 + 0.32 * g.层);
-    // 风"经过"的延迟：越靠发梢越晚被吹到
-    const 延迟 = g.类型 === 'earring' ? 0.06 : g.层 * 0.045;
+    const 基准幅 = 幅[g.类型] || 幅.hair;
+    const 层增益 = g.类型 === 'hair' ? (0.35 + 0.32 * g.层)
+                 : g.类型 === 'earring' ? 1.2
+                 : g.类型 === 'ornament' ? (0.8 + 0.25 * g.层)
+                 : g.类型 === 'sleeve' ? (0.7 + 0.3 * g.层)
+                 : (0.6 + 0.25 * g.层);
+    // 风"经过"的延迟：越靠发梢/袖口越晚被吹到
+    const 延迟 = (延迟表[g.类型] || 0) + (g.类型 === 'hair' ? g.层 * 0.045 : g.层 * 0.02);
     const 到风 = 阵风包络(Math.max(0, Math.min(1, (时钟 - (阵风.开始 >= 0 ? 阵风.开始 : 时钟) - 延迟) / Math.max(0.001, 阵风.持续)))) * 阵风量;
 
-    // 微弱摆动（呼吸感）
-    const 摆A = Math.sin(t * 1.6 + g.相位) * 基准幅 * 层增益 * (0.45 + 0.3 * 微风);
-    const 摆B = Math.cos(t * 1.13 + g.相位 * 0.7) * 基准幅 * 0.55 * 层增益 * (0.45 + 0.3 * 微风);
+    // 微弱摆动（呼吸感）；袖子更慢更软
+    const f = 频[g.类型] || 1.4;
+    const 摆A = Math.sin(t * f + g.相位) * 基准幅 * 层增益 * (0.45 + 0.3 * 微风);
+    const 摆B = Math.cos(t * f * 0.7 + g.相位 * 0.7) * 基准幅 * 0.55 * 层增益 * (0.45 + 0.3 * 微风);
     // 基础风方向偏置（很小，但能看出风往哪边）
     const 偏A = 基X * 基准幅 * 层增益 * 0.35;
     const 偏B = 基Z * 基准幅 * 层增益 * 0.35;
