@@ -77,6 +77,7 @@
 /* 皮是我们的：轮盘 + 舞台 + 字幕；骨是队友的：简单词手语.js（Stage/冰之女皇/初始姿势/简单词.json/playWord） */
 import { 选项轮盘 } from './option-wheel.js';
 import { Stage, 初始姿势 } from '../js/三维舞台.js';
+import { 采集基准, 限幅片段, 隐藏网格 } from './骨架适配.js';
 import { CONFIG } from '../js/配置.js';
 
 const $ = (s) => document.querySelector(s);
@@ -159,6 +160,7 @@ async function 启动() {
       const r = await fetch('../../句库/基础姿势.json', { cache: 'no-store' });
       if (r.ok) { 初始姿势.写(await r.json()); 初始姿势.应用(舞台); }
     } catch (e) { console.warn('[学习] 基础姿势失败', e); }
+    console.log('[学习] 基准骨骼', 采集基准(舞台), '隐藏网格', 隐藏网格(舞台).join(','));
     window.__stage = 舞台;
     window.__ready = true;
     $('#skeleton')?.classList.add('off');
@@ -197,7 +199,8 @@ async function 选词(i) {
   try {
     const clip = await fetch('../../句库/手语动作/clips/' + 词.clip, { cache: 'no-store' })
       .then((r) => { if (!r.ok) throw new Error('clip ' + r.status); return r.json(); });
-    const r = 舞台.playClip(clip);
+    const 适配后 = 限幅片段(clip, 舞台, 1);
+    const r = 舞台.playClip(适配后);
     window.__learnLastClip = 词.clip;
     if (r && r.ok === false) toast('这个词暂时没有 3D 动作');
   } catch (e) {

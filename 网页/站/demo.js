@@ -9,6 +9,7 @@ import { CONFIG } from '../js/配置.js';
 import { buildWordLib, segmentText, segmentLabel } from '../js/词库分词.js';
 import { scoreOf, DEFAULT_THRESHOLD } from '../js/匹配句子.js';
 import { SINGLE_CHAR_BINDINGS } from '../js/单字绑定.js';
+import { 采集基准, 限幅片段, 隐藏网格 } from './骨架适配.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
@@ -148,8 +149,11 @@ async function 取片段(id) {
 async function 拼序列(词条们) {
   const 片段们 = [];
   for (const 条 of 词条们) {
-    try { 片段们.push(await 取片段(条.id)); }
-    catch (e) { console.warn('[播放] 跳过无片段', 条.word, e.message); }
+    try {
+      const 原 = await 取片段(条.id);
+      // 皮：过冲角度收回来（治穿模）；手指更严
+      片段们.push(限幅片段(原, 舞台, 1));
+    } catch (e) { console.warn('[播放] 跳过无片段', 条.word, e.message); }
   }
   if (!片段们.length) return null;
   const 合并 = new Map();
@@ -182,6 +186,8 @@ async function 启动舞台() {
     const r = await fetch('../../句库/基础姿势.json', { cache: 'no-store' });
     if (r.ok) { 初始姿势.写(await r.json()); 初始姿势.应用(台); }
   } catch (e) { console.warn('[舞台] 初始姿势失败', e); }
+  // 皮：记住初始姿势下的骨骼四元数，用于给过冲动作限幅
+  console.log('[适配] 基准骨骼', 采集基准(台), '隐藏网格', 隐藏网格(台).join(','));
   舞台 = 台;
   window.__stage = 台;
   window.__ready = true;
