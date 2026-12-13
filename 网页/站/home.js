@@ -489,7 +489,7 @@ function 进入站点() {
     // 开屏 1.8s 淡出，站点同步淡入
     gate.dataset.enter = '1';
     gate.classList.add('is-out');
-    setTimeout(() => { gate.style.display = 'none'; }, 1850);
+    setTimeout(() => { gate.style.display = 'none'; }, 1250);
   if (site) {
     site.classList.add('is-on');
     site.setAttribute('aria-hidden', 'false');
