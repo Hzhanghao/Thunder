@@ -7,8 +7,6 @@
 import { Stage, 初始姿势 } from '../js/三维舞台.js';
 import { CONFIG } from '../js/配置.js';
 import { buildWordLib, segmentText, segmentLabel } from '../js/词库分词.js';
-import { scoreOf, DEFAULT_THRESHOLD } from '../js/匹配句子.js';
-import { SINGLE_CHAR_BINDINGS } from '../js/单字绑定.js';
 import { 采集基准, 限幅片段, 隐藏网格 } from './骨架适配.js';
 
 const $ = (s) => document.querySelector(s);
@@ -100,41 +98,21 @@ function 条目(entry, word) {
   return { id: 编号(entry.id), word, duration: entry.duration || 2, has3d: entry.has3d !== false };
 }
 
-function 匹配句子(text) {
-  let 最佳 = null;
-  for (const item of 句子们) {
-    const score = scoreOf(text, item);
-    if (!最佳 || score > 最佳.score) 最佳 = { item, score };
-  }
-  if (最佳 && 最佳.score < DEFAULT_THRESHOLD) return null;
-  return 最佳;
-}
 
 function 文本转词条(text) {
-  const 句 = 匹配句子(text);
-  const 目标 = 句 ? 句.item.text : text;
-  const seg = segmentText(目标, 词库);
+  // 完全照队友 词库手语.js 的 translate()：直接分词，不做整句替换
+  const seg = segmentText(text, 词库);
   const 标签 = segmentLabel(seg);
-  const 词条 = [];
-  for (const t of seg.tokens) {
-    if (t.kind === 'word' && t.entry) { 词条.push(条目(t.entry, t.word)); continue; }
-    if (t.kind === 'miss' && t.text) {
-      const 绑 = SINGLE_CHAR_BINDINGS[t.text];
-      if (绑) {
-        const arr = 词库.byWord.get(绑);
-        if (arr && arr[0]) 词条.push(条目(arr[0], 绑));
-      }
-    }
-  }
+  const 播放列表 = seg.tokens.filter((t) => t.kind === 'word' && t.entry);
   window.__上次分词 = {
     输入: text,
-    命中句子: 句 ? { text: 句.item.text, score: +句.score.toFixed(2) } : null,
     分词: 标签,
-    词条: 词条.map((x) => x.word),
+    词条: 播放列表.map((t) => t.word),
+    未命中: seg.tokens.filter((t) => t.kind === 'miss').map((t) => t.text),
+    coverage: seg.coverage,
   };
-  console.log('[匹配]', 句 ? `${句.item.text} (${句.score.toFixed(2)})` : '未命中整句');
-  console.log('[分词]', 标签);
-  return 词条;
+  console.log('[分词]', 标签, '· 可播', 播放列表.length);
+  return 播放列表.map((t) => ({ entry: t.entry, token: t }));
 }
 
 async function 取片段(id) {
@@ -146,30 +124,13 @@ async function 取片段(id) {
   return p;
 }
 
-async function 拼序列(词条们) {
-  const 片段们 = [];
-  for (const 条 of 词条们) {
-    try {
-      const 原 = await 取片段(条.id);
-      // 皮：过冲角度收回来（治穿模）；手指更严
-      片段们.push(限幅片段(原, 舞台, 1));
-    } catch (e) { console.warn('[播放] 跳过无片段', 条.word, e.message); }
-  }
-  if (!片段们.length) return null;
-  const 合并 = new Map();
-  let 偏移 = 0;
-  for (const clip of 片段们) {
-    const 时长 = clip.duration || 2;
-    for (const tr of clip.tracks || []) {
-      const key = tr.name;
-      let 轨 = 合并.get(key);
-      if (!轨) { 轨 = { type: tr.type || 'quaternion', name: key, times: [], values: [] }; 合并.set(key, 轨); }
-      for (const t of tr.times) 轨.times.push(+(t + 偏移).toFixed(4));
-      轨.values.push(...tr.values);
-    }
-    偏移 += 时长;
-  }
-  return { name: '词序列:' + 词条们.map((x) => x.word).join(''), duration: 偏移, tracks: [...合并.values()] };
+const 关闭限幅 = new URLSearchParams(location.search).has('nolimit');
+
+async function 播一段(clip) {
+  if (!clip || !舞台) return { ok: false, duration: 1 };
+  const 适配后 = 关闭限幅 ? clip : 限幅片段(clip, 舞台, 1);
+  const res = 舞台.playClip(适配后) || {};
+  return { ok: res.ok !== false, duration: res.duration || clip.duration || 1, res };
 }
 
 /* ---------- 舞台（队友 Stage + 初始姿势） ---------- */
@@ -244,13 +205,32 @@ async function 处理(text) {
   const 净 = String(text || '').trim();
   if (!净) return;
   const 我的 = ++处理序号;
-  const 词条 = 文本转词条(净);
-  if (!词条.length) { toast('没有可播的手语：' + 净); return; }
-  if (我的 !== 处理序号) return;
-  const 片段 = await 拼序列(词条);
-  if (我的 !== 处理序号 || !片段) return;
-  字幕(净);
-  播放(片段, 净);
+  const 播放列表 = 文本转词条(净);
+  window.__播放列表 = 播放列表.map((x) => x.token.word);
+  if (!播放列表.length) { toast('没有可播的手语：' + 净); return; }
+
+  for (let i = 0; i < 播放列表.length; i++) {
+    if (我的 !== 处理序号) return;                 // 被新输入打断
+    const { entry } = 播放列表[i];
+    const clipUrl = encodeURI(片段目录 + String(entry.video).replace(/\.mp4$/i, '') + '.json');
+    let clip = null;
+    try { clip = await fetch(clipUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)); }
+    catch (e) { console.warn('[播放] 取片段失败', clipUrl, e.message); }
+    if (我的 !== 处理序号) return;
+    if (!clip) { console.warn('[播放] 无片段', entry.word, clipUrl); continue; }
+    上次片段 = clip;
+    播放时长 = clip.duration || 1;
+    播放起点 = performance.now();
+    播放中 = true;
+    $('#playBtn').textContent = '❚❚';
+    const r = await 播一段(clip);
+    console.log('[播放]', i + 1 + '/' + 播放列表.length, entry.word, clip.name, '时长', 播放时长.toFixed(2));
+    requestAnimationFrame(进度);
+    const 等 = Math.max(300, (r.duration || 播放时长) * 1000 / 倍速 + 100);
+    await new Promise((res) => setTimeout(res, 等));
+    if (我的 !== 处理序号) return;
+  }
+  if (我的 === 处理序号) { 播放中 = false; $('#playBtn').textContent = '▶'; }
 }
 
 /* ---------- 自选词（真实词库） ---------- */
@@ -330,11 +310,7 @@ addEventListener('scroll', () => 上?.classList.toggle('on', scrollY > innerHeig
     await 启动舞台();
     适配一屏();
     setTimeout(适配一屏, 600);
-    const arr = 词库?.byWord.get('好');
-    if (arr && arr[0]) {
-      const 片段 = await 拼序列([条目(arr[0], '好')]).catch(() => null);
-      if (片段) 播放(片段, '好');
-    }
+    处理('好');
   } catch (e) {
     console.error('[启动] 舞台失败', e);
     window.__err = '舞台: ' + ((e && e.message) || e);
