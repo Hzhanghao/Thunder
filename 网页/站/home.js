@@ -408,9 +408,9 @@ function 播放黑幕过渡(回稳) {
   document.body.appendChild(幕);
   setTimeout(() => {
     幕.classList.add('curtain--out');       // 0.6s 淡出
-    setTimeout(() => 幕.remove(), 600);
+    setTimeout(() => 幕.remove(), 500);
     回稳 && 回稳();
-  }, 1350);
+  }, 550);
 }
 
 
@@ -517,6 +517,7 @@ function 进入站点() {
     });
     window.__reveal?.检查?.();
   });
+  window.__reveal?.检查?.();
   播放黑幕过渡(() => window.__reveal?.检查?.());
   toast('欢迎来到惊蛰');
   document.body.classList.add('page-ready');
