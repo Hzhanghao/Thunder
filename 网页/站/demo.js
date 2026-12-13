@@ -9,6 +9,7 @@ import { CONFIG } from '../js/配置.js';
 import { buildWordLib, segmentText, segmentLabel } from '../js/词库分词.js';
 import { 采集基准, 限幅片段, 隐藏网格 } from './骨架适配.js';
 import { 采集形态, 启动眨眼 } from './表情.js';
+import { 启动风场 } from './头发风场.js';
 
 const $ = (s) => document.querySelector(s);
 const 根 = document.documentElement;
@@ -152,6 +153,7 @@ async function 启动舞台() {
   console.log('[适配] 基准骨骼', 采集基准(台), '隐藏网格', 隐藏网格(台).join(','));
   采集形态(台);
   启动眨眼();
+  console.log('[风]', 启动风场(台) ? '头发摆动已开启' : '未找到头发骨骼');
   舞台 = 台;
   window.__stage = 台;
   window.__ready = true;
