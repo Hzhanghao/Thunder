@@ -29,8 +29,22 @@ const 阵风 = {
   下次: 0,        // 下一次阵风的时间点（时钟秒）
   开始: -1,       // 本次阵风开始时间
   持续: 0,        // 持续秒
-  强度: 0,        // 0~1 包络
+  强度: 0,        // 实际强度（平滑后）
+  目标: 0,        // 包络算出的目标强度
+  方向: 0,        // 本次阵风吹向（弧度）
+  实际方向: 0,    // 平滑后的方向
+  上一方向: 0,
 };
+
+/** 平滑包络：缓升 25% → 保持 → 缓降 45%（不再"一下子恢复"） */
+function 阵风包络(k) {
+  if (k <= 0 || k >= 1) return 0;
+  const 升 = 0.35, 降开始 = 0.6;
+  const smooth = (x) => x * x * (3 - 2 * x);
+  if (k < 升) return smooth(k / 升);
+  if (k < 降开始) return 1;
+  return smooth(Math.max(0, (1 - k) / (1 - 降开始)));
+}
 
 let THREE = null;
 
@@ -81,32 +95,58 @@ function 帧(now) {
   if (阵风.开始 < 0 && 时钟 >= 阵风.下次) {
     阵风.开始 = 时钟;
     阵风.持续 = (参数.阵风最短持续 + Math.random() * (参数.阵风最长持续 - 参数.阵风最短持续)) / 1000;
+    // 每次阵风方向随机，但和上一次不要一模一样（转个 60° 以上）
+    阵风.上一方向 = 阵风.方向;
+    阵风.方向 = 阵风.上一方向 + (Math.random() < 0.5 ? -1 : 1) * (Math.PI / 3 + Math.random() * Math.PI * 0.7);
     window.__阵风次数 = (window.__阵风次数 || 0) + 1;
-    console.log('[风] 阵风', (阵风.持续 * 1000).toFixed(0) + 'ms');
+    console.log('[风] 阵风', (阵风.持续 * 1000).toFixed(0) + 'ms', '方向', (阵风.方向 * 180 / Math.PI).toFixed(0) + '°');
   }
   // 阵风包络：进快出慢的钟形
   if (阵风.开始 >= 0) {
     const k = (时钟 - 阵风.开始) / 阵风.持续;
-    if (k >= 1) { 阵风.开始 = -1; 阵风.强度 = 0; 安排下一次阵风(时钟); }
-    else {
-      const 钟形 = Math.sin(Math.PI * Math.min(1, Math.max(0, k)));
-      阵风.强度 = Math.pow(钟形, 0.7) * (参数.阵风放大 - 1);   // 0 ~ (放大-1)
-    }
+    if (k >= 1) { 阵风.开始 = -1; 阵风.目标 = 0; 安排下一次阵风(时钟); }
+    else 阵风.目标 = 阵风包络(k) * (参数.阵风放大 - 1);   // 0 ~ (放大-1)，缓升缓降
   }
+  // 强度做指数平滑：上升/回落都不会是直角
+  const tau = 0.18;
+  const kk = 1 - Math.exp(-dt / tau);
+  阵风.强度 += (阵风.目标 - 阵风.强度) * kk;
+  // 方向做最短弧平滑
+  let 差 = 阵风.方向 - 阵风.实际方向;
+  while (差 > Math.PI) 差 -= Math.PI * 2;
+  while (差 < -Math.PI) 差 += Math.PI * 2;
+  阵风.实际方向 += 差 * (1 - Math.exp(-dt / 0.35));
+  if (Math.abs(阵风.目标 - 阵风.强度) < 0.002) 阵风.强度 = 阵风.目标;
   const 风强 = 1 + 阵风.强度;
 
-  // 基础慢速起伏（始终存在的微风）
+  // 基础微风：幅度起伏 + 方向缓慢漂移（让"风有方向"）
   const 微风 = 0.6 + 0.4 * Math.sin(t * 0.75 + 0.4) * Math.sin(t * 0.31 + 1.7);
+  const 基础风向 = Math.sin(t * 0.23) * 0.9 + Math.sin(t * 0.11 + 1.2) * 0.5;   // 慢速左右漂
   const 发角 = 参数.头发最大角 * Math.PI / 180 * 参数.幅度 * 风强;
   const 耳角 = 参数.耳坠最大角 * Math.PI / 180 * 参数.幅度 * 风强;
+  const dirX = Math.cos(阵风.实际方向), dirZ = Math.sin(阵风.实际方向);
+  const 基X = Math.cos(基础风向), 基Z = Math.sin(基础风向);
+  const 阵风量 = 阵风.强度;                 // 0 ~ (放大-1)
 
   for (const g of 骨组) {
     const 基准幅 = g.类型 === 'earring' ? 耳角 : 发角;
-    const 层增益 = g.类型 === 'earring' ? 1.15 : (0.35 + 0.32 * g.层);
-    const 摆A = Math.sin(t * 1.6 + g.相位) * 基准幅 * 层增益 * (0.55 + 0.45 * 微风);
-    const 摆B = Math.cos(t * 1.13 + g.相位 * 0.7) * 基准幅 * 0.6 * 层增益 * (0.55 + 0.45 * 微风);
+    const 层增益 = g.类型 === 'earring' ? 1.2 : (0.35 + 0.32 * g.层);
+    // 风"经过"的延迟：越靠发梢越晚被吹到
+    const 延迟 = g.类型 === 'earring' ? 0.06 : g.层 * 0.045;
+    const 到风 = 阵风包络(Math.max(0, Math.min(1, (时钟 - (阵风.开始 >= 0 ? 阵风.开始 : 时钟) - 延迟) / Math.max(0.001, 阵风.持续)))) * 阵风量;
+
+    // 微弱摆动（呼吸感）
+    const 摆A = Math.sin(t * 1.6 + g.相位) * 基准幅 * 层增益 * (0.45 + 0.3 * 微风);
+    const 摆B = Math.cos(t * 1.13 + g.相位 * 0.7) * 基准幅 * 0.55 * 层增益 * (0.45 + 0.3 * 微风);
+    // 基础风方向偏置（很小，但能看出风往哪边）
+    const 偏A = 基X * 基准幅 * 层增益 * 0.35;
+    const 偏B = 基Z * 基准幅 * 层增益 * 0.35;
+    // 阵风：朝一个方向整体倾倒（这是"风向"最明显的部分）
+    const 阵A = dirX * 基准幅 * 层增益 * 1.25 * 到风;
+    const 阵B = dirZ * 基准幅 * 层增益 * 1.25 * 到风;
+
     const q = g.base.clone();
-    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(摆A, 0, 摆B, 'XYZ'));
+    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(摆A + 偏A + 阵A, 0, 摆B + 偏B + 阵B, 'XYZ'));
     g.bone.quaternion.copy(q.multiply(dq));
   }
 
