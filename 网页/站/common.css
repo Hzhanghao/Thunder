@@ -429,7 +429,11 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 编号 01/02：居中 + 彩虹渐变 */
 .entries .entry-card .entry-num{
   text-align:center !important; width:100% !important; margin:0 auto !important;
-  background:var(--rainbow) !important;-webkit-background-clip:text !important;background-clip:text !important;
+  background:linear-gradient(100deg,#7CE7E0,#B79CFF 30%,#FFB86B 60%,#7CE7E0) !important;
+  background-size:150% 100% !important; background-repeat:no-repeat !important;
+  background-position:0% 50% !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
   color:transparent !important; font-weight:600; letter-spacing:.3em;
 }
 
@@ -440,3 +444,8 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 页脚成员/地址条目，与链接样式一致但不可点 */
 .foot-item{margin:0 0 4px;color:var(--ink-2);font-size:calc(13px*var(--fs));line-height:1.6}
 
+
+
+/* 01 / 02 各自取彩虹的不同段，保证两个编号颜色不同且都能看出彩 */
+.entries .entry-card:nth-child(1) .entry-num{background-position:0% 50% !important;filter:saturate(1.25) brightness(1.15)}
+.entries .entry-card:nth-child(2) .entry-num{background-position:100% 50% !important;filter:saturate(1.25) brightness(1.15)}
