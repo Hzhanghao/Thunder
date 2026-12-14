@@ -1,4 +1,4 @@
-/* 惊蛰 · 站点样式 */
+﻿/* 惊蛰 · 站点样式 */
 *,*::before,*::after{box-sizing:border-box}
 
 :root{
@@ -436,3 +436,7 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 开屏淡出：1.8s */
 .gate{transition:opacity 1.2s var(--ease)}
 .gate.is-out{opacity:0;pointer-events:none}
+
+/* 页脚成员/地址条目，与链接样式一致但不可点 */
+.foot-item{margin:0 0 4px;color:var(--ink-2);font-size:calc(13px*var(--fs));line-height:1.6}
+
