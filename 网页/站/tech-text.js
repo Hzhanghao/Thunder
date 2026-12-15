@@ -59,6 +59,7 @@ export class 技术字 {
     this.入场开始 = performance.now();
     this.入场中 = this.设.intro !== 'none';
     this.扫掠钟 = 0;
+    this.同步钟 = 0;
     this.镜头 = { x: 0, y: 0 };
     this.出现 = 0;   // 扫掠存在感 0→1
 
@@ -93,6 +94,7 @@ export class 技术字 {
     this.入场开始 = performance.now();
     this.入场中 = this.设.intro !== 'none';
     this.扫掠钟 = 0;
+    this.同步钟 = 0;
     this.镜头 = { x: 0, y: 0 };
     this.出现 = 0;   // 扫掠存在感 0→1
   }
@@ -386,8 +388,24 @@ export class 技术字 {
     const ctx = this.ctx;
 
     // 悬停判定
-    const 命中 = this.指针.在内 ? this.在字上(this.指针.x, this.指针.y) : -1;
+    // 同步闪烁模式下不做单字悬停（否则一个亮一个不亮）
+    const 命中 = (this.设.同步闪烁 || !this.指针.在内) ? -1 : this.在字上(this.指针.x, this.指针.y);
     if (命中 !== this.停留) this.停留 = 命中;
+
+    // 同步闪烁：所有字一起亮 / 一起灭（不再一个个扫）
+    let 同步值 = -1;
+    if (this.设.同步闪烁 && 命中 < 0 && !this.入场中) {
+      this.同步钟 += dt;
+      const 周期 = Math.max(0.6, this.设.同步周期);
+      const 时长 = Math.min(周期 * 0.8, Math.max(0.15, this.设.同步时长));
+      const t = this.同步钟 % 周期;
+      if (t < 时长) {
+        const u = t / 时长;
+        同步值 = Math.sin(Math.PI * u);     // 0 → 1 → 0，一起亮一起灭
+      } else {
+        同步值 = 0;
+      }
+    }
 
     // 自动扫掠：鼠标不在文字上时，镜头从左到右巡回
     const 自动 = this.设.sweep && 命中 < 0 && !this.入场中;
@@ -401,6 +419,7 @@ export class 技术字 {
 
     this.字们.forEach((g, i) => {
       let 目标 = i === 命中 ? 1 : 0;
+      if (同步值 >= 0) 目标 = 同步值;
       if (自动) {
         // 镜头附近的字才变虚线，形成扫过的感觉
         const cx = (g.盒.x1 + g.盒.x2) / 2;
@@ -522,6 +541,7 @@ export class 技术字 {
       this.字们.some((g) => g.轮廓 > 0.001 && g.轮廓 < 0.999) ||
       (this.选框.alpha > 0.01 && this.选框.alpha < 0.99) ||
       (this.设.sweep && !this.入场中) ||
+      (this.设.同步闪烁 && !this.指针.在内 && !this.入场中) ||
       this.指针.在内;
     if (需要继续) this.raf = requestAnimationFrame((t) => this.画(t));
   }
