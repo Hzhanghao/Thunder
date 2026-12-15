@@ -14,6 +14,8 @@ const 标题选择器 = [
   '.wheel-pane__head h2',
 ].join(',');
 
+const 实例表 = new WeakMap();
+
 function 装一个(el) {
   if (!el || el.dataset.tech) return;
   if (el.querySelector('em')) return;                 // 渐变字跳过
@@ -44,6 +46,7 @@ function 装一个(el) {
       监听: el,
     });
     el.classList.add('tech-on');
+    实例表.set(el, 实例);
     实例.唤醒();
   } catch (e) {
     console.warn('技术字挂载失败', e);
@@ -53,4 +56,36 @@ function 装一个(el) {
 
 export function 挂标题技效() {
   document.querySelectorAll(标题选择器).forEach(装一个);
+}
+
+/* 卸载单个标题的画布，把原文还原回 DOM */
+function 卸一个(el) {
+  const 实例 = 实例表.get(el);
+  if (实例) {
+    try { 实例.停止?.(); 实例.销毁?.(); } catch (e) { /* 忽略 */ }
+    实例表.delete(el);
+  }
+  const 底 = el.querySelector(':scope > .tech-base');
+  const 画 = el.querySelector(':scope > .tech-text');
+  if (底) {
+    while (底.firstChild) el.insertBefore(底.firstChild, 底);
+    底.remove();
+  }
+  if (画) 画.remove();
+  el.classList.remove('tech-on');
+  delete el.dataset.tech;
+}
+
+/* 主题/字号切换后：画布颜色是烘焙进去的，必须整块重挂，否则深色下文字看不见 */
+export function 刷新标题技效() {
+  // 优先原地重建贴图（快、不闪），没有实例的再补挂
+  document.querySelectorAll('[data-tech]').forEach((el) => {
+    const 实例 = 实例表.get(el);
+    if (实例?.刷新颜色) {
+      requestAnimationFrame(() => 实例.刷新颜色());
+    } else {
+      卸一个(el);
+    }
+  });
+  requestAnimationFrame(() => 挂标题技效());
 }

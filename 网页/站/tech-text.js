@@ -564,6 +564,19 @@ export class 技术字 {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.唤醒(); });
   }
 
+  /** 主题/字号变化后重建字形贴图：颜色是烘焙进 sprite 的，不重建就一直是旧色 */
+  刷新颜色() {
+    this.布局脏 = true;
+    for (const g of this.字们) {
+      delete g.实心;
+      delete g.虚线;
+      if (g.格子) delete g.格子;
+    }
+    this.入场 = 0;
+    this.入场中 = false;
+    this.唤醒();
+  }
+
   唤醒() {
     if (this.raf) return;
     this.上次 = performance.now();
