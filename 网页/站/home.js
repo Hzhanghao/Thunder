@@ -23,22 +23,14 @@ function 切换主题(ev) {
   const x = ev?.clientX ?? innerWidth - 60;
   const y = ev?.clientY ?? 60;
   const 应用 = () => {
-    const 根元素 = document.documentElement;
-    // 先关掉颜色过渡 → 主题色瞬间到位，圆圈扩到哪里就是最终色
-    根元素.classList.add('主题瞬切');
-    根元素.dataset.theme = next;
+    document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
     更新图标();
-    // 颜色已是最终值，立刻重建标题贴图（不必等过渡）
-    requestAnimationFrame(() => {
-      刷新标题技效();
-      setTimeout(() => 根元素.classList.remove('主题瞬切'), 60);
-    });
+    // 标题颜色贴图立即重建（内部会取最终色），并用 .62s 淡入 —— 与圆圈扩散同步
+    requestAnimationFrame(() => 刷新标题技效());
     setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 500);
-    if (液态 && !液态.已停) {
-      if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
-    }
   };
+
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) return 应用();
   // 圆圈从点击点扩散，扩到哪里哪里换色
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;

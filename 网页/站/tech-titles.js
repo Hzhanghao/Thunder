@@ -77,12 +77,14 @@ function 卸一个(el) {
 }
 
 /* 主题/字号切换后：画布颜色是烘焙进去的，必须整块重挂，否则深色下文字看不见 */
+export const 圆圈秒数 = 0.62;   // 与 ::view-transition-new(root) 的 themeCircle 时长保持一致
+
 export function 刷新标题技效() {
   // 优先原地重建贴图（快、不闪），没有实例的再补挂
   document.querySelectorAll('[data-tech]').forEach((el) => {
     const 实例 = 实例表.get(el);
     if (实例?.刷新颜色) {
-      requestAnimationFrame(() => 实例.刷新颜色());
+      requestAnimationFrame(() => 实例.刷新颜色(圆圈秒数));
     } else {
       卸一个(el);
     }
