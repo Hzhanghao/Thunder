@@ -26,7 +26,8 @@ function 切换主题(ev) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
     更新图标();
-  setTimeout(() => 刷新标题技效(), 120);
+  // body 的 color/background 过渡是 .5s：必须等过渡结束再取色，否则取到中间灰
+  setTimeout(() => 刷新标题技效(), 620);
   setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 500);
     if (液态 && !液态.已停) {
       if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
