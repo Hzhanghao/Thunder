@@ -2,6 +2,8 @@
 // 支持 .vrm（three-vrm）和 .glb（Ready Player Me 等标准人形模型）
 // 关键约束：透明背景，不能出现任何"视频框/画布边框"
 
+import { 动作修正 } from './动作修正.js?v=1';
+
 const IDLE_BONES = [
   'chest', 'Chest', 'Spine1', 'Spine', 'spine',
   'J_Bip_C_Chest', 'J_Bip_C_Spine',
@@ -11,8 +13,13 @@ const IDLE_BONES = [
 // 复原方法：把这里改成 false（或运行时 stage.setShoulderClothFollow(false)），刷新即可回到原状。
 const 肩部衣服跟随手臂 = true;
 
-// 手部碰撞：动作播放中把靠后的手沿深度后移，避免前后重合穿模。关闭改成 false。
+// 手部碰撞（运行时用胶囊体 + 两骨 IK 把手推出身体/头/另一只手）。
+// 关闭：把这里改成 false，或运行时 stage.setHandCollision(false)。
 const 手部碰撞 = true;
+
+// 运行时去抖（手 + 五指 one-euro 低通；数据层已修过，这是新片段的兜底）。
+// 关闭：把这里改成 false，或运行时 stage.setMotionSmoothing(false)。
+const 动作去抖 = true;
 
 export class Stage {
   constructor(paneEl, role = 'avatar') {
@@ -27,6 +34,7 @@ export class Stage {
     this._raf = null;
     this._lastClip = null;
     this._droppedTracks = 0;
+    this._修正 = null;
   }
 
   async init() {
@@ -145,16 +153,17 @@ export class Stage {
       const t = this.clock.elapsedTime;
 
       if (this.mixer) this.mixer.update(dt);
-      if (this.mixer && this._signAction) this._resolveHandCollision(dt);
+      // 动作修正：只在播手语动作时生效（待机/手动摆姿势不碰）
+      if (this._修正) this._修正.update(dt, !!(this._signAction && this._signAction.isRunning()));
       if (this.controls) this.controls.update();
 
       // 手语动作播完了，自动回到待机（停止动作，避免残留在混合器里叠加）
       if (this._signAction && !this._signAction.isRunning()) {
         const finished = this._signAction;
         this._signAction = null;
-        this._resetHandOffsets();
         try { finished.stop(); } catch { /* 已停止 */ }
         this._signActions?.delete(finished);
+        this._修正?.reset();
         this._startIdle();
       }
 
@@ -245,13 +254,13 @@ export class Stage {
     this.scene.add(model);
     this.model = model;
     this._ensureUniqueBoneNames();
-    this._handOrig = null;
     this._bindShoulderCloth();
     this.mixer = new THREE.AnimationMixer(model);
     this.animations = animations;
 
     // 有自带待机动作就播它（比把 T-pose 硬掰成 A-pose 自然得多）
     this._buildAnimTargets();
+    this._修正 = new 动作修正(THREE, model, { 碰撞: 手部碰撞, 去抖: 动作去抖 });
     this._startIdle();
     this.mixer.update(0);
     try { this.vrm?.update(0); } catch { /* 非 VRM */ }
@@ -762,10 +771,10 @@ export class Stage {
     this.scene.add(model);
     this.model = model;
     this._ensureUniqueBoneNames();
-    this._handOrig = null;
     this._bindShoulderCloth();
     this.mixer = new THREE.AnimationMixer(model);
     this.animations = source.animations || [];
+    this._修正 = new 动作修正(THREE, model, { 碰撞: 手部碰撞, 去抖: 动作去抖 });
     if (source.isFBX) this._dimLights();
     if (autoPose) this._aPose();
     if (hideClothes) {
@@ -860,104 +869,23 @@ export class Stage {
     return true;
   }
 
-  /** 清除手部/前臂的碰撞位移，回到骨骼原始位置。 */
-  _resetHandOffsets() {
-    const o = this._handOrig;
-    if (!o || !this.model) return;
-    const set = (name, v) => { const b = this.model.getObjectByName(name); if (b) b.position.copy(v); };
-    set('Bip001_L_Hand', o.L);
-    set('Bip001_R_Hand', o.R);
-    set('Bip001_L_Forearm', o.FL);
-    set('Bip001_R_Forearm', o.FR);
-    o.pushL.set(0, 0, 0);
-    o.pushR.set(0, 0, 0);
+  /** 开关运行时手部碰撞（胶囊体 + 两骨 IK）；不影响数据本身。 */
+  setHandCollision(on) {
+    if (!this._修正) return false;
+    this._修正.setEnabled({ 碰撞: !!on });
+    return true;
   }
 
-  /** 手部碰撞：动作播放中把两只手当球体互相推开，避免前后重合穿模；首尾静息段不处理。 */
-  _resolveHandCollision(dt) {
-    if (!手部碰撞) return;
-    const LH = this.model?.getObjectByName('Bip001_L_Hand');
-    const RH = this.model?.getObjectByName('Bip001_R_Hand');
-    const LFo = this.model?.getObjectByName('Bip001_L_Forearm');
-    const RFo = this.model?.getObjectByName('Bip001_R_Forearm');
-    if (!LH || !RH || !LFo || !RFo) return;
-    const THREE = this.THREE;
-    if (!this._handOrig) {
-      this._handOrig = {
-        L: LH.position.clone(), R: RH.position.clone(),
-        FL: LFo.position.clone(), FR: RFo.position.clone(),
-        pushL: new THREE.Vector3(), pushR: new THREE.Vector3(),
-      };
-    }
-    const orig = this._handOrig;
-    LH.position.copy(orig.L);
-    RH.position.copy(orig.R);
-    LFo.position.copy(orig.FL);
-    RFo.position.copy(orig.FR);
+  /** 开关运行时去抖（手 + 五指 one-euro 低通）。 */
+  setMotionSmoothing(on) {
+    if (!this._修正) return false;
+    this._修正.setEnabled({ 去抖: !!on });
+    return true;
+  }
 
-    const act = this._signAction;
-    const playing = !!(act && act.isRunning());
-    const inMotion = playing && act.time > 0.08;
-
-    const targetL = new THREE.Vector3();
-    const targetR = new THREE.Vector3();
-    if (inMotion) {
-      const wp = (o) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return v; };
-      const points = (side) => {
-        const hand = this.model.getObjectByName(`Bip001_${side}_Hand`);
-        const fore = this.model.getObjectByName(`Bip001_${side}_Forearm`);
-        const mid = this.model.getObjectByName(`Bip001_${side}_Finger2`);
-        if (!hand) return [];
-        const wrist = wp(hand);
-        const elbow = fore ? wp(fore) : wrist;
-        const palm = mid ? wrist.clone().lerp(wp(mid), 0.45) : wrist.clone();
-        const out = [
-          { p: wrist, r: 0.045 },                                  // 手腕
-          { p: wrist.clone().lerp(elbow, 0.5), r: 0.045 },         // 前臂中段
-          { p: elbow, r: 0.040 },                                  // 肘部
-          { p: palm, r: 0.040 },                                   // 掌心
-        ];
-        for (const f of ['Finger22', 'Finger02']) {
-          const b = this.model.getObjectByName(`Bip001_${side}_${f}`);
-          if (b) out.push({ p: wp(b), r: 0.014 });               // 指尖
-        }
-        return out;
-      };
-      const ptsL = points('L'), ptsR = points('R');
-      const sumL = new THREE.Vector3();
-      const sumR = new THREE.Vector3();
-      let any = false;
-      for (const a of ptsL) {
-        for (const b of ptsR) {
-          const d = a.p.distanceTo(b.p);
-          const ov = a.r + b.r - d;
-          if (ov <= 0 || d < 1e-4) continue;
-          any = true;
-          const n = b.p.clone().sub(a.p).divideScalar(d); // 从左手点指向右手点
-          sumL.addScaledVector(n, -ov * 0.5);
-          sumR.addScaledVector(n, ov * 0.5);
-        }
-      }
-      if (any) {
-        for (const v of [sumL, sumR]) if (v.length() > 0.10) v.setLength(0.10);
-        targetL.copy(sumL);
-        targetR.copy(sumR);
-      }
-    }
-    const a = 1 - Math.exp(-dt * 40);
-    orig.pushL.lerp(targetL, a);
-    orig.pushR.lerp(targetR, a);
-    for (const v of [orig.pushL, orig.pushR]) if (v.length() > 0.10) v.setLength(0.10);
-
-    const applyPush = (bone, push, base) => {
-      if (push.lengthSq() < 1e-9) return;
-      const qp = new THREE.Quaternion();
-      bone.parent.getWorldQuaternion(qp);
-      bone.position.copy(base).add(push.clone().applyQuaternion(qp.invert()));
-    };
-    // 推前臂骨骼，手腕和手作为子级一起移动，关节处不会断开
-    applyPush(LFo, orig.pushL, orig.FL);
-    applyPush(RFo, orig.pushR, orig.FR);
+  /** 最近一帧的修正诊断（推离量 / 残余穿模），调试用。 */
+  motionFixInfo() {
+    return this._修正?._last || null;
   }
 
   /** 播放一段动作（格式同 three.ws 的 clip：tracks[].type/name/times/values） */
@@ -1057,15 +985,17 @@ export class Stage {
     this._signAction = action;
     this._signActions.add(action);
     this._lastClip = clip;
+    // 新片段从干净的滤波/推离状态开始，避免上一段的姿态拖影
+    this._修正?.reset();
     return { ok: true, dropped, duration: clip.duration };
   }
 
   /** 淡出当前动作，回到待机 */
   clear() {
-    this._resetHandOffsets();
     if (this.mixer) this.mixer.stopAllAction();
     this._signActions?.clear();
     this._signAction = null;
+    this._修正?.reset();
     this._restoreRestPose();
   }
 
