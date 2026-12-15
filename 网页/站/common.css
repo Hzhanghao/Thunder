@@ -449,3 +449,22 @@ section{padding:clamp(72px,11vh,140px) 0}
 /* 01 / 02 各自取彩虹的不同段，保证两个编号颜色不同且都能看出彩 */
 .entries .entry-card:nth-child(1) .entry-num{background-position:0% 50% !important;filter:saturate(1.25) brightness(1.15)}
 .entries .entry-card:nth-child(2) .entry-num{background-position:100% 50% !important;filter:saturate(1.25) brightness(1.15)}
+
+
+/* 开屏：回车提示 */
+.gate-enter{
+  margin:clamp(18px,3vh,30px) 0 0;
+  font-size:calc(12px*var(--fs));
+  letter-spacing:.5em;
+  text-indent:.5em;                 /* letter-spacing 右侧多出的空隙补回来 */
+  color:rgba(232,236,242,.42);
+  font-weight:500;
+  animation:回车呼吸 2.4s ease-in-out infinite;
+}
+@keyframes 回车呼吸{
+  0%,100%{opacity:.35}
+  50%{opacity:.9}
+}
+@media (prefers-reduced-motion: reduce){
+  .gate-enter{animation:none;opacity:.6}
+}
