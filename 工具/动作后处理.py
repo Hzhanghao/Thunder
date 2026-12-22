@@ -224,6 +224,27 @@ def deflip_roll(hand_local, fore_world):
 
 
 # --------------------------------------------------------------------------- 3. 自适应去抖
+def smooth5(qs, passes=2):
+    """无条件 5 点加权平均（1,2,3,2,1)/9。
+
+    为什么需要它：双边滤波是「按角度差加权」的，噪声幅度一大（原始重定向出来的手指
+    抖动可达 14°/帧）就没有邻帧落进阈值，等于不滤波。所以先用一次无条件低通把
+    大振幅噪声压掉，再用双边滤波处理剩下的细小抖动。
+    """
+    cur = align_hemisphere(qs)
+    n = len(cur)
+    for _ in range(max(1, passes)):
+        out = list(cur)
+        for i in range(PAD, n - PAD):
+            a, b, c, d, e = cur[i - 2], cur[i - 1], cur[i], cur[i + 1], cur[i + 2]
+            for q in (a, b, d, e):
+                if np.dot(q, c) < 0:
+                    q = -q
+            out[i] = qn((a + 2 * b + 3 * c + 2 * d + e) / 9.0)
+        cur = out
+    return cur
+
+
 def adaptive_smooth(qs, sigma_deg=3.5, radius=2, center_w=1.6, passes=2):
     cur = align_hemisphere(qs)
     n = len(cur)
@@ -376,6 +397,7 @@ def clip_frame_overrides(clip):
 DEFAULTS = dict(
     spike=18.0, hand_spike=34.0, spike_radius=2,
     hand_sigma=3.5, hand_passes=2, hand_max_step=26.0,
+    finger_presmooth=2,
     finger_sigma=3.5, finger_passes=2, finger_max_step=16.0,
     fore_median=True, fore_max_step=35.0,
 )
@@ -437,6 +459,8 @@ def process_clip(clip, bones, opts, dry_run=False):
             continue
         qs = align_hemisphere(track_frames(t))
         stats.setdefault("fingerStepBefore", []).extend(interior_steps(qs))
+        if opts.get("finger_presmooth"):
+            qs = smooth5(qs, opts["finger_presmooth"])
         qs, _ = despike(qs, opts["spike"], opts["spike_radius"])
         qs = adaptive_smooth(qs, opts["finger_sigma"], 2, 1.6, opts["finger_passes"])
         qs = rate_limit(qs, opts["finger_max_step"])
@@ -472,6 +496,8 @@ def main():
     ap.add_argument("--hand-passes", type=int, default=DEFAULTS["hand_passes"])
     ap.add_argument("--hand-max-step", type=float, default=DEFAULTS["hand_max_step"])
     ap.add_argument("--finger-sigma", type=float, default=DEFAULTS["finger_sigma"])
+    ap.add_argument("--finger-presmooth", type=int, default=DEFAULTS["finger_presmooth"],
+                    help="手指无条件低通遍数（0 = 不预平滑，只靠双边滤波）")
     ap.add_argument("--finger-passes", type=int, default=DEFAULTS["finger_passes"])
     ap.add_argument("--finger-max-step", type=float, default=DEFAULTS["finger_max_step"])
     ap.add_argument("--fore-max-step", type=float, default=DEFAULTS["fore_max_step"],
@@ -480,6 +506,7 @@ def main():
 
     bones = json.loads(MODEL_BONES.read_text(encoding="utf-8"))["bones"]
     opts = dict(spike=args.spike, hand_spike=args.hand_spike, spike_radius=2,
+                finger_presmooth=args.finger_presmooth,
                 hand_sigma=args.hand_sigma, hand_passes=args.hand_passes,
                 hand_max_step=args.hand_max_step, finger_sigma=args.finger_sigma,
                 finger_passes=args.finger_passes, finger_max_step=args.finger_max_step,

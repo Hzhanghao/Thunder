@@ -17,6 +17,11 @@ export const 适配配置 = {
 };
 const 默认上限 = 适配配置.上限;
 
+// 2026-12-22：「谢谢」手动重做后的握拳/抬拇指需要较大旋转（PIP≈74°、DIP≈48°、
+// 手掌相对基础姿势转动 >55°），通用限幅会把它压变形。该片段已在简单词演示页
+// 验证过，网站直接原样播放，保证与演示页一致。
+const 不限幅片段 = new Set(['sign_language_word_00000096']);
+
 let 基准 = null;   // Map<骨骼名, THREE.Quaternion>
 
 /** 记下"初始姿势"下每根骨骼的四元数（在 初始姿势.应用 之后调用） */
@@ -74,6 +79,10 @@ function 限幅轨道(name, times, values, THREE, 上限倍率 = 1) {
  * @param {number} 倍率 1 = 用默认上限；<1 更保守
  */
 export function 限幅片段(clip, stage, 倍率 = 1) {
+  if (clip && 不限幅片段.has(clip.name)) {
+    window.__限幅统计 = { clip: clip.name, 收到骨骼数: 0, 轨道数: clip.tracks?.length || 0, 跳过: true };
+    return clip;
+  }
   const THREE = stage?.THREE || window.THREE;
   if (!THREE || !clip || !Array.isArray(clip.tracks) || !基准) return clip;
   let 收过 = 0;

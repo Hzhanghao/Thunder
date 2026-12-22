@@ -171,8 +171,13 @@ def assign_hands(frame):
     return out["L"], out["R"]
 
 
-def frame_targets(frame, side):
-    """取出一帧某只手的 3D 方向：上臂/前臂/手/五指三节。"""
+def frame_targets(frame, side, fingers_2d=False, width=0, height=0):
+    """取出一帧某只手的 3D 方向：上臂/前臂/手/五指三节。
+
+    fingers_2d=True 时，手指改用 2D 手部关键点重建方向：MediaPipe 的
+    world 手部关键点（w）会明显压扁手指弯曲，握拳时食指只有约 100°
+    （画面实际约 157°）；2D 关键点（n）的弯曲与拇指点头都清晰得多。
+    """
     pose = frame.get("pose")
     if not pose:
         return None
@@ -197,18 +202,32 @@ def frame_targets(frame, side):
     # 右手与左手手性相反，叉积得到的是手背法线，取反才是手心
     out["palm"] = -palm if side == "R" else palm
     fingers = {}
-    for f, idx in FINGERS.items():
-        segs = []
-        for a, b in zip(idx, idx[1:]):
-            segs.append(norm(hp[b] - hp[a]))
-        fingers[f] = segs
+    n = hand.get("n") if fingers_2d else None
+    if n:
+        W = float(width) or 1.0
+        H = float(height) or 1.0
+        # 2D 归一化坐标 → 模型 XY 平面（y 向下，模型 y=0 时需反转）；深度置 0
+        n2 = [np.array([n[i * 3] * W, -n[i * 3 + 1] * H, 0.0]) for i in range(21)]
+        for f, idx in FINGERS.items():
+            segs = []
+            for a, b in zip(idx, idx[1:]):
+                segs.append(norm(n2[b] - n2[a]))
+            fingers[f] = segs
+    else:
+        for f, idx in FINGERS.items():
+            segs = []
+            for a, b in zip(idx, idx[1:]):
+                segs.append(norm(hp[b] - hp[a]))
+            fingers[f] = segs
     out["fingers"] = fingers
     return out
 
 
-def build_clip(rig, landmarks, name=None):
+def build_clip(rig, landmarks, name=None, fingers_2d=False, palm_stabilize=0):
     fps = landmarks.get("fps") or 25.0
     frames = landmarks["frames"]
+    width = landmarks.get("width") or 0
+    height = landmarks.get("height") or 0
     n = len(frames)
     bones = []
     for side in ("L", "R"):
@@ -227,7 +246,41 @@ def build_clip(rig, landmarks, name=None):
     pad = 6
     seq = frames
 
-    for frame in seq:
+    # 掌心法线稳定（可选）：world 手部关键点在握拳/背手时会把掌心法线算反，
+    # 导致整只手在 180° 附近来回翻转；先做符号连续 + 分量中值滤波。
+    palm_series = {}
+    if palm_stabilize and palm_stabilize > 1:
+        half = palm_stabilize // 2
+        for side in ("L", "R"):
+            raw0 = []
+            for fr in seq:
+                tg0 = frame_targets(fr, side, fingers_2d, width, height) if fr else None
+                p = tg0.get("palm") if tg0 else None
+                raw0.append(norm(p) if p is not None and np.linalg.norm(p) > 1e-6 else None)
+            valid = [p for p in raw0 if p is not None]
+            ref = np.median(np.array(valid), axis=0) if valid else np.zeros(3)
+            nr = np.linalg.norm(ref)
+            if nr > 1e-9:
+                ref = ref / nr
+                # 统一到同一个半球：逐帧连续性在近零/翻转帧会漂移，改用整段中位方向做参考
+                raw0 = [(-p if (p is not None and np.dot(p, ref) < 0) else p) for p in raw0]
+            raw = []
+            prev = None
+            for p in raw0:
+                if p is not None:
+                    prev = p
+                    raw.append(p)
+                else:
+                    raw.append(prev if prev is not None else np.zeros(3))
+            out = []
+            for i in range(len(raw)):
+                win = np.array(raw[max(0, i - half): min(len(raw), i + half + 1)])
+                med = np.median(win, axis=0)
+                nv = np.linalg.norm(med)
+                out.append(med / nv if nv > 1e-9 else raw[i])
+            palm_series[side] = out
+
+    for fi, frame in enumerate(seq):
         for side in ("L", "R"):
             q = {}
             if frame is None:
@@ -237,7 +290,9 @@ def build_clip(rig, landmarks, name=None):
                 for b, v in q.items():
                     tracks[b].append(v)
                 continue
-            tg = frame_targets(frame, side)
+            tg = frame_targets(frame, side, fingers_2d, width, height)
+            if palm_series:
+                tg["palm"] = palm_series[side][fi]
             clav = "Bip001_%s_Clavicle" % side
             q_clav = rig.q_world_rest[clav]
             up = "Bip001_%s_UpperArm" % side
@@ -267,6 +322,17 @@ def build_clip(rig, landmarks, name=None):
                         prev = sm.get(key)
                         sm[key] = norm(s if prev is None else (0.45 * prev + 0.55 * s))
                         segs[i] = sm[key]
+
+            # 2D 手指只给出了画面平面方向；若四指弯向手背，沿掌面镜像到掌心一侧。
+            # 拇指不参与（拇指点头/对掌有自己的运动平面）。
+            if fingers_2d and tg.get("palm") is not None and tg.get("fingers"):
+                pn = norm(tg["palm"])
+                base = [tg["fingers"][k][0] for k in "1234" if tg["fingers"].get(k)]
+                if base and sum(float(np.dot(s, pn)) for s in base) < 0:
+                    for k in "1234":
+                        if tg["fingers"].get(k):
+                            tg["fingers"][k] = [norm(s - 2.0 * float(np.dot(s, pn)) * pn)
+                                                for s in tg["fingers"][k]]
 
             q_up_local = rig.align_local(up, tg["upper"], q_clav)
             q_up_world = qnorm(qmul(q_clav, q_up_local))
@@ -366,6 +432,10 @@ def main():
     ap.add_argument("--landmarks")
     ap.add_argument("--dir")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--fingers-2d", action="store_true",
+                    help="手指方向改用 2D 手部关键点重建（修复握拳/拇指点头被 world 关键点压扁）")
+    ap.add_argument("--palm-stabilize", type=int, default=0, metavar="N",
+                    help="掌心法线做 N 帧分量中值滤波（如 7），消除握拳时整只手左右翻转")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     rig = Rig(args.rig)
@@ -377,7 +447,7 @@ def main():
         raise SystemExit("需要 --landmarks 或 --dir")
     for f in files:
         lm = json.load(open(f, encoding="utf-8"))
-        clip = build_clip(rig, lm)
+        clip = build_clip(rig, lm, fingers_2d=args.fingers_2d, palm_stabilize=args.palm_stabilize)
         st = 后处理(clip, rig)          # 必须：去翻滚 + 去抖（见函数注释）
         path = os.path.join(args.out, os.path.splitext(os.path.basename(f))[0] + ".json")
         with open(path, "w", encoding="utf-8") as fp:

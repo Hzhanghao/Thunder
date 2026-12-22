@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从「修正前」备份 zip 抽出 8 个手部翻滚最严重的片段，放到 工具/自检/样本/。
+"""从「原始（未平滑）」备份 zip 抽出 8 个手部翻滚最严重的片段，放到 工具/自检/样本/。
 
 用途：给 工具/自检/对照.html 做「修正前 vs 修正后」的并排对照。
 修正后的片段直接从 句库/手语动作/clips/ 取同名文件即可。
 
+默认取 2026-12-08 那份**未做任何平滑**的重定向原始结果，这样「修正前」才是真正的病灶。
+
 用法：
   python -I 工具/自检/生成对照样本.py
-  python -I 工具/自检/生成对照样本.py --zip "另一个备份.zip" --out 工具/自检/样本
+  python -I 工具/自检/生成对照样本.py --zip "clips-修正前-2026-12-13.zip" --out 工具/自检/样本
 """
 from __future__ import annotations
 
@@ -19,7 +21,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_ZIP = Path(r"C:\Users\seabot\Desktop\Thunder-备份\clips-修正前-2026-12-13.zip")
+DEFAULT_ZIP = Path(r"C:\Users\seabot\Desktop\Thunder-备份\clips-未平滑-2026-12-08.zip")
 
 # 2026-12-13 实测：手部世界转角 >90°/帧 帧数最多的 8 个片段
 WORST = [

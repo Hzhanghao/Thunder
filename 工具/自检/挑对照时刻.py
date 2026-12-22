@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ap = import_module("动作后处理")
 
 bones = json.loads(Path("工具/模型骨骼.json").read_text(encoding="utf-8"))["bones"]
-ZIP = Path(r"C:\Users\seabot\Desktop\Thunder-备份\clips-修正前-2026-12-13.zip")
+ZIP = Path(r"C:\Users\seabot\Desktop\Thunder-备份\clips-未平滑-2026-12-08.zip")
 CLIP = "user_4d44cc97_4d44"
 
 
