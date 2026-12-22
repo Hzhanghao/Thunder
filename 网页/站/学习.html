@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>手语学习 · 惊蛰</title>
 <meta name="description" content="惊蛰手语学习：左侧弧形轮盘选词，右侧三维手语演示。">
-<link rel="stylesheet" href="common.css">
-<link rel="stylesheet" href="option-wheel.css">
+<link rel="stylesheet" href="common.css?v=13">
+<link rel="stylesheet" href="option-wheel.css?v=2">
 <script type="importmap">
 {
   "imports": {
@@ -43,7 +43,7 @@
       <h2>选一个词，看它怎么比</h2>
     </div>
     <div class="wheel-slot" id="wheel"></div>
-    <div class="wheel-pane__foot">滚轮 / 拖动 / 方向键切换</div>
+    <div class="wheel-pane__foot"><span class="for-desktop">滚轮 / 拖动 / 方向键切换</span><span class="for-touch">上下滑动切换</span></div>
   </section>
 
   <section class="stage-pane">
@@ -60,7 +60,7 @@
     <div class="learn-caption">
       <div>
         <div class="learn-word" id="当前词">你好</div>
-        <div class="learn-hint" id="词提示">滚轮切换，右侧演示对应手语</div>
+        <div class="learn-hint" id="词提示">滑动轮盘切换，观看对应手语演示</div>
       </div>
       <button class="btn btn-solid" id="播放词" style="flex:0 0 auto">播放</button>
     </div>

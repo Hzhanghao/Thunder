@@ -168,9 +168,11 @@ function 适配一屏() {
   const 可用高 = innerHeight - 主.getBoundingClientRect().top - 控.offsetHeight - 24;
   const 可用宽 = 主.clientWidth;
   if (可用高 < 160 || 可用宽 < 200) return;
+  // 桌面 16:9 电影画幅；手机竖屏用更高画幅，让人物占满屏宽
+  const 宽高比 = innerWidth <= 640 ? 0.86 : 1.9;
   let 宽 = 可用宽;
-  let 高 = 宽 / 1.9;
-  if (高 > 可用高) { 高 = 可用高; 宽 = 高 * 1.9; }
+  let 高 = 宽 / 宽高比;
+  if (高 > 可用高) { 高 = 可用高; 宽 = 高 * 宽高比; }
   台.style.width = Math.round(宽) + 'px';
   台.style.height = Math.round(高) + 'px';
   台.style.marginInline = 'auto';
@@ -287,15 +289,60 @@ $('#follow')?.addEventListener('change', (e) => {
     else 舞台?.cancelFollowHand?.();
   } catch (err) {}
 });
+let 识别中 = false;
 $('#talk')?.addEventListener('click', () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return toast('这个浏览器不支持语音识别，请用输入框');
+  if (识别中) return;
   const rec = new SR();
   rec.lang = 'zh-CN';
-  rec.onresult = (e) => { const t = e.results[0][0].transcript; if (t) 处理(t); };
-  rec.onerror = () => toast('没听清，试试打字');
-  rec.start();
-  toast('正在听…');
+  rec.continuous = false;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  const 输入框 = $('#typed');
+  const 按钮 = $('#talk');
+  let 最终 = '';
+  let 临时 = '';
+  let 已播 = '';
+  let 结束 = false;
+
+  识别中 = true;
+  按钮.textContent = '正在听…';
+  rec.onresult = (e) => {
+    最终 = ''; 临时 = '';
+    for (let i = 0; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) 最终 += r[0].transcript;
+      else 临时 += r[0].transcript;
+    }
+    const 显示 = (最终 + 临时).trim();
+    if (显示 && 输入框) 输入框.value = 显示;
+  };
+  rec.onerror = (ev) => {
+    if (ev.error === 'no-speech') toast('没听清，再试一次');
+    else if (ev.error === 'not-allowed') toast('没有麦克风权限，请允许后重试');
+    else toast('没听清，试试打字');
+  };
+  rec.onend = () => {
+    结束 = true;
+    识别中 = false;
+    按钮.textContent = '按住说话';
+    const 文本 = (最终 || 临时).trim();
+    if (!文本) return;
+    if (输入框) 输入框.value = 文本;
+    if (文本 !== 已播) { 已播 = 文本; 处理(文本); }
+  };
+  const 收尾 = () => { try { rec.stop(); } catch (e) {} };
+  try {
+    rec.start();
+    toast('正在听…');
+  } catch (e) {
+    识别中 = false;
+    按钮.textContent = '按住说话';
+    toast('语音识别启动失败，请用输入框');
+  }
+  // 避免浏览器不自动结束时一直停在“正在听…”
+  setTimeout(() => { if (!结束) 收尾(); }, 8000);
 });
 $('#report')?.addEventListener('click', () => {
   const 缺 = (window.__上次分词 && window.__上次分词.词条) || [];

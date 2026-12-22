@@ -42,18 +42,40 @@ function 切换主题(ev) {
 
 /* ---------------- 语言 / 字号 ---------------- */
 const 语言表 = {
-  'zh-CN': { nav: ['入口', '关于', '联系'], enter: '开始使用 / Enter', hint: '拖动鼠标，液态会随你流动' },
-  en: { nav: ['Entries', 'About', 'Contact'], enter: 'Enter the site', hint: 'Move the cursor — the liquid follows' },
+  'zh-CN': {
+    nav: ['入口', '插件', '关于', '联系'],
+    enterDesktop: '回车 / 空格 / 长按进入',
+    enterTouch: '长按屏幕进入',
+    tipDesktop: '点击空白处，可唤一道雷',
+    tipTouch: '轻点空白处，可唤一道雷',
+  },
+  en: {
+    nav: ['Entries', 'Plugin', 'About', 'Contact'],
+    enterDesktop: 'Enter / Space / Long-press to enter',
+    enterTouch: 'Long-press anywhere to enter',
+    tipDesktop: 'Tap the void to summon lightning',
+    tipTouch: 'Tap the void to summon lightning',
+  },
 };
+const 触屏设备 = matchMedia('(hover: none), (pointer: coarse)').matches;
+function 更新开屏提示() {
+  const cur = document.documentElement.lang === 'en' ? 'en' : 'zh-CN';
+  const t = 语言表[cur];
+  const enter = document.getElementById('gateEnter');
+  if (enter) enter.textContent = 触屏设备 ? t.enterTouch : t.enterDesktop;
+  const tip = document.getElementById('gateTip');
+  if (tip) tip.textContent = 触屏设备 ? t.tipTouch : t.tipDesktop;
+}
 function 切换语言(ev) {
   const cur = document.documentElement.lang === 'en' ? 'zh-CN' : 'en';
   document.documentElement.lang = cur;
   const t = 语言表[cur];
   $$('.nav-links a').forEach((a, i) => { if (t.nav[i]) a.textContent = t.nav[i]; });
   const enter = $('.enter-label');
-  if (enter) enter.textContent = t.enter;
+  if (enter) enter.textContent = t.enter || t.enterDesktop;
   const hint = $('.gate-hint');
-  if (hint) hint.textContent = t.hint;
+  if (hint) hint.textContent = t.hint || t.tipDesktop;
+  更新开屏提示();
   $$('#langBtn, #gateLang').forEach((b) => { b.textContent = cur === 'en' ? '中' : 'EN'; });
   localStorage.setItem('惊蛰-语言', cur);
   toast(cur === 'en' ? 'English' : '中文');
@@ -324,11 +346,62 @@ function 启动() {
   $('#sizeBtn').onclick = 切换字号;
   if (号) $('#sizeBtn').textContent = 号 === 'normal' ? 'A' : 号 === 'large' ? 'A+' : 'A++';
 
-  // 进入站点：整屏可点 + 键盘 Enter（绑定前置，避免其他报错影响）
+  // 进入站点：回车 / 空格 / 长按（轻点空白处只唤雷，不进站）
   const 进站 = () => 进入站点();
+  const 已进站 = () => document.getElementById('gate')?.dataset.enter === '1';
   addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !document.getElementById('gate').dataset.enter) 进站();
+    if (已进站()) return;
+    if (e.key !== 'Enter' && e.key !== ' ' && e.code !== 'Space') return;
+    const t = e.target;
+    if (t instanceof HTMLElement && t.closest('button,a,input,select,textarea')) return;
+    e.preventDefault();
+    进站();
   });
+  更新开屏提示();
+  const 门 = $('#gate');
+  const 长按时长 = 650;
+  let 长按定时 = null;
+  let 长按起点 = null;
+  const 取消长按 = () => {
+    if (长按定时) clearTimeout(长按定时);
+    长按定时 = null;
+    长按起点 = null;
+    门?.classList.remove('pressing');
+  };
+  const 开始长按 = (e) => {
+    if (已进站()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target instanceof Element && e.target.closest('.gate-tools, button, a, input, select, textarea')) return;
+    取消长按();
+    长按起点 = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    门.style.setProperty('--px', e.clientX + 'px');
+    门.style.setProperty('--py', e.clientY + 'px');
+    门.classList.add('pressing');
+    长按定时 = setTimeout(() => {
+      长按定时 = null;
+      长按起点 = null;
+      门.classList.remove('pressing');
+      // 长按结束松手会补发一次 click：拦掉它，避免穿透点到底下已显示的入口链接
+      const 拦点击 = (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        document.removeEventListener('click', 拦点击, true);
+      };
+      document.addEventListener('click', 拦点击, true);
+      setTimeout(() => document.removeEventListener('click', 拦点击, true), 3000);
+      进站();
+    }, 长按时长);
+  };
+  const 移动长按 = (e) => {
+    if (!长按起点 || e.pointerId !== 长按起点.id) return;
+    if (Math.hypot(e.clientX - 长按起点.x, e.clientY - 长按起点.y) > 14) 取消长按();
+  };
+  门?.addEventListener('pointerdown', 开始长按);
+  门?.addEventListener('pointermove', 移动长按, { passive: true });
+  门?.addEventListener('pointerup', 取消长按);
+  门?.addEventListener('pointercancel', 取消长按);
+  门?.addEventListener('pointerleave', 取消长按);
+  门?.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // 调试/兜底：URL 带 ?skipgate=1 时直接进站（跳过开屏）
   if (location.search.includes('skipgate')) { setTimeout(() => 进入站点(), 150); }
@@ -481,9 +554,9 @@ function 停止随机雷() {
 
 function 进入站点() {
   停止随机雷();
-  window.__entered = (window.__entered || 0) + 1;
   const gate = $('#gate');
-  if (!gate) return;
+  if (!gate || gate.dataset.enter === '1') return;
+  window.__entered = (window.__entered || 0) + 1;
   const site = $('#site');
     // 开屏 1.8s 淡出，站点同步淡入
     gate.dataset.enter = '1';

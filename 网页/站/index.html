@@ -6,7 +6,7 @@
 <title>惊蛰 · Thunder in the Night</title>
 <meta name="description" content="惊蛰：把声音变成看得见的语言。实时字幕、三维手语与解释卡同步呈现。">
 <meta name="theme-color" content="#0F0F0F">
-<link rel="stylesheet" href="common.css?v=12">
+<link rel="stylesheet" href="common.css?v=18">
   <link rel="icon" id="favicon" href="assets/icon-dark.png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/icon-dark.png">
 </head>
@@ -17,6 +17,7 @@
 <!-- ============ 开屏 Gate ============ -->
 <div class="gate" id="gate">
   <canvas id="liquid"></canvas>
+  <div class="press-ring" id="pressRing" aria-hidden="true"></div>
   <div class="gate-inner">
     <div class="gate-top">
       <div class="gate-tools">
@@ -29,7 +30,8 @@
       <h1 class="gate-title" data-g id="gateTitle"><span class="gate-fallback">惊蛰</span><span class="tech-text" id="gateTech" aria-hidden="true"></span></h1>
       <p class="gate-en" data-g>Thunder in the Night</p>
       <p class="gate-claim" data-g>惊蛰初醒，默然有声</p>
-      <p class="gate-enter" data-g>回车进入</p>
+      <p class="gate-enter" data-g id="gateEnter">回车 / 空格 / 长按进入</p>
+      <p class="gate-tip" data-g id="gateTip">点击空白处，可唤一道雷</p>
     </div>
 
     <div class="gate-bottom">
@@ -47,6 +49,7 @@
     </a>
     <nav class="nav-links">
       <a href="#entries">入口</a>
+      <a href="../../install/" target="_blank" rel="noopener">插件</a>
       <a href="#about">关于</a>
       <a href="#about-us">联系</a>
     </nav>
@@ -77,6 +80,7 @@
         <h3 class="sec-title reveal home-title">从这里开始</h3>
         <div class="entry-grid">
           <a class="entry-card reveal" href="演示.html" data-zoom>
+            <img class="entry-bg" src="assets/entry-translate.png" alt="" aria-hidden="true" draggable="false">
             <div class="entry-num">01</div>
             <div class="entry-body">
               <h4>手语翻译</h4>
@@ -85,6 +89,7 @@
             <span class="entry-arrow">→</span>
           </a>
           <a class="entry-card reveal" href="学习.html" data-zoom>
+            <img class="entry-bg" src="assets/entry-learn.png" alt="" aria-hidden="true" draggable="false">
             <div class="entry-num">02</div>
             <div class="entry-body">
               <h4>手语学习</h4>
@@ -158,7 +163,7 @@
             <div>
               <p class="foot-h">团队成员</p>
               <p class="foot-item">张豪</p>
-              <p class="foot-item">王焕森</p>
+              <p class="foot-item">王涣森</p>
               <p class="foot-item">陈宇轩</p>
             </div>
             <div>
@@ -166,6 +171,11 @@
               <p class="foot-item">江苏省南京市玄武区四牌楼 2 号</p>
               <p class="foot-item">东南大学四牌楼校区</p>
               <p class="foot-item">邮编 210096</p>
+            </div>
+            <div>
+              <p class="foot-h">浏览器插件</p>
+              <a href="../../install/" target="_blank" rel="noopener">Chrome 插件安装教程 ↗</a>
+              <p class="foot-item">在任意网页唤起手语悬浮小窗</p>
             </div>
             <div>
               <p class="foot-h">联系我们</p>
@@ -191,7 +201,7 @@
 <script type="importmap">
 { "imports": { "three": "../第三方/three/three.module.js" } }
 </script>
-<script type="module" src="home.js?v=20"></script>
+<script type="module" src="home.js?v=23"></script>
 <script src="charfx.js?v=1"></script>
 <script src="reveal.js?v=1"></script>
 </body>
