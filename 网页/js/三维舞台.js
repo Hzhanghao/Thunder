@@ -2,7 +2,7 @@
 // 支持 .vrm（three-vrm）和 .glb（Ready Player Me 等标准人形模型）
 // 关键约束：透明背景，不能出现任何"视频框/画布边框"
 
-import { 动作修正 } from './动作修正.js?v=1';
+import { 动作修正 } from './动作修正.js?v=2';
 
 const IDLE_BONES = [
   'chest', 'Chest', 'Spine1', 'Spine', 'spine',

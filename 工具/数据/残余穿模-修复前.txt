@@ -1,0 +1,57 @@
+... 100 / 1209
+... 200 / 1209
+... 300 / 1209
+... 400 / 1209
+... 500 / 1209
+... 600 / 1209
+... 700 / 1209
+... 800 / 1209
+... 900 / 1209
+... 1000 / 1209
+... 1100 / 1209
+... 1200 / 1209
+clips 1209, frames 72959, residual frames 1768 (2.42%)
+clips with residual: 522/1209
+top residual clips:
+  sign_language_word_00006857.json           max  6.39cm @f44 手臂 residFrames 34/60 (56.7%) ownArm 0cm push 10cm
+  sign_language_word_00002603.json           max  5.67cm @f66 躯干 residFrames 10/100 (10%) ownArm 0cm push 10cm
+  sign_language_word_00001130.json           max  5.22cm @f29 躯干 residFrames 6/44 (13.6%) ownArm 0cm push 10cm
+  user_258591c3_2585.json                    max  5.08cm @f37 躯干 residFrames 3/49 (6.1%) ownArm 0cm push 9.9cm
+  sign_language_word_00003389.json           max  4.75cm @f38 手臂 residFrames 6/42 (14.3%) ownArm 0cm push 10cm
+  sign_language_word_00000497.json           max  4.72cm @f57 手臂 residFrames 4/72 (5.6%) ownArm 0cm push 6.9cm
+  sign_language_word_00000729.json           max  4.72cm @f31 手臂 residFrames 4/78 (5.1%) ownArm 0cm push 10cm
+  sign_language_word_00000023.json           max   4.7cm @f39 手臂 residFrames 10/40 (25%) ownArm 0cm push 9.9cm
+  sign_language_word_00000615.json           max  4.62cm @f37 躯干 residFrames 6/54 (11.1%) ownArm 0.41cm push 7.3cm
+  sign_language_word_00001691.json           max  4.55cm @f66 躯干 residFrames 2/76 (2.6%) ownArm 0cm push 10cm
+  sign_language_word_00000148.json           max   4.5cm @f28 躯干 residFrames 2/63 (3.2%) ownArm 0cm push 6.8cm
+  sign_language_word_00000106.json           max  4.49cm @f46 手臂 residFrames 8/69 (11.6%) ownArm 0cm push 8.8cm
+  sign_language_word_00004315.json           max   4.4cm @f108 手臂 residFrames 9/120 (7.5%) ownArm 0.61cm push 7.2cm
+  sign_language_word_00002250.json           max  4.37cm @f48 躯干 residFrames 3/53 (5.7%) ownArm 0.68cm push 6.7cm
+  sign_language_word_00001843.json           max  4.25cm @f78 躯干 residFrames 28/89 (31.5%) ownArm 4.19cm push 10cm
+  sign_language_word_00001010.json           max  4.21cm @f62 躯干 residFrames 1/76 (1.3%) ownArm 0cm push 7.5cm
+  user_c4f3a6b6_c4f3.json                    max  4.13cm @f29 手臂 residFrames 3/46 (6.5%) ownArm 0cm push 9.2cm
+  sign_language_word_00001280.json           max  4.05cm @f30 躯干 residFrames 3/42 (7.1%) ownArm 1.65cm push 9cm
+  sign_language_word_00001360.json           max  3.96cm @f50 手臂 residFrames 2/74 (2.7%) ownArm 0cm push 8cm
+  sign_language_word_00000155.json           max  3.83cm @f61 躯干 residFrames 6/74 (8.1%) ownArm 3.1cm push 7.3cm
+  sign_language_word_00000158.json           max  3.83cm @f62 手臂 residFrames 5/77 (6.5%) ownArm 0cm push 6.4cm
+  sign_language_word_00001191.json           max  3.82cm @f39 手臂 residFrames 3/50 (6%) ownArm 0cm push 9.7cm
+  sign_language_word_00001807.json           max  3.78cm @f54 躯干 residFrames 2/52 (3.8%) ownArm 0cm push 6.7cm
+  sign_language_word_00000381.json           max  3.72cm @f82 躯干 residFrames 2/83 (2.4%) ownArm 3.1cm push 7.3cm
+  sign_language_word_00000770.json           max  3.67cm @f36 手臂 residFrames 5/53 (9.4%) ownArm 0cm push 9.2cm
+top own-arm proximity clips (手贴近自己上臂):
+  sign_language_word_00002242.json           ownArm 6.13cm maxDepth 2.28cm
+  sign_language_word_00001843.json           ownArm 4.19cm maxDepth 4.25cm
+  sign_language_word_00001031.json           ownArm 3.42cm maxDepth 0.44cm
+  sign_language_word_00000389.json           ownArm 3.33cm maxDepth 0.46cm
+  sign_language_word_00000155.json           ownArm 3.1cm maxDepth 3.83cm
+  sign_language_word_00000381.json           ownArm 3.1cm maxDepth 3.72cm
+  sign_language_word_00000558.json           ownArm 2.92cm maxDepth 0.73cm
+  sign_language_word_00002546.json           ownArm 2.34cm maxDepth 0cm
+  sign_language_word_00001382.json           ownArm 2.06cm maxDepth 0cm
+  sign_language_word_00002256.json           ownArm 1.98cm maxDepth 0.68cm
+  sign_language_word_00001949.json           ownArm 1.92cm maxDepth 2.38cm
+  user_e17a0bcf_e17a.json                    ownArm 1.85cm maxDepth 0.62cm
+  sign_language_word_00001381.json           ownArm 1.83cm maxDepth 2.12cm
+  sign_language_word_00002990.json           ownArm 1.69cm maxDepth 0.24cm
+  sign_language_word_00001280.json           ownArm 1.65cm maxDepth 4.05cm
+part frame totals: {"躯干":776,"头":0,"手臂":512,"手对手":714}

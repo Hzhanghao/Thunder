@@ -391,6 +391,30 @@
      "desc": "双手在胸前相合、捻动，表示钱。"
     }
    ]
+  },
+  {
+   "key": "feature",
+   "name": "特色表达",
+   "words": [
+    {
+     "word": "惊蛰",
+     "clip": "user_jingzhe_82f6.json",
+     "duration": 3.24,
+     "desc": "双手抬到头部两侧轻点一下，再在胸前横向交叠划动。"
+    },
+    {
+     "word": "瞠目结舌",
+     "clip": "user_chengmujieshe_58b6.json",
+     "duration": 3.68,
+     "desc": "双手食指伸直、其余四指握拳，抬到脸侧后指向眼睛两旁，表示瞪大眼睛说不出话。"
+    },
+    {
+     "word": "塔",
+     "clip": "user_ta_9a62.json",
+     "duration": 3.16,
+     "desc": "一手在上、一手在下，两手掌心向下平放，上下相对比出塔的形状。"
+    }
+   ]
   }
  ]
 }

@@ -1,6 +1,6 @@
 // 简单词手语：用词库里现成的词级 3D 动作做日常词学习
 // 数据见 句库/词库/简单词.json
-import { Stage, 初始姿势 } from './三维舞台.js?v=30';
+import { Stage, 初始姿势 } from './三维舞台.js?v=31';
 
 const AVATAR = '../素材/数字人/冰之女皇/Model/Anastasya_Model.fbx';
 

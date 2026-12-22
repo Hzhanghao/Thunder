@@ -7,7 +7,7 @@
 <meta name="description" content="输入一句话，字幕与三维手语同步出现。">
 <meta name="theme-color" content="#0F0F0F">
 <link rel="stylesheet" href="common.css?v=13">
-<link rel="stylesheet" href="demo.css?v=2">
+<link rel="stylesheet" href="demo.css?v=3">
   <link rel="icon" id="favicon" href="assets/icon-dark.png" sizes="512x512">
   <link rel="apple-touch-icon" href="assets/icon-dark.png">
 </head>
@@ -58,7 +58,8 @@
   <section class="controls">
     <div class="explain" id="explain" hidden></div>
     <div class="input-row">
-      <input class="input" id="typed" type="text" placeholder="在这里输入一句话，回车确认" aria-label="输入一句话">
+      <input class="input" id="typed" type="text" placeholder="在这里输入一句话" aria-label="输入一句话" enterkeyhint="done">
+      <button class="btn btn-solid input-confirm" id="textConfirm" type="button" aria-label="确认输入并播放手语">确认</button>
       <select class="input self-pick" id="自选词" aria-label="自选词"></select>
     </div>
     <div class="hint-row">
@@ -84,7 +85,7 @@
   }
 }
 </script>
-<script type="module" src="demo.js?v=32"></script>
+<script type="module" src="demo.js?v=36"></script>
 <script src="charfx.js?v=1"></script>
 <script src="reveal.js?v=1"></script>
 </body>

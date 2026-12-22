@@ -4,9 +4,9 @@
         网页/js/匹配句子.js（scoreOf 整句打分）
         网页/js/单字绑定.js（单字缺词 → 近义整词）
         句库/词库/手语词库.json + 句库/手语动作/clips/*.json */
-import { Stage, 初始姿势 } from '../js/三维舞台.js';
+import { Stage, 初始姿势 } from '../js/三维舞台.js?v=31';
 import { CONFIG } from '../js/配置.js';
-import { buildWordLib, segmentText, segmentLabel } from '../js/词库分词.js';
+import { buildWordLib, segmentText, segmentLabel, mergeSupplement } from '../js/词库分词.js';
 import { 采集基准, 限幅片段, 隐藏网格 } from './骨架适配.js';
 import { 采集形态, 启动眨眼 } from './表情.js';
 import { 启动风场 } from './头发风场.js';
@@ -66,6 +66,7 @@ function toast(msg, ms = 2200) {
 
 /* ---------- 骨：队友的模块与数据 ---------- */
 const 句库词表地址 = '../../句库/词库/手语词库.json';
+const 补充词地址 = '../../句库/词库/补充词.json';
 const 句子表地址 = '../../句库/句子表.json';
 const 片段目录 = '../../句库/手语动作/clips/';
 const 片段缓存 = new Map();
@@ -76,17 +77,24 @@ let 词库列表 = [];
 let 句子们 = [];
 let 上次片段 = null;
 let 播放时长 = 0;
-let 播放起点 = 0;
 let 播放中 = false;
 let 倍速 = 1;
 let 处理序号 = 0;
+let 上次序列 = null;      // 上一句：{ 列表: [{ token, entry, clip, duration }] }
+let 当前序列 = null;      // 正在播放的整句（含整体进度状态）
+let 播放状态 = 'idle';    // idle | playing | paused
 
 const 编号 = (id) => String(id || '').replace(/[^0-9].*$/, '').padStart(8, '0');
 
 async function 加载数据() {
-  const 文档 = await fetch(句库词表地址, { cache: 'no-store' }).then((r) => r.json());
-  词库列表 = Array.isArray(文档) ? 文档 : (文档.words || []);
-  词库 = buildWordLib(文档);
+  const [文档, 补充] = await Promise.all([
+    fetch(句库词表地址, { cache: 'no-store' }).then((r) => r.json()),
+    fetch(补充词地址, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
+  // 补充词（用户自录/新增动捕词，如「惊蛰」）合并进主词库，与旧版词库页/主程序一致
+  const 合并 = mergeSupplement(文档, 补充);
+  词库列表 = Array.isArray(合并) ? 合并 : (合并.words || []);
+  词库 = buildWordLib(合并);
   window.__词库 = 词库;
   window.__词库列表 = 词库列表;
   console.log('[骨] 词库就绪', 词库.byWord.size, '词 / 最长', 词库.maxLen);
@@ -128,11 +136,33 @@ async function 取片段(id) {
 
 const 关闭限幅 = new URLSearchParams(location.search).has('nolimit');
 
-async function 播一段(clip) {
+function 播一段(clip) {
   if (!clip || !舞台) return { ok: false, duration: 1 };
   const 适配后 = 关闭限幅 ? clip : 限幅片段(clip, 舞台, 1);
   const res = 舞台.playClip(适配后) || {};
   return { ok: res.ok !== false, duration: res.duration || clip.duration || 1, res };
+}
+
+/** 片段真实播放时长：与 三维舞台.js Stage.playClip 裁掉首尾 6 帧垫帧后的时长一致 */
+function 片段实际时长(clip) {
+  const t = clip?.tracks?.[0];
+  const times = t?.times;
+  if (times?.length) {
+    const PAD_FRAMES = 6;
+    const dt = times[1] - times[0];
+    const stride = t.type === 'quaternion' ? 4 : t.type === 'vector' ? 3 : 1;
+    const v = t.values;
+    const same = (i, j) => {
+      for (let k = 0; k < stride; k++) if (Math.abs(v[i * stride + k] - v[j * stride + k]) > 1e-4) return false;
+      return true;
+    };
+    const last = times.length - 1;
+    if (times.length > PAD_FRAMES * 2 + 2 && dt > 0 && same(0, PAD_FRAMES - 1) && same(last, last - PAD_FRAMES + 1)) {
+      return Math.max(0.1, times[last - PAD_FRAMES] - times[PAD_FRAMES]);
+    }
+    return Math.max(0.1, times[last]);
+  }
+  return Math.max(0.1, clip?.duration || 2);
 }
 
 /* ---------- 舞台（队友 Stage + 初始姿势） ---------- */
@@ -179,32 +209,109 @@ function 适配一屏() {
 }
 addEventListener('resize', 适配一屏, { passive: true });
 
-/* ---------- 播放 ---------- */
+/* ---------- 播放：整句连续播放，进度条按整句总时长推进 ---------- */
 function 字幕(text) { const el = $('#subtitle'); if (el) el.textContent = text; }
 
-function 播放(片段, 文本) {
-  if (!片段 || !舞台) return;
-  上次片段 = 片段;
-  播放时长 = 片段.duration || 1;
-  播放起点 = performance.now();
-  播放中 = true;
-  $('#playBtn').textContent = '❚❚';
-  try { if (舞台.mixer) 舞台.mixer.timeScale = 倍速; } catch (e) {}
-  const r = 舞台.playClip(片段);
+function 更新进度(已播, 总长) {
+  const p = 总长 > 0 ? Math.min(1, Math.max(0, 已播 / 总长)) : 0;
+  const fill = $('#pfill');
+  if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+  const pt = $('#ptime');
+  if (pt) pt.textContent = Math.min(已播, 总长).toFixed(1) + ' / ' + Math.max(0, 总长).toFixed(1);
+}
+
+function 重置进度() {
+  const fill = $('#pfill'); if (fill) fill.style.width = '0%';
+  const pt = $('#ptime'); if (pt) pt.textContent = '0.0 / 0.0';
+}
+
+function 停掉当前序列() {
+  播放状态 = 'idle';
+  播放中 = false;
+  当前序列 = null;
+  const btn = $('#playBtn'); if (btn) btn.textContent = '▶';
+}
+
+function 播当前片段(序列) {
+  const 项 = 序列?.列表?.[序列.序号];
+  if (!项 || !舞台) return;
+  上次片段 = 项.clip;
+  播放时长 = 项.duration;
+  序列.片段已播 = 0;
+  序列.片段时长 = 项.duration;
+  const r = 播一段(项.clip);
   if (r && r.ok === false) toast('这个片段暂时没有 3D 动作');
-  if (文本 !== undefined) 字幕(文本);
-  console.log('[播放]', 片段.name, '时长', 播放时长.toFixed(2) + 's');
+  console.log('[播放]', (序列.序号 + 1) + '/' + 序列.列表.length, 项.entry.word, 项.clip.name, '时长', 项.duration.toFixed(2));
+}
+
+function 开始序列(序列号, 列表) {
+  const 总时长 = 列表.reduce((sum, x) => sum + x.duration, 0);
+  当前序列 = { 序列号, 列表, 总时长, 序号: 0, 前置: 0, 片段已播: 0, 片段时长: 列表[0].duration, 末帧: 0 };
+  播放状态 = 'playing';
+  播放中 = true;
+  const btn = $('#playBtn'); if (btn) btn.textContent = '❚❚';
+  try { if (舞台?.mixer) 舞台.mixer.timeScale = 倍速; } catch (e) {}
+  更新进度(0, 总时长);
+  播当前片段(当前序列);
   requestAnimationFrame(进度);
 }
 
-function 进度() {
-  if (!播放中) return;
-  const 过 = ((performance.now() - 播放起点) / 1000) * 倍速;
-  const p = Math.min(1, 过 / 播放时长);
-  const fill = $('#pfill'); if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
-  const pt = $('#ptime'); if (pt) pt.textContent = Math.min(过, 播放时长).toFixed(1) + ' / ' + 播放时长.toFixed(1);
-  if (p >= 1) { 播放中 = false; $('#playBtn').textContent = '▶'; return; }
+function 进度(帧时间) {
+  const 序列 = 当前序列;
+  if (!序列 || 序列.序列号 !== 处理序号 || 播放状态 !== 'playing') return;
+  const 现在 = typeof 帧时间 === 'number' ? 帧时间 : performance.now();
+  if (!序列.末帧) 序列.末帧 = 现在;
+  const dt = Math.min(0.1, Math.max(0, (现在 - 序列.末帧) / 1000));
+  序列.末帧 = 现在;
+  序列.片段已播 += dt * 倍速;
+  const 总过 = Math.min(序列.总时长, 序列.前置 + Math.min(序列.片段已播, 序列.片段时长));
+  更新进度(总过, 序列.总时长);
+  if (序列.片段已播 >= 序列.片段时长 + 0.08) {
+    const 下一 = 序列.序号 + 1;
+    if (下一 >= 序列.列表.length) {
+      完成序列();
+      return;
+    }
+    序列.前置 += 序列.片段时长;
+    序列.序号 = 下一;
+    播当前片段(序列);
+  }
   requestAnimationFrame(进度);
+}
+
+function 完成序列() {
+  const 序列 = 当前序列;
+  播放状态 = 'idle';
+  播放中 = false;
+  const btn = $('#playBtn'); if (btn) btn.textContent = '▶';
+  if (序列) 更新进度(序列.总时长, 序列.总时长);
+  try { if (舞台?.mixer) 舞台.mixer.timeScale = 倍速; } catch (e) {}
+}
+
+function 暂停序列() {
+  if (播放状态 !== 'playing') return;
+  播放状态 = 'paused';
+  播放中 = false;
+  const btn = $('#playBtn'); if (btn) btn.textContent = '▶';
+  try { if (舞台?.mixer) 舞台.mixer.timeScale = 0; } catch (e) {}
+}
+
+function 继续序列() {
+  if (播放状态 !== 'paused' || !当前序列) return;
+  播放状态 = 'playing';
+  播放中 = true;
+  当前序列.末帧 = 0;
+  const btn = $('#playBtn'); if (btn) btn.textContent = '❚❚';
+  try { if (舞台?.mixer) 舞台.mixer.timeScale = 倍速; } catch (e) {}
+  requestAnimationFrame(进度);
+}
+
+function 重播上次序列() {
+  if (!上次序列?.列表?.length) return;
+  const 我的 = ++处理序号;
+  停掉当前序列();
+  重置进度();
+  开始序列(我的, 上次序列.列表);
 }
 
 /* ---------- 主流程 ---------- */
@@ -212,32 +319,29 @@ async function 处理(text) {
   const 净 = String(text || '').trim();
   if (!净) return;
   const 我的 = ++处理序号;
+  停掉当前序列();
+  重置进度();
   const 播放列表 = 文本转词条(净);
   window.__播放列表 = 播放列表.map((x) => x.token.word);
   if (!播放列表.length) { toast('没有可播的手语：' + 净); return; }
 
-  for (let i = 0; i < 播放列表.length; i++) {
-    if (我的 !== 处理序号) return;                 // 被新输入打断
-    const { entry } = 播放列表[i];
+  // 并行取齐整句片段，得到每段真实时长与整句总时长
+  const 片段们 = await Promise.all(播放列表.map(async ({ entry, token }) => {
     const clipUrl = encodeURI(片段目录 + String(entry.video).replace(/\.mp4$/i, '') + '.json');
-    let clip = null;
-    try { clip = await fetch(clipUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)); }
-    catch (e) { console.warn('[播放] 取片段失败', clipUrl, e.message); }
-    if (我的 !== 处理序号) return;
-    if (!clip) { console.warn('[播放] 无片段', entry.word, clipUrl); continue; }
-    上次片段 = clip;
-    播放时长 = clip.duration || 1;
-    播放起点 = performance.now();
-    播放中 = true;
-    $('#playBtn').textContent = '❚❚';
-    const r = await 播一段(clip);
-    console.log('[播放]', i + 1 + '/' + 播放列表.length, entry.word, clip.name, '时长', 播放时长.toFixed(2));
-    requestAnimationFrame(进度);
-    const 等 = Math.max(300, (r.duration || 播放时长) * 1000 / 倍速 + 100);
-    await new Promise((res) => setTimeout(res, 等));
-    if (我的 !== 处理序号) return;
-  }
-  if (我的 === 处理序号) { 播放中 = false; $('#playBtn').textContent = '▶'; }
+    try {
+      const clip = await fetch(clipUrl, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null));
+      if (!clip) { console.warn('[播放] 无片段', entry.word, clipUrl); return null; }
+      return { token, entry, clip, duration: 片段实际时长(clip) };
+    } catch (e) {
+      console.warn('[播放] 取片段失败', clipUrl, e?.message || e);
+      return null;
+    }
+  }));
+  if (我的 !== 处理序号) return;
+  const 列表 = 片段们.filter(Boolean);
+  if (!列表.length) { toast('没有可播的手语：' + 净); 重置进度(); return; }
+  上次序列 = { 列表 };
+  开始序列(我的, 列表);
 }
 
 /* ---------- 自选词（真实词库） ---------- */
@@ -259,28 +363,34 @@ function 填自选词() {
 }
 
 /* ---------- 交互 ---------- */
+function 提交文字() {
+  const el = $('#typed');
+  if (!el) return;
+  const v = el.value.trim();
+  if (!v) return;
+  el.value = '';
+  el.blur();
+  处理(v);
+}
+$('#textConfirm')?.addEventListener('click', 提交文字);
 $('#typed')?.addEventListener('keydown', (e) => {
-  if (e.key !== 'Enter') return;
+  if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
   e.preventDefault();
-  const v = e.target.value.trim();
-  if (v) { e.target.value = ''; 处理(v); }
+  提交文字();
 });
 
 $('#playBtn').onclick = () => {
-  if (!上次片段) return;
-  if (播放中) {
-    播放中 = false;
-    $('#playBtn').textContent = '▶';
-    try { if (舞台?.mixer) 舞台.mixer.timeScale = 0; } catch (e) {}
-    return;
-  }
-  播放(上次片段);
+  if (播放状态 === 'playing') { 暂停序列(); return; }
+  if (播放状态 === 'paused') { 继续序列(); return; }
+  重播上次序列();
 };
-$('#replayBtn').onclick = () => { if (上次片段) 播放(上次片段); };
+$('#replayBtn').onclick = () => { 重播上次序列(); };
 $('#speedBtn').onclick = () => {
   倍速 = 倍速 === 1 ? 1.5 : 倍速 === 1.5 ? 0.5 : 1;
   $('#speedBtn').textContent = 倍速 + '×';
-  try { if (舞台?.mixer) 舞台.mixer.timeScale = 倍速; } catch (e) {}
+  if (播放状态 === 'playing') {
+    try { if (舞台?.mixer) 舞台.mixer.timeScale = 倍速; } catch (e) {}
+  }
 };
 $('#arrange')?.addEventListener('click', () => { try { 舞台?.followHand?.('L'); toast('镜头对准左手'); } catch (e) {} });
 $('#follow')?.addEventListener('change', (e) => {
@@ -372,3 +482,4 @@ addEventListener('scroll', () => 上?.classList.toggle('on', scrollY > innerHeig
 
 window.__处理 = 处理;
 window.__词条 = 文本转词条;
+window.__播放状态 = () => ({ 状态: 播放状态, 总时长: 当前序列?.总时长 || 0, 已播: 当前序列 ? 当前序列.前置 + Math.min(当前序列.片段已播, 当前序列.片段时长) : 0, 序号: 当前序列?.序号 ?? -1, 共: 当前序列?.列表?.length || 0 });

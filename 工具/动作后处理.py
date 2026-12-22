@@ -396,7 +396,13 @@ def clip_frame_overrides(clip):
 # --------------------------------------------------------------------------- 主流程
 DEFAULTS = dict(
     spike=18.0, hand_spike=34.0, spike_radius=2,
-    hand_sigma=3.5, hand_passes=2, hand_max_step=26.0,
+    hand_sigma=3.5, hand_passes=2, hand_max_step=22.0,
+    # 2026-12-22：手腕世界朝向二次低通（5 点二项式核）—— 之前只做了 roll 去翻转与限速，
+    # 残留的 ±10~25° 高频摆动让 hand_world 方向反转率达 24%~27%（手指/前臂/上臂仅 0.1%~0.3%）。
+    # 直接在世界系对整只手做零相位低通，再折回局部，可把反转率压到 0.5% 以下且不裁手势。
+    hand_world_smooth=3,
+    # 上臂/前臂轻微低通（同样在世界链上更稳），顺带降低手腕轨迹的细碎抖动。
+    arm_smooth=2,
     finger_presmooth=2,
     finger_sigma=3.5, finger_passes=2, finger_max_step=16.0,
     fore_median=True, fore_max_step=35.0,
@@ -434,7 +440,23 @@ def process_clip(clip, bones, opts, dry_run=False):
         # 3) 手 自适应去抖
         hand = adaptive_smooth(hand, opts["hand_sigma"], 2, 1.6, opts["hand_passes"])
 
-        # 4) 前臂：只做世界系限速（单帧 90° 的深刺很罕见，但很扎眼）
+        # 3.5) 上臂 / 前臂轻微低通（零相位 5 点二项式，消除肢体细碎抖动并稳住手腕轨迹）
+        arm_smooth = opts.get("arm_smooth", 0)
+        if arm_smooth:
+            up = smooth5(up, arm_smooth)
+            fore = smooth5(fore, arm_smooth)
+            if not dry_run:
+                write_frames(tracks[bn["UpperArm"]], up)
+
+        # 3.6) 手腕世界朝向低通：之前遗漏的一步，是 hand_world 反转率 25% 的主因
+        _, fore_world1, hand_world1 = arm_world(up, fore, hand, clav_w)
+        hw_smooth = opts.get("hand_world_smooth", 0)
+        if hw_smooth:
+            hand_world2 = smooth5(hand_world1, hw_smooth)
+            hand = align_hemisphere([qn(qmul(qconj(fore_world1[i]), hand_world2[i]))
+                                     for i in range(len(hand))])
+
+        # 4) 前臂：世界系限速兜底（单帧 90° 的深刺很罕见，但很扎眼）
         upw, _, _ = arm_world(up, fore, hand, clav_w)
         if opts["fore_max_step"]:
             fore = rate_limit_world(fore, upw, opts["fore_max_step"])
@@ -495,6 +517,10 @@ def main():
     ap.add_argument("--hand-sigma", type=float, default=DEFAULTS["hand_sigma"])
     ap.add_argument("--hand-passes", type=int, default=DEFAULTS["hand_passes"])
     ap.add_argument("--hand-max-step", type=float, default=DEFAULTS["hand_max_step"])
+    ap.add_argument("--hand-world-smooth", type=int, default=DEFAULTS["hand_world_smooth"],
+                    help="手腕世界朝向零相位低通遍数（0=关闭，默认 3）")
+    ap.add_argument("--arm-smooth", type=int, default=DEFAULTS["arm_smooth"],
+                    help="上臂/前臂局部低通遍数（0=关闭，默认 2）")
     ap.add_argument("--finger-sigma", type=float, default=DEFAULTS["finger_sigma"])
     ap.add_argument("--finger-presmooth", type=int, default=DEFAULTS["finger_presmooth"],
                     help="手指无条件低通遍数（0 = 不预平滑，只靠双边滤波）")
@@ -508,7 +534,9 @@ def main():
     opts = dict(spike=args.spike, hand_spike=args.hand_spike, spike_radius=2,
                 finger_presmooth=args.finger_presmooth,
                 hand_sigma=args.hand_sigma, hand_passes=args.hand_passes,
-                hand_max_step=args.hand_max_step, finger_sigma=args.finger_sigma,
+                hand_max_step=args.hand_max_step,
+                hand_world_smooth=args.hand_world_smooth, arm_smooth=args.arm_smooth,
+                finger_sigma=args.finger_sigma,
                 finger_passes=args.finger_passes, finger_max_step=args.finger_max_step,
                 fore_median=True, fore_max_step=args.fore_max_step)
 

@@ -4348,6 +4348,69 @@
    "has3d": true,
    "source": "补充词",
    "added": "2026-12-05"
+  },
+  {
+   "id": "supp_user_jingzhe_82f6",
+   "word": "惊蛰",
+   "raw": "惊蛰",
+   "variant": 0,
+   "pinyin": "jingzhe",
+   "pinyinRaw": "jingzhe",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_jingzhe_82f6.mp4",
+   "clip": "素材/手语词库/user_jingzhe_82f6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-22"
+  },
+  {
+   "id": "supp_user_chengmujieshe_58b6",
+   "word": "瞠目结舌",
+   "raw": "瞠目结舌",
+   "variant": 0,
+   "pinyin": "chengmujieshe",
+   "pinyinRaw": "chengmujieshe",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_chengmujieshe_58b6.mp4",
+   "clip": "素材/手语词库/user_chengmujieshe_58b6.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-22"
+  },
+  {
+   "id": "supp_user_ta_9a62",
+   "word": "塔",
+   "raw": "塔",
+   "variant": 0,
+   "pinyin": "ta",
+   "pinyinRaw": "ta",
+   "categories": [
+    "common"
+   ],
+   "url": "",
+   "video": "user_ta_9a62.mp4",
+   "clip": "素材/手语词库/user_ta_9a62.mp4",
+   "sort": {
+    "common": 9999
+   },
+   "available": true,
+   "has3d": true,
+   "source": "补充词",
+   "added": "2026-12-22"
   }
  ]
 }

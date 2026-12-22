@@ -22,13 +22,13 @@ export const 默认参数 = {
   // 允许的贴合深度（米）：小于它不推，保证"手可以真的贴在身上"
   slack: 0.009,
   // 手腕单次最多被推开多少（米）
-  maxPush: 0.10,
+  maxPush: 0.18,
   // 每帧推离量的最大变化（米/帧），防止来回抽动
-  maxPushStep: 0.02,
+  maxPushStep: 0.04,
   // 推离量的平滑时间常数（秒）
   tau: 0.05,
   // 每帧内迭代次数（深穿模一次修到位）
-  迭代: 3,
+  迭代: 10,
 
   // 躯干胶囊体半径：骨盆→脊柱→脊椎1→脊椎2→颈（顶点云 p50~p85）
   躯干半径: [0.115, 0.105, 0.100, 0.085],
@@ -38,6 +38,8 @@ export const 默认参数 = {
   // 手臂粗细
   上臂半径: 0.045,
   前臂半径: 0.032,
+  // 手对自己同侧上臂/肩部（大袖子）的碰撞半径；手自然贴在肩前时允许少量贴合
+  自身上臂半径: 0.075,
   // 手
   手腕半径: 0.045,
   掌心半径: 0.042,
@@ -298,6 +300,16 @@ export class 动作修正 {
           let d = tmp.length();
           if (d < 1e-6) { tmp.set(0, 0, 1).normalize(); d = 1e-6; } else tmp.divideScalar(d);
           const 嵌 = (pt.r + c.r) - d - slack;
+          if (嵌 > 0) 累加(s, tmp, 嵌, '手臂');
+        }
+        // 自己同侧上臂/肩部（大袖子）：手不能插进自己的肩膀；前臂中点本身就在肘附近，跳过
+        if (this.参数.自身上臂半径 > 0 && pt.类 !== 'forearm') {
+          const c = 碰撞体.臂[s][0];
+          closestOnSegment(c.a, c.b, pt.p, q);
+          tmp.copy(pt.p).sub(q);
+          let d = tmp.length();
+          if (d < 1e-6) { tmp.set(0, 0, 1).normalize(); d = 1e-6; } else tmp.divideScalar(d);
+          const 嵌 = (pt.r + this.参数.自身上臂半径) - d - slack;
           if (嵌 > 0) 累加(s, tmp, 嵌, '手臂');
         }
         // 另一只手（两边各承担一半）

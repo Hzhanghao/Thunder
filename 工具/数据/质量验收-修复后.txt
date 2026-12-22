@@ -1,0 +1,14 @@
+
+== 基线 clips-手腕平滑前-2026-12-22.zip  (1209 clips) ==
+  hand_world clip_mean_max  26.0°  clip_mean_jerk  4.46°  reversal 24.13% (16374/67846)
+  hand       clip_mean_max  34.3°  clip_mean_jerk  5.19°  reversal 27.04% (16502/61038)
+  forearm    clip_mean_max  19.3°  clip_mean_jerk  1.48°  reversal  0.31% (140/44932)
+  upper      clip_mean_max   9.2°  clip_mean_jerk  0.72°  reversal  0.15% (29/18957)
+  finger     clip_mean_max  15.1°  clip_mean_jerk  1.09°  reversal  0.14% (799/580463)
+
+== 当前 句库/手语动作/clips  (1209 clips) ==
+  hand_world clip_mean_max  21.9°  clip_mean_jerk  1.43°  reversal  0.14% (108/79938)
+  hand       clip_mean_max  21.5°  clip_mean_jerk  1.51°  reversal  0.20% (157/79525)
+  forearm    clip_mean_max  19.6°  clip_mean_jerk  1.19°  reversal  0.04% (19/51405)
+  upper      clip_mean_max   6.4°  clip_mean_jerk  0.39°  reversal  0.00% (0/17058)
+  finger     clip_mean_max  15.1°  clip_mean_jerk  1.09°  reversal  0.14% (799/580463)
