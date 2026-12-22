@@ -53,6 +53,9 @@ export class 技术字 {
     this.raf = 0;
     this.上次 = 0;
     this.可见 = true;
+    this.淡入 = 1;          // 0→1：主题切换后标题与圆圈同步淡入
+    this.淡入秒 = 0.62;
+    this.强制色 = null;      // 主题切换时绕过过渡中间值取到的最终色
     this.布局脏 = true;
     this.入场 = 0;            // 0→1 入场进度
     this.入场时钟 = 0;
@@ -75,8 +78,8 @@ export class 技术字 {
 
   取色() {
     const c = getComputedStyle(this.容器);
-    const ink = this.设.color || c.color || '#fff';
-    return { ink, accent: this.设.accentColor || c.color || '#fff' };
+    const ink = this.设.color || this.强制色 || c.color || '#fff';
+    return { ink, accent: this.设.accentColor || this.强制色 || c.color || '#fff' };
   }
 
   调整() {
@@ -383,6 +386,7 @@ export class 技术字 {
     if (!this.可见) return;
     const dt = Math.min(0.05, Math.max(0.001, (now - this.上次) / 1000));
     this.上次 = now;
+    if (this.淡入 < 1) this.淡入 = Math.min(1, this.淡入 + dt / this.淡入秒);
     const { ink, accent } = this.取色();
     const base = this.布局(ink);
     const ctx = this.ctx;
@@ -495,11 +499,11 @@ export class 技术字 {
     // 字：实心 + 虚线按轮廓强度混合
     this.字们.forEach((g) => {
       if (g.轮廓 < 0.999) {
-        ctx.globalAlpha = 1 - g.轮廓;
+        ctx.globalAlpha = (1 - g.轮廓) * this.淡入;
         ctx.drawImage(g.实心.img, Math.round(g.实心.left * this.dpr), Math.round(g.实心.top * this.dpr));
       }
       if (g.轮廓 > 0.001) {
-        ctx.globalAlpha = g.轮廓;
+        ctx.globalAlpha = g.轮廓 * this.淡入;
         ctx.drawImage(g.虚线.img, Math.round(g.虚线.left * this.dpr), Math.round(g.虚线.top * this.dpr));
       }
       ctx.globalAlpha = 1;
@@ -537,6 +541,7 @@ export class 技术字 {
 
     const 需要继续 =
       this.入场中 ||
+      this.淡入 < 1 ||
       this.停留过渡 > 0.002 ||
       this.字们.some((g) => g.轮廓 > 0.001 && g.轮廓 < 0.999) ||
       (this.选框.alpha > 0.01 && this.选框.alpha < 0.99) ||
@@ -562,6 +567,30 @@ export class 技术字 {
     c.addEventListener('pointerleave', () => { this.指针.在内 = false; this.唤醒(); }, { passive: true });
     new ResizeObserver(() => { this.调整(); this.唤醒(); }).observe(c);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.唤醒(); });
+  }
+
+  /** 主题/字号变化后重建字形贴图：颜色是烘焙进 sprite 的，不重建就一直是旧色 */
+  刷新颜色(淡入秒 = 0.62) {
+    // body 上有 color .5s 过渡，直接读会拿到中间灰；临时关掉过渡取最终色
+    try {
+      const 目标 = this.设.监听 || this.容器?.parentElement || this.容器;
+      const b = document.body;
+      const 原 = b ? b.style.transition : '';
+      if (b) { b.style.transition = 'none'; void b.offsetWidth; }
+      this.强制色 = 目标 ? getComputedStyle(目标).color : null;
+      if (b) b.style.transition = 原;
+    } catch (e) { this.强制色 = null; }
+    this.淡入 = 0;
+    this.淡入秒 = Math.max(0.08, 淡入秒);
+    this.布局脏 = true;
+    for (const g of this.字们) {
+      delete g.实心;
+      delete g.虚线;
+      if (g.格子) delete g.格子;
+    }
+    this.入场 = 0;
+    this.入场中 = false;
+    this.唤醒();
   }
 
   唤醒() {

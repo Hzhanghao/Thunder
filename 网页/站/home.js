@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { 闪电背景 } from './lightning.js';
 import { 技术字 } from './tech-text.js';
-import { 挂标题技效 } from './tech-titles.js';
+import { 挂标题技效, 刷新标题技效 } from './tech-titles.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -26,12 +26,11 @@ function 切换主题(ev) {
     document.documentElement.dataset.theme = next;
     localStorage.setItem("惊蛰-主题", next);
     更新图标();
-  setTimeout(() => 挂标题技效(), 600);
-  setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 500);
-    if (液态 && !液态.已停) {
-      if (typeof 液态.设置主题 === 'function') 液态.设置主题(next === 'dark');
-    }
+    // 标题颜色贴图立即重建（内部会取最终色），并用 .62s 淡入 —— 与圆圈扩散同步
+    requestAnimationFrame(() => 刷新标题技效());
+    setTimeout(() => document.querySelectorAll('.hero-title').forEach(逐字悬停), 500);
   };
+
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) return 应用();
   // 圆圈从点击点扩散，扩到哪里哪里换色
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.1;
